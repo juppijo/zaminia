@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akupressur-Atlas</title>
+<style>
+:root{--bg:#f3f6f2;--card:#fff;--ink:#22302c;--mut:#667873;--acc:#2f8f83;--acc2:#e0f1ee;--line:#d9e3de;--body:#e8efe9;--hot:#e4573d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a18;--card:#1b2623;--ink:#e6efeb;--mut:#93a8a1;--acc:#4fc3b3;--acc2:#21403b;--line:#2c3b37;--body:#263531;--hot:#ff7a5f}}
+:root[data-theme="dark"]{--bg:#121a18;--card:#1b2623;--ink:#e6efeb;--mut:#93a8a1;--acc:#4fc3b3;--acc2:#21403b;--line:#2c3b37;--body:#263531;--hot:#ff7a5f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:22px 18px 6px;max-width:1100px;margin:auto}
+h1{margin:0;font-size:1.7rem;letter-spacing:-.02em;background:linear-gradient(90deg,#2f8f83,#6c63d9,#e4573d);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:.3rem 0 0;color:var(--mut)}
+main{max-width:1100px;margin:auto;padding:12px 18px 30px;display:grid;gap:16px;grid-template-columns:minmax(260px,380px) 1fr}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:14px 0 8px}
+h2:first-child{margin-top:0}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.tab,.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.9rem;transition:.15s}
+.tab{flex:1}
+.tab.on,.chip.on{background:linear-gradient(135deg,#2f8f83,#6c63d9);border-color:transparent;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 12px;font-size:.85rem}
+svg{width:100%;max-height:72vh;display:block}
+:root{--ck:#8b6fd6;--ca:#f2994a;--cr:#2fa58f;--cb:#3b82d9}
+.bd{filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+main>.card:first-child{background:linear-gradient(160deg,var(--card),var(--acc2))}
+.a-kopf{--pc:var(--ck)}.a-arm{--pc:var(--ca)}.a-rumpf{--pc:var(--cr)}.a-bein{--pc:var(--cb)}
+.lg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px;font-size:.8rem;color:var(--mut)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.pt{cursor:pointer;outline:none}
+.pt circle.d{fill:var(--pc,var(--acc));stroke:#fff;stroke-width:1.5;opacity:.55;transition:.2s}
+.pt text{font-size:6.5px;fill:var(--ink);font-weight:700;opacity:0;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:2.2px}
+.pt.on circle.d{opacity:1;stroke-width:2;filter:drop-shadow(0 0 3px var(--pc))}
+.pt.on text,.pt.sel text{opacity:1}
+.pt.nm circle.d{opacity:.95}
+.pt.dim{opacity:.35}
+.pt.sel circle.r{opacity:1}
+.pt circle.r{fill:none;stroke:var(--ink);stroke-width:1;opacity:0}
+.pt.on circle.p{animation:p 1.6s infinite}
+.pt circle.p{fill:var(--pc,var(--hot));opacity:0;transform-box:fill-box;transform-origin:center}
+@keyframes p{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+@media(prefers-reduced-motion:reduce){.pt.on circle.p{animation:none}}
+input[type=search],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+textarea{resize:vertical;min-height:60px}
+.det h3{margin:0;font-size:1.3rem}
+.det .zh{color:var(--mut);font-size:.9rem}
+.det p{margin:.5rem 0}
+.warn{background:#fff3e0;color:#7a4a00;border-radius:10px;padding:8px 12px;font-size:.88rem}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn{background:#3d3018;color:#ffd79a}}
+:root[data-theme="dark"] .warn{background:#3d3018;color:#ffd79a}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:12px;padding:8px 14px}
+.btn.alt{background:transparent;color:var(--acc)}
+.tm{font-variant-numeric:tabular-nums;font-size:1.4rem;font-weight:600;min-width:3.2ch}
+.list{display:grid;gap:6px}
+.it{display:flex;justify-content:space-between;gap:8px;text-align:left;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px}
+.it small{color:var(--mut)}
+.it.sel{border-color:var(--acc);background:var(--acc2)}
+.empty{color:var(--mut);font-size:.92rem}
+footer{max-width:1100px;margin:auto;padding:0 18px 30px;color:var(--mut);font-size:.82rem}
+</style>
+</head>
+<body>
+<header>
+<h1>🌿 Akupressur-Atlas</h1>
+<p>Wähle Beschwerden oder Bereiche – passende Punkte leuchten am Körperschema auf. Tippe einen Punkt für Lage und Anwendung.</p>
+</header>
+<main>
+<section class="card">
+<div class="tabs"><button class="tab on" data-v="f">Vorderseite</button><button class="tab" data-v="b">Rückseite</button></div>
+<svg id="svg" viewBox="0 0 200 440" role="img" aria-label="Körperschema mit Akupressurpunkten"></svg>
+<div class="lg"><span><i style="background:var(--ck)"></i>Kopf &amp; Nacken</span><span><i style="background:var(--ca)"></i>Arme &amp; Hände</span><span><i style="background:var(--cr)"></i>Rumpf &amp; Rücken</span><span><i style="background:var(--cb)"></i>Beine &amp; Füße</span></div>
+</section>
+<section class="card">
+<h2>Beschwerden</h2><div class="chips" id="cc"></div>
+<h2>Körperbereich</h2><div class="chips" id="ac"></div>
+<h2>Freie Suche</h2><input type="search" id="q" placeholder="z. B. Schulter, Schlaf, Übelkeit, PC6 …">
+<h2>Ausgewählter Punkt</h2><div class="det" id="det"><p class="empty">Noch kein Punkt gewählt.</p></div>
+<h2 id="lt">Passende Punkte</h2><div class="list" id="ls"></div>
+<h2>Meine Favoriten</h2><div class="list" id="fv"></div>
+</section>
+</main>
+<footer>Hinweis: Akupressur ist ein mildes Selbsthilfeverfahren und ersetzt keine ärztliche Diagnose oder Behandlung. Bei starken, anhaltenden oder neu auftretenden Beschwerden bitte medizinisch abklären lassen. Positionen sind vereinfacht dargestellt.</footer>
+<script>
+var C={kopf:"Kopfschmerzen",uebel:"Übelkeit",stress:"Stress & Anspannung",schlaf:"Schlafprobleme",nacken:"Nackenverspannung",ruecken:"Rückenschmerzen",verd:"Verdauung",erschoepf:"Erschöpfung",mens:"Regelschmerzen",angst:"Unruhe & Herzklopfen",augen:"Augenbelastung",erk:"Erkältung & Husten",kiefer:"Kiefer & Zähne",schulter:"Schulter & Arm",knie:"Knie & Beine",vagus:"Vagus-Anregung"};
+var A={kopf:"Kopf & Nacken",arm:"Arme & Hände",rumpf:"Rumpf & Rücken",bein:"Beine & Füße"};
+var PG="Nicht in der Schwangerschaft anwenden.";
+var P=[
+{id:"GV20",n:"Baihui",v:"f",x:100,y:13,a:"kopf",loc:"Scheitelmitte, auf der Linie zwischen den Ohrspitzen.",how:"Mit der Fingerkuppe sanft kreisen, 1–2 Min.",ind:["kopf","schlaf","erschoepf","stress"]},
+{id:"EX-HN3",n:"Yintang",v:"f",x:100,y:32,a:"kopf",loc:"Zwischen den Augenbrauen, an der Nasenwurzel.",how:"Leichter Druck mit Daumen oder Zeigefinger, 1–2 Min., ruhig atmen.",ind:["kopf","stress","schlaf","augen"]},
+{id:"EX-HN5",n:"Taiyang",v:"f",x:85,y:34,m:1,a:"kopf",loc:"Schläfe, in der Vertiefung etwa eine Daumenbreite hinter dem Augenrand.",how:"Mit zwei Fingern in kleinen Kreisen massieren, 1 Min. je Seite.",ind:["kopf","augen","stress"]},
+{id:"Ohr",n:"Ohrmuschel (Cymba conchae & Tragus)",v:"f",x:77,y:43,m:1,a:"kopf",vagus:1,loc:"Muschelbereich oberhalb des Gehörgangs und der kleine Knorpel davor (Tragus).",how:"Sanft zwischen Daumen und Zeigefinger massieren, 1–2 Min. je Seite, lange Ausatmung.",ind:["vagus","stress","schlaf","angst"]},
+{id:"CV17",n:"Shanzhong",v:"f",x:100,y:102,a:"rumpf",loc:"Mitte des Brustbeins auf Höhe der Brustwarzen.",how:"Mit der Handfläche oder zwei Fingern langsam kreisen, 1–2 Min.",ind:["stress","angst","vagus"]},
+{id:"CV12",n:"Zhongwan",v:"f",x:100,y:150,a:"rumpf",loc:"Mitte zwischen Brustbeinende und Nabel.",how:"Sanft im Uhrzeigersinn kreisen, 2 Min. Nicht direkt nach dem Essen.",ind:["verd","uebel"]},
+{id:"CV6",n:"Qihai",v:"f",x:100,y:190,a:"rumpf",loc:"Etwa zwei Querfinger unterhalb des Nabels.",how:"Warm auflegen und leicht kreisen, 2 Min.",ind:["erschoepf","mens","verd"],w:PG},
+{id:"PC6",n:"Neiguan",v:"f",x:42,y:196,m:1,a:"arm",vagus:1,loc:"Innenseite des Unterarms, drei Querfinger über der Handgelenksfalte, zwischen den Sehnen.",how:"Mit dem Daumen fest, aber angenehm drücken, 1–3 Min. je Seite.",ind:["uebel","angst","stress","vagus"]},
+{id:"HE7",n:"Shenmen",v:"f",x:43,y:214,m:1,a:"arm",loc:"In der Handgelenksfalte auf der Kleinfingerseite, neben der Sehne.",how:"Mit dem Daumen sanft kreisen, 1–2 Min. je Seite.",ind:["schlaf","angst","stress"]},
+{id:"LI4",n:"Hegu",v:"f",x:29,y:233,m:1,a:"arm",loc:"Handrücken, in der Mulde zwischen Daumen und Zeigefinger.",how:"Mit Daumen und Zeigefinger der anderen Hand fest kneten, 1 Min. je Seite.",ind:["kopf","nacken","stress"],w:PG},
+{id:"ST36",n:"Zusanli",v:"f",x:73,y:345,m:1,a:"bein",vagus:1,loc:"Vier Querfinger unter der Kniescheibe, eine Fingerbreite außen von der Schienbeinkante.",how:"Mit dem Daumen kräftig kreisen, 1–2 Min. je Seite.",ind:["verd","erschoepf","uebel","vagus"]},
+{id:"SP6",n:"Sanyinjiao",v:"f",x:83,y:386,m:1,a:"bein",loc:"Vier Querfinger über dem Innenknöchel, hinter der Schienbeinkante.",how:"Mit dem Daumen langsam drücken, 1–2 Min. je Seite.",ind:["mens","schlaf","verd"],w:PG},
+{id:"LR3",n:"Taichong",v:"f",x:80,y:414,m:1,a:"bein",loc:"Fußrücken, in der Mulde zwischen großer und zweiter Zehe.",how:"Mit dem Daumen in Richtung Knöchel streichen und drücken, 1 Min. je Seite.",ind:["kopf","stress","mens"]},
+{id:"GB20",n:"Fengchi",v:"b",x:89,y:57,m:1,a:"kopf",vagus:1,loc:"Unter dem Hinterhauptsrand, in den Mulden außen der Halsmuskeln.",how:"Mit beiden Daumen von unten nach oben schieben, 1–2 Min.",ind:["kopf","nacken","augen","vagus"]},
+{id:"GV14",n:"Dazhui",v:"b",x:100,y:80,a:"kopf",loc:"Unter dem hervorstehenden Halswirbel (7. Halswirbel).",how:"Mit zwei Fingern leicht kreisen, 1 Min.",ind:["nacken","stress"]},
+{id:"GB21",n:"Jianjing",v:"b",x:76,y:84,m:1,a:"rumpf",loc:"Höchster Punkt der Schultermuskulatur, mittig zwischen Hals und Schulterspitze.",how:"Kneifen und kneten, 1 Min. je Seite.",ind:["nacken","stress","kopf"],w:PG},
+{id:"BL23",n:"Shenshu",v:"b",x:90,y:176,m:1,a:"rumpf",loc:"Unterer Rücken, zwei Querfinger seitlich der Wirbelsäule auf Höhe des Taillenhöhe.",how:"Mit Fäusten oder Fingerknöcheln kreisen, 1–2 Min.",ind:["ruecken","erschoepf"]},
+{id:"GV4",n:"Mingmen",v:"b",x:100,y:176,a:"rumpf",loc:"Auf der Wirbelsäule, gegenüber dem Nabel.",how:"Handfläche reiben, bis es warm wird, dann auflegen.",ind:["ruecken","erschoepf"]},
+{id:"BL40",n:"Weizhong",v:"b",x:87,y:324,m:1,a:"bein",loc:"Mitte der Kniekehle.",how:"Sanft mit den Fingern drücken, 1 Min. je Seite.",ind:["ruecken"]},
+{id:"KI1",n:"Yongquan",v:"b",x:81,y:421,m:1,a:"bein",loc:"Fußsohle, im vorderen Drittel zwischen den Ballen.",how:"Mit Daumen oder Ball massieren, 2 Min. je Seite.",ind:["schlaf","erschoepf","angst"]},
+{id:'GB14',n:'Yangbai',v:'f',x:91,y:22,m:1,a:'kopf',loc:'Stirn, etwa eine Daumenbreite über der Augenbrauenmitte.',how:'Mit den Fingerkuppen nach oben streichen und kreisen, 1 Min.',ind:['kopf','augen','stress']},
+{id:'LI20',n:'Yingxiang',v:'f',x:93,y:49,m:1,a:'kopf',loc:'Neben dem Nasenflügel, in der Furche zur Wange.',how:'Mit den Zeigefingern sanft drücken, 1 Min.',ind:['erk','kopf']},
+{id:'ST6',n:'Jiache',v:'f',x:84,y:56,m:1,a:'kopf',loc:'Am Unterkieferwinkel, dort wo beim Zubeißen der Muskel hervortritt.',how:'Mit den Fingerkuppen kreisen, 1 Min. je Seite, Kiefer locker lassen.',ind:['kiefer','kopf']},
+{id:'CV24',n:'Chengjiang',v:'f',x:100,y:56,a:'kopf',loc:'Mulde in der Mitte zwischen Unterlippe und Kinn.',how:'Mit der Fingerkuppe sanft drücken, 30 Sek.',ind:['kiefer']},
+{id:'CV22',n:'Tiantu',v:'f',x:100,y:80,a:'rumpf',loc:'Grube am oberen Ende des Brustbeins, zwischen den Schlüsselbeinen.',how:'Mit dem Mittelfinger sanft nach unten drücken, 30 Sek.',ind:['erk','stress'],w:'Nur leichter Druck, nicht auf den Kehlkopf drücken.'},
+{id:'LU1',n:'Zhongfu',v:'f',x:78,y:93,m:1,a:'rumpf',loc:'Unterhalb des Schlüsselbeins, in der Mulde nahe der Schulter.',how:'Mit drei Fingern kreisen, 1 Min. je Seite.',ind:['erk','schulter']},
+{id:'LI15',n:'Jianyu',v:'f',x:58,y:88,m:1,a:'arm',loc:'In der Mulde an der Schulterspitze beim Anheben des Arms.',how:'Mit den Fingerkuppen kreisen, 1–2 Min. je Seite.',ind:['schulter','nacken']},
+{id:'LI11',n:'Quchi',v:'f',x:51,y:158,m:1,a:'arm',loc:'Am äußeren Ende der Ellenbogenbeuge bei gebeugtem Arm.',how:'Mit dem Daumen fest drücken, 1 Min. je Seite.',ind:['schulter','erk']},
+{id:'LU7',n:'Lieque',v:'f',x:36,y:206,m:1,a:'arm',loc:'Daumenseite des Handgelenks, anderthalb Querfinger über der Falte.',how:'Mit dem Daumen drücken, 1 Min. je Seite.',ind:['nacken','kopf','erk']},
+{id:'PC8',n:'Laogong',v:'f',x:34,y:250,m:1,a:'arm',loc:'Handflächenmitte, dort wo beim Faustschluss die Mittelfingerspitze liegt.',how:'Mit dem Daumen der anderen Hand kreisen, 1–2 Min.',ind:['stress','angst','schlaf']},
+{id:'ST25',n:'Tianshu',v:'f',x:86,y:176,m:1,a:'rumpf',loc:'Etwa drei Querfinger seitlich des Nabels.',how:'Mit den Fingerkuppen im Uhrzeigersinn kreisen, 2 Min.',ind:['verd']},
+{id:'CV4',n:'Guanyuan',v:'f',x:100,y:205,a:'rumpf',loc:'Vier Querfinger unterhalb des Nabels.',how:'Warm auflegen und sanft kreisen, 2 Min.',ind:['erschoepf','mens','verd'],w:PG},
+{id:'SP10',n:'Xuehai',v:'f',x:88,y:300,m:1,a:'bein',loc:'Innenseite des Oberschenkels, zwei Daumenbreiten über der Kniescheibe.',how:'Mit dem Daumen kneten, 1–2 Min. je Seite.',ind:['mens','knie'],w:PG},
+{id:'EX-LE5',n:'Xiyan',v:'f',x:76,y:328,m:1,a:'bein',loc:'Mulde unterhalb der Kniescheibe an der Außenseite.',how:'Mit der Fingerkuppe sanft kreisen, 1 Min. je Seite.',ind:['knie']},
+{id:'GB34',n:'Yanglingquan',v:'f',x:72,y:364,m:1,a:'bein',loc:'Unterhalb des Wadenbeinköpfchens, außen am Unterschenkel.',how:'Mit dem Daumen kreisen, 1–2 Min. je Seite.',ind:['knie','stress']},
+{id:'BL10',n:'Tianzhu',v:'b',x:93,y:70,m:1,a:'kopf',loc:'Neben dem Halsmuskel, eine Daumenbreite unter dem Hinterhauptsrand.',how:'Mit den Daumen nach oben drücken, 1–2 Min.',ind:['nacken','kopf','augen']},
+{id:'GV16',n:'Fengfu',v:'b',x:100,y:62,a:'kopf',loc:'Mitte des Nackens, unter dem Hinterhaupthöcker.',how:'Mit dem Daumen sanft nach oben drücken, 1 Min.',ind:['kopf','nacken','erk']},
+{id:'BL13',n:'Feishu',v:'b',x:90,y:98,m:1,a:'rumpf',loc:'Oberer Rücken, zwei Querfinger neben der Wirbelsäule auf Höhe der Schulterblatt-Oberkante.',how:'Mit Fingerknöcheln oder Ball kreisen, 1–2 Min.',ind:['erk','ruecken']},
+{id:'BL15',n:'Xinshu',v:'b',x:90,y:112,m:1,a:'rumpf',loc:'Zwei Querfinger neben der Wirbelsäule, zwischen den Schulterblättern.',how:'Mit Ball oder Fingerknöcheln sanft kreisen, 1–2 Min.',ind:['angst','stress','schlaf']},
+{id:'BL20',n:'Pishu',v:'b',x:90,y:146,m:1,a:'rumpf',loc:'Zwei Querfinger neben der Wirbelsäule auf Höhe der unteren Rippen.',how:'Mit Fingerknöcheln kreisen, 1–2 Min.',ind:['verd','erschoepf']},
+{id:'BL25',n:'Dachangshu',v:'b',x:90,y:192,m:1,a:'rumpf',loc:'Unterer Rücken, zwei Querfinger neben der Wirbelsäule auf Höhe der Beckenkämme.',how:'Mit Fäusten kräftig kreisen, 1–2 Min.',ind:['ruecken','verd']},
+{id:'SI11',n:'Tianzong',v:'b',x:74,y:106,m:1,a:'rumpf',loc:'Mitte des Schulterblatts, in der Mulde unterhalb der Schultergräte.',how:'Mit Ball an der Wand oder Fingerknöcheln kreisen, 1–2 Min.',ind:['schulter','nacken']},
+{id:'GB30',n:'Huantiao',v:'b',x:73,y:222,m:1,a:'rumpf',loc:'Seitlicher Gesäßbereich, in der Mulde beim Hüftgelenk.',how:'Mit Faust oder Ball kräftig kreisen, 1–2 Min. je Seite.',ind:['ruecken','knie'],w:PG},
+{id:'BL57',n:'Chengshan',v:'b',x:82,y:360,m:1,a:'bein',loc:'Mitte der Wade, dort wo sich der Muskel beim Zehenstand teilt.',how:'Mit dem Daumen kneten, 1–2 Min. je Seite.',ind:['ruecken','knie']},
+{id:'BL60',n:'Kunlun',v:'b',x:73,y:408,m:1,a:'bein',loc:'Mulde zwischen Außenknöchel und Achillessehne.',how:'Mit dem Daumen sanft drücken, 1 Min. je Seite.',ind:['ruecken','kopf'],w:PG},
+{id:'KI3',n:'Taixi',v:'b',x:88,y:408,m:1,a:'bein',loc:'Mulde zwischen Innenknöchel und Achillessehne.',how:'Mit dem Daumen sanft kreisen, 1–2 Min. je Seite.',ind:['erschoepf','schlaf','ruecken']},
+{id:'SJ5',n:'Waiguan',v:'b',x:40,y:200,m:1,a:'arm',loc:'Außenseite des Unterarms, zwei Daumenbreiten über dem Handgelenk, zwischen den Knochen.',how:'Mit dem Daumen fest drücken, 1 Min. je Seite.',ind:['kopf','schulter','erk']},
+{id:'SI3',n:'Houxi',v:'b',x:26,y:244,m:1,a:'arm',loc:'Kleinfingerseite der Hand, am Ende der Beugefalte bei geschlossener Faust.',how:'Mit dem Daumen drücken, 1 Min. je Seite.',ind:['nacken','schulter']}
+];
+var S={v:"f",c:{},a:"",q:"",sel:null},D={fav:[],notes:{}},timer=null;
+try{var s=localStorage.getItem("akupr");if(s)D=JSON.parse(s)}catch(e){}
+function save(){try{localStorage.setItem("akupr",JSON.stringify(D))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function pt(p){return P.filter(function(x){return x.id===p})[0]}
+function hits(p){
+  var cs=Object.keys(S.c);
+  if(S.a&&p.a!==S.a)return false;
+  if(cs.length&&!cs.some(function(c){return p.ind.indexOf(c)>-1}))return false;
+  if(S.q){var t=(p.id+" "+p.n+" "+p.loc+" "+p.how+" "+p.ind.map(function(i){return C[i]}).join(" ")).toLowerCase();if(t.indexOf(S.q)<0)return false}
+  return true}
+function filtered(){return !!(S.a||S.q||Object.keys(S.c).length)}
+function body(){
+  var f=S.v==="f",h='<defs><radialGradient id="hl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6c63d9" stop-opacity=".22"/><stop offset="1" stop-color="#2f8f83" stop-opacity="0"/></radialGradient><linearGradient id="gh" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="76"><stop offset="0" stop-color="#c9b0f9"/><stop offset="1" stop-color="#8d7be0"/></linearGradient><linearGradient id="gt" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="232"><stop offset="0" stop-color="#86e4d0"/><stop offset="1" stop-color="#38a692"/></linearGradient><linearGradient id="ga" gradientUnits="userSpaceOnUse" x1="0" y1="85" x2="0" y2="235"><stop offset="0" stop-color="#ffd6a8"/><stop offset="1" stop-color="#f4993f"/></linearGradient><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="230" x2="0" y2="425"><stop offset="0" stop-color="#92c8f8"/><stop offset="1" stop-color="#4581db"/></linearGradient></defs><ellipse cx="100" cy="225" rx="98" ry="218" fill="url(#hl)"/><g class="bd" stroke-linejoin="round"><g id="L"><path fill="url(#gl)" d="M62 222C58 270 66 305 68 330C66 355 68 385 71 408L69 424C66 432 74 436 86 436C94 436 94 430 92 424L90 408C93 385 94 355 92 330C94 300 98 270 100 236Z"/><path fill="url(#gt)" d="M100 58L92 58C92 68 88 72 78 74C68 76 61 79 60 88C61 100 64 112 66 120C70 140 73 155 72 172C71 195 62 208 61 224C62 232 80 240 100 240Z"/><path fill="url(#ga)" d="M60 80C50 88 46 120 44 158C41 178 36 200 31 226C22 236 22 256 26 268C28 274 38 276 42 270C46 256 47 240 47 226C50 205 55 180 58 158C60 140 62 125 65 112Z"/></g><use href="#L" transform="translate(200 0) scale(-1 1)"/><rect x="98" y="60" width="4" height="178" fill="url(#gt)"/><ellipse cx="79" cy="43" rx="3.5" ry="6.5" fill="url(#gh)"/><ellipse cx="121" cy="43" rx="3.5" ry="6.5" fill="url(#gh)"/><path fill="url(#gh)" d="M100 14C86 14 80 26 80 38C80 52 90 62 100 62C110 62 120 52 120 38C120 26 114 14 100 14Z"/><ellipse cx="100" cy="100" rx="26" ry="13" fill="#fff" opacity=".16"/></g>';
+  h+=f?'<g stroke="rgba(40,30,80,.4)" stroke-width="1" fill="none" stroke-linecap="round"><path d="M90 34h4M106 34h4M96 52Q100 54 104 52M64 87Q80 84 96 90M136 87Q120 84 104 90M98.5 176a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></g>':'<path d="M100 78V225" stroke="rgba(0,60,50,.3)" stroke-width="1" fill="none"/>';
+  P.filter(function(p){return p.v===S.v}).forEach(function(p){
+    var on=filtered()&&hits(p),dim=filtered()&&!on,xs=p.m?[p.x,200-p.x]:[p.x];
+    xs.forEach(function(x,i){
+      h+='<g class="pt a-'+p.a+(on?" on":"")+(dim?" dim":"")+(!filtered()?" nm":"")+(S.sel===p.id?" sel":"")+'" tabindex="0" role="button" data-id="'+p.id+'" aria-label="'+p.id+" "+p.n+'"><circle class="p" cx="'+x+'" cy="'+p.y+'" r="6"/><circle class="d" cx="'+x+'" cy="'+p.y+'" r="5"/><circle class="r" cx="'+x+'" cy="'+p.y+'" r="8.5"/><text x="'+(x+(i?-1:1)*8)+'" y="'+(p.y+2.5)+'" text-anchor="'+(i?"end":"start")+'">'+p.id+'</text></g>'})});
+  $("svg").innerHTML=h}
+function chips(){
+  $("cc").innerHTML=Object.keys(C).map(function(k){return '<button class="chip'+(S.c[k]?" on":"")+'" data-c="'+k+'">'+C[k]+'</button>'}).join("");
+  $("ac").innerHTML=Object.keys(A).map(function(k){return '<button class="chip'+(S.a===k?" on":"")+'" data-a="'+k+'">'+A[k]+'</button>'}).join("")}
+function item(p){return '<button class="it'+(S.sel===p.id?" sel":"")+'" data-id="'+p.id+'"><span><b>'+p.id+'</b> '+p.n+'</span><small>'+A[p.a]+'</small></button>'}
+function lists(){
+  var r=P.filter(hits);
+  $("lt").textContent=filtered()?"Passende Punkte ("+r.length+")":"Alle Punkte ("+P.length+")";
+  $("ls").innerHTML=r.length?r.map(item).join(""):'<p class="empty">Keine Treffer – wähle andere Beschwerden oder Bereiche.</p>';
+  var f=D.fav.map(pt).filter(Boolean);
+  $("fv").innerHTML=f.length?f.map(item).join(""):'<p class="empty">Markiere Punkte mit ☆, um sie hier zu sammeln.</p>'}
+function detail(){
+  var p=S.sel&&pt(S.sel);
+  if(!p){$("det").innerHTML='<p class="empty">Noch kein Punkt gewählt.</p>';return}
+  var fav=D.fav.indexOf(p.id)>-1;
+  $("det").innerHTML='<h3>'+p.id+" · "+p.n+'</h3><div class="zh">'+A[p.a]+(p.vagus?" · Vagus-Bezug":"")+'</div><p><b>Lage:</b> '+p.loc+'</p><p><b>Anwendung:</b> '+p.how+'</p><div class="chips">'+p.ind.map(function(i){return '<span class="chip">'+C[i]+'</span>'}).join("")+'</div>'+(p.w?'<p class="warn">⚠ '+p.w+'</p>':"")+'<div class="row"><button class="btn alt" id="fb">'+(fav?"★ Favorit":"☆ Favorit")+'</button><button class="btn" id="tb">▶ 60-s-Timer</button><span class="tm" id="tm">1:00</span></div><h2>Meine Notiz</h2><textarea id="nt" placeholder="Eigene Erfahrungen …">'+(D.notes[p.id]||"")+'</textarea>';
+  $("fb").onclick=function(){var i=D.fav.indexOf(p.id);i>-1?D.fav.splice(i,1):D.fav.push(p.id);save();detail();lists()};
+  $("tb").onclick=startTimer;
+  $("nt").oninput=function(){D.notes[p.id]=this.value;save()}}
+function startTimer(){
+  clearInterval(timer);var t=60,el=$("tm");el.textContent="1:00";
+  timer=setInterval(function(){t--;if(!$("tm")){clearInterval(timer);return}
+    $("tm").textContent=Math.floor(t/60)+":"+("0"+t%60).slice(-2);
+    if(t<=0){clearInterval(timer);$("tm").textContent="Fertig ✓";try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}},1000)}
+function pick(id){
+  var p=pt(id);S.sel=id;if(p&&p.v!==S.v){S.v=p.v;tabs()}
+  clearInterval(timer);render()}
+function tabs(){document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.v===S.v)})}
+function render(){body();chips();lists();detail()}
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){S.v=b.dataset.v;tabs();body()}});
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-c],[data-a],[data-id]");if(!t)return;
+  if(t.dataset.c){S.c[t.dataset.c]?delete S.c[t.dataset.c]:S.c[t.dataset.c]=1;render()}
+  else if(t.dataset.a){S.a=S.a===t.dataset.a?"":t.dataset.a;render()}
+  else pick(t.dataset.id)});
+document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("pt")){e.preventDefault();pick(e.target.dataset.id)}});
+$("q").oninput=function(){S.q=this.value.trim().toLowerCase();render()};
+render();
+</script>
+</body>
+</html>

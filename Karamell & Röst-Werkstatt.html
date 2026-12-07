@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karamell & Röst-Werkstatt</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14110d;--card:#201b14;--line:#3a3022;--tx:#f1e8d6;--mu:#a89878;--gold:#d9a93f;--gold2:#f2cf74;--ok:#7bb26b;--bad:#d96a4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme]){--bg:#faf5ea;--card:#fffdf7;--line:#e4d7bb;--tx:#2a2216;--mu:#7a6a4c;--gold:#a8741a;--gold2:#8a5d10}}
+:root[data-theme="light"]{--bg:#faf5ea;--card:#fffdf7;--line:#e4d7bb;--tx:#2a2216;--mu:#7a6a4c;--gold:#a8741a;--gold2:#8a5d10}
+:root[data-theme="schoko"]{--bg:#1b110c;--card:#2a1a12;--line:#4a3123;--tx:#f3e4d6;--mu:#b49580;--gold:#e0a46b;--gold2:#f5c795}
+:root[data-theme="wald"]{--bg:#0f1a14;--card:#17261d;--line:#2a4234;--tx:#e4f0e6;--mu:#8fae98;--gold:#8fcf8a;--gold2:#b8e8b0}
+:root[data-theme="ozean"]{--bg:#0c1621;--card:#132434;--line:#244159;--tx:#e3eef7;--mu:#8aa8bf;--gold:#4fb3e8;--gold2:#8fd3f5}
+:root[data-theme="rose"]{--bg:#fdf1f3;--card:#fff8f9;--line:#f0cdd5;--tx:#3a2229;--mu:#8a5f6b;--gold:#e58aa5;--gold2:#a3294d}
+:root[data-theme="nacht"]{--bg:#000;--card:#0e0e0e;--line:#2a2a2a;--tx:#eee;--mu:#999;--gold:#d9a93f;--gold2:#f2cf74}
+.top{flex-wrap:wrap}
+#pv{display:none;background:#fff;color:#222;max-width:800px;margin:0 auto;padding:24px;font:16px/1.5 Barlow,system-ui,sans-serif}
+#pv h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.06em;color:#8a5d10;font-size:2.2rem;margin:0}
+#pv h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.06em;color:#8a5d10;font-size:1.4rem;margin:18px 0 6px;border-bottom:2px solid #d9a93f}
+#pv li{margin:4px 0}#pv ul{list-style:none;padding:0}
+body.pvon{background:#fff}body.pvon .wrap{display:none}body.pvon #pv{display:block}
+@media print{.wrap,.toast{display:none!important}#pv{display:block!important}#pv .noprint{display:none}body{background:#fff}}
+.sel{background:var(--card);color:var(--tx);border:1px solid var(--gold);border-radius:10px;padding:6px 8px;font:inherit;font-size:.85rem}
+.mixr{display:flex;align-items:center;gap:8px;margin-top:6px}.mixr span{min-width:150px;font-size:.88rem}.mixr input{flex:1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--gold);padding:8px 14px;border-radius:10px;display:none;z-index:9;max-width:90%;font-size:.9rem}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Barlow,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1,h2{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.06em;font-weight:400;margin:0;color:var(--gold2)}
+h1{font-size:2.4rem;line-height:1}h2{font-size:1.4rem;margin-bottom:8px}
+.sub{color:var(--mu);margin:2px 0 14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.chip{background:transparent;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 6px;font:inherit;font-size:.9rem;cursor:pointer;text-align:center}
+.chip .e{font-size:1.4rem;display:block}
+.chip.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg button{flex:1}
+button{font-family:inherit}
+.btn{background:var(--gold);color:#1a140a;border:0;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem}
+.btn.gh{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+label{color:var(--mu);font-size:.85rem;display:block;margin:10px 0 4px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+input[type=text],textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.big{font-family:"Bebas Neue",Impact,sans-serif;font-size:2rem;color:var(--gold2)}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border:0}
+ul.list input{accent-color:var(--gold);width:20px;height:20px}
+ul.list li.done span{text-decoration:line-through;color:var(--mu)}
+ul.list .q{margin-left:auto;font-weight:600;color:var(--gold2);white-space:nowrap}
+ol.steps{padding:0;margin:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--line)}
+ol.steps li:last-child{border:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a140a;font-family:"Bebas Neue",Impact,sans-serif;font-size:1.2rem;text-align:center;line-height:30px}
+.heat{display:inline-flex;gap:3px;vertical-align:middle}
+.heat i{width:10px;height:14px;border-radius:3px;background:var(--line)}
+.heat i.f{background:var(--bad)}
+.tip{background:color-mix(in srgb,var(--gold) 12%,transparent);border-left:3px solid var(--gold);padding:8px 10px;border-radius:6px;margin-top:10px;font-size:.92rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;text-align:center}
+.stats div{background:var(--bg);border-radius:10px;padding:8px}
+.stats small{color:var(--mu);display:block}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 0;color:var(--mu)}
+.timer{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:5}
+.timer.ring{animation:p 1s infinite}
+@keyframes p{50%{background:color-mix(in srgb,var(--gold) 35%,var(--card))}}
+.sm{font-size:.82rem;color:var(--mu)}
+.mini{padding:5px 10px;font-size:.85rem}
+.fav{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div><h1>Karamell &amp; Röst-Werkstatt</h1><p class="sub">Gebrannte Nüsse, Kerne &amp; mehr – berechnet, geführt, gespeichert.</p></div>
+  <div class="row"><select id="themeSel" class="sel" aria-label="Farbthema"><option value="dark">Dunkelgold</option><option value="nacht">Nacht (schwarz)</option><option value="schoko">Schoko</option><option value="wald">Waldgrün</option><option value="ozean">Ozean</option><option value="light">Hell</option><option value="rose">Rosé</option><option value="auto">System</option></select><button class="btn gh mini" id="fsBtn">⛶ Vollbild</button><button class="btn gh mini" id="prBtn">🖨 Rezept drucken</button></div><div id="toast" class="toast"></div>
+ </div>
+
+ <div class="card"><h2>1 · Zutat</h2><div class="grid" id="ing"></div><div class="tip" id="ingTip"></div></div>
+
+ <div class="card"><h2>2 · Stil &amp; Süße</h2>
+  <div class="row seg" id="mode"></div>
+  <label>Süßungsmittel – mehrere antippen zum Mischen</label><div class="row" id="sw"></div><div id="swMix"></div>
+  <label>Gewürzprofil</label><div class="row" id="sp"></div>
+ </div>
+
+ <div class="card"><h2>3 · Menge</h2>
+  <div class="row"><span class="big" id="amtV"></span><span class="sm">Gramm Nüsse/Kerne</span></div>
+  <input type="range" id="amt" min="50" max="1000" step="10">
+  <div class="row" id="quick" style="margin-top:6px"></div>
+ </div>
+
+ <div class="card"><h2>Zutatenliste</h2><ul class="list" id="list"></ul>
+  <div class="row" style="margin-top:10px"><button class="btn gh mini" id="copyList">Einkaufsliste kopieren</button><span class="sm" id="msg"></span></div>
+ </div>
+
+ <div class="card"><h2>Zubereitung</h2><div class="sm" style="margin-bottom:6px">Hitze: <span class="heat" id="heat"></span> <span id="heatT"></span></div>
+  <ol class="steps" id="steps"></ol><div class="tip" id="tip"></div></div>
+
+ <div class="card"><h2>Nährwerte (Schätzung)</h2><div class="stats" id="stats"></div>
+  <p class="sm">Pro Portion zu 30 g fertiger Mischung, grobe Richtwerte. Maßvoll genießen – eine kleine Handvoll reicht.</p></div>
+
+ <div class="card"><h2>Haltbarkeit &amp; Verpacken</h2><div id="keep"></div></div>
+
+ <div class="card"><h2>Fehler-Doktor</h2>
+  <details><summary>Der Zucker klumpt und wird nicht glasig</summary><p>Das ist der Sand-Moment. Ununterbrochen weiterrühren und die Hitze leicht senken – der Zucker schmilzt von selbst wieder.</p></details>
+  <details><summary>Das Karamell schmeckt bitter</summary><p>Zu heiß oder zu lange. Ab dem Schmelzen sofort vom Herd. Gewürze erst zum Schluss unterrühren.</p></details>
+  <details><summary>Alles klebt zusammen</summary><p>Nicht sofort auskühlen lassen: Noch warm mit zwei Gabeln auf Backpapier trennen.</p></details>
+  <details><summary>Die Nüsse sind weich/zäh statt knusprig</summary><p>Vollständig auskühlen, luftdicht lagern. Bei Honig bleibt der Überzug naturgemäß zäher – kurz im Ofen bei 150 °C nachtrocknen.</p></details>
+  <details><summary>Die Pfanne ist ein Krampf zu reinigen</summary><p>Mit heißem Wasser füllen und kurz aufkochen – das Karamell löst sich von allein.</p></details>
+ </div>
+
+ <div class="card"><h2>Notizen &amp; Favoriten</h2>
+  <textarea id="note" rows="2" placeholder="Eigene Notiz zu diesem Rezept …"></textarea>
+  <div class="row" style="margin:8px 0"><input type="text" id="favName" placeholder="Name, z. B. Weihnachtsmandeln" style="flex:1;min-width:160px"><button class="btn" id="saveFav">Rezept speichern</button></div>
+  <div id="favs"></div>
+  <div class="row" style="margin-top:8px"><button class="btn gh mini" id="copyJson">Als JSON kopieren</button><button class="btn gh mini" id="reset">Zurücksetzen</button></div>
+  <p class="sm">Zum Drucken oder als PDF: im Menü der Seite „Export → PDF“ wählen.</p>
+ </div>
+</div>
+
+<div class="wrap" style="padding-top:0"><div class="timer" id="timer">
+ <span class="big" id="tv">00:00</span>
+ <button class="btn mini" id="tStart">Start</button><button class="btn gh mini" id="tStop">Stopp</button>
+ <button class="btn gh mini" data-m="3">3 min</button><button class="btn gh mini" data-m="5">5 min</button><button class="btn gh mini" data-m="10">10 min</button>
+</div></div>
+
+<div id="pv"></div>
+<script>
+var N=[
+{n:"Mandeln",e:"🌰",r:1,k:580,h:3,t:"Ganze Mandeln mit Haut geben den klassischen Biss."},
+{n:"Haselnüsse",e:"🌰",r:1,k:640,h:3,t:"Vorher kurz trocken anrösten, dann löst sich die Haut leichter."},
+{n:"Erdnüsse",e:"🥜",r:1,k:590,h:3,t:"Ungesalzen und ohne Schale nehmen."},
+{n:"Cashews",e:"🥜",r:.9,k:570,h:3,t:"Etwas weicher – Hitze früh reduzieren."},
+{n:"Walnüsse",e:"🌰",r:.75,k:690,h:2,t:"Ölreich und bitterempfindlich: sanft erhitzen."},
+{n:"Pekannüsse",e:"🌰",r:.75,k:700,h:2,t:"Perfekt mit Zimt und Ahorn-Note."},
+{n:"Kürbiskerne",e:"🎃",r:.75,k:560,h:2,t:"Dünn und hitzeempfindlich – nach dem Schmelzen sofort vom Herd."},
+{n:"Sonnenblumenkerne",e:"🌻",r:.75,k:580,h:2,t:"Klein und schnell fertig. Gut für Müsli-Topping."},
+{n:"Pinienkerne",e:"🌲",r:.7,k:670,h:1,t:"Sehr empfindlich, brennen in Sekunden an."},
+{n:"Sesam",e:"⚪",r:.7,k:570,h:1,t:"Ergibt Krokant-Platten – dünn ausstreichen."},
+{n:"Kichererbsen",e:"🫘",r:.6,k:360,h:2,t:"Gekocht gut abtrocknen, am besten vorher im Ofen knusprig backen."},
+{n:"Haferflocken",e:"🌾",r:.6,k:370,h:1,t:"Als Granola-Cluster, Karamell zuletzt unterheben."},
+{n:"Kaffeebohnen",e:"☕",r:.5,k:0,h:2,t:"Nur als Deko – nicht in großen Mengen essen."},
+{n:"Popcorn",e:"🍿",r:.8,k:390,h:1,t:"Erst ganz am Ende in das fertige Karamell rühren."}];
+var SW=[
+{n:"Weißer Zucker",f:1,sand:1,k:400,t:"Klassisch, klare Sand-Phase."},
+{n:"Rohrzucker",f:1,sand:1,k:395,t:"Feines Melassearoma, bräunt früher."},
+{n:"Brauner Kandis",f:1,sand:1,k:395,t:"Grob zerkleinern, wird schnell dunkel – Hitze früh drosseln."},
+{n:"Honig",f:.7,sand:0,k:300,t:"Keine Sand-Phase, brennt leicht. Ergibt zäheren Glanz."},
+{n:"Kokosblütenzucker",f:1,sand:1,k:375,t:"Malzig-karamellig, karamellisiert sehr schnell."}];
+var SP=[
+{n:"Pur",tsp:0,s:""},
+{n:"Vanille",tsp:1,s:"Vanillezucker"},
+{n:"Zimt",tsp:1.5,s:"Zimt"},
+{n:"Lebkuchen",tsp:2,s:"Lebkuchengewürz"},
+{n:"Kakao",tsp:2,s:"Kakaopulver"},
+{n:"Orange",tsp:1,s:"Orangenabrieb"},
+{n:"Paprika",tsp:2,s:"Paprika edelsüß/geräuchert"},
+{n:"Rosmarin-Thymian",tsp:1.5,s:"Rosmarin &amp; Thymian"},
+{n:"Curry",tsp:2,s:"Currypulver"},
+{n:"Chili",tsp:.75,s:"Chiliflocken"}];
+var D={ing:0,mode:"süß",swm:{0:100},sp:1,amt:200,note:"",favs:[],theme:"dark"};
+function mixSW(){var ks=Object.keys(S.swm||{}).filter(function(k){return SW[k]});if(!ks.length){S.swm={0:100};ks=["0"]}var tot=0;ks.forEach(function(k){tot+=S.swm[k]});var f=0,sd=0,kc=0,names=[],tips=[],honey=0,dark=0;ks.forEach(function(k){var w=S.swm[k]/tot,o=SW[k];f+=w*o.f;sd+=w*o.sand;kc+=w*o.k;names.push(ks.length>1?o.n+" "+Math.round(w*100)+" %":o.n);tips.push(o.t);if(+k===3)honey=w;if(+k===2||+k===4)dark=1});return{f:f,sandf:sd,sand:sd>=.5,k:kc,n:names.join(" + "),t:tips.join(" "),honey:honey,dark:dark}}
+function updMix(){var t=0;Object.keys(S.swm).forEach(function(k){t+=S.swm[k]});Array.prototype.forEach.call(document.querySelectorAll("#swMix .mixr"),function(d){var k=d.dataset.k;d.firstChild.textContent=SW[k].n+" · "+Math.round(S.swm[k]/t*100)+" %"})}
+var S=JSON.parse(JSON.stringify(D));
+try{var raw=localStorage.getItem("roest");if(raw){S=Object.assign(S,JSON.parse(raw))}}catch(e){}
+function save(){try{localStorage.setItem("roest",JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function r5(x){return x<20?Math.round(x*2)/2:Math.round(x/5)*5}
+function fmt(x){return String(x).replace(".",",")}
+
+function chips(id,arr,key,fn){var c=$(id);c.innerHTML="";arr.forEach(function(o,i){var b=document.createElement("button");b.className="chip"+(S[key]===i?" on":"");b.innerHTML=(o.e?'<span class="e">'+o.e+'</span>':"")+o.n;b.onclick=function(){S[key]=i;render()};c.appendChild(b)})}
+
+function calc(){
+ var I=N[S.ing],W=mixSW(),P=SP[S.sp],a=S.amt,sweet=S.mode==="süß",L=[],steps=[],tip="";
+ var sug,wat=0,oil=0,salt;
+ var heat=I.h;
+ if(sweet){
+  sug=a*I.r*W.f;wat=sug*(.5*W.sandf+.15*(1-W.sandf));salt=a*.004;
+  L.push([I.n,a,"g"],[W.n,r5(sug),"g"],[W.sand?"Wasser":"Wasser (nur ein Schluck)",r5(wat),"ml"],["Salz",Math.max(.5,Math.round(a/200*.5*10)/10)," Prise"]);
+  if(P.tsp){var q=Math.round(a/200*P.tsp*10)/10;L.push([P.s.replace("&amp;","&"),q,"TL"])}
+  if(W.honey>0)heat=Math.min(heat,W.honey>.5?1:2);
+  if(W.dark)heat=Math.min(heat,2);
+ }else{
+  sug=a*.04;oil=a*.05;salt=a*.012;heat=Math.min(heat,2);
+  L.push([I.n,a,"g"],["Öl (neutral)",r5(oil),"g"],["Salz",Math.round(salt*10)/10,"g"],[W.n+" (für die Kruste)",r5(sug),"g"]);
+  if(P.tsp){var q2=Math.round(a/200*P.tsp*10)/10;L.push([P.s.replace("&amp;","&"),q2,"TL"])}
+ }
+ var spn=P.s.replace("&amp;","&");
+ if(sweet){
+  steps.push(["Alles bereitstellen, Backpapier auslegen, Pfanne (beschichtet, breit) wählen.",0]);
+  if(W.sand){
+   steps.push(["Zucker, Wasser, Salz und "+I.n+" in die Pfanne geben und aufkochen.",0]);
+   steps.push(["Bei mittlerer Hitze einkochen lassen, bis die Flüssigkeit verdampft ist.",Math.max(4,Math.round(4+a/100))]);
+   steps.push(["Sand-Moment: Der Zucker wird weiß und krümelig – jetzt ununterbrochen rühren und Hitze reduzieren.",0]);
+   steps.push(["Weiterrühren, bis der Zucker schmilzt, glänzt und goldbraun karamellisiert.",Math.max(3,Math.round(2+a/100))]);
+  }else{
+   steps.push(["Honig mit dem Schluck Wasser und Salz bei niedriger Hitze erwärmen.",2]);
+   steps.push(["Nüsse zugeben und ständig rühren, bis alles glänzt und leicht zäh wird.",4]);
+  }
+  steps.push([P.tsp?spn+" jetzt unterrühren (nicht länger erhitzen, sonst wird es bitter).":"Sofort vom Herd nehmen.",0]);
+  steps.push(["Auf Backpapier geben, mit zwei Gabeln trennen und vollständig auskühlen lassen.",20]);
+ }else{
+  steps.push(["Pfanne ohne Fett erhitzen, "+I.n+" bei mittlerer Hitze trocken anrösten.",4]);
+  steps.push(["Öl, Salz"+(P.tsp?" und "+spn:"")+" dazugeben, gut durchschwenken.",2]);
+  steps.push(["Eine kleine Menge "+W.n+" einrühren, bis eine dünne Kruste entsteht.",2]);
+  steps.push(["Auf Backpapier ausbreiten und abkühlen lassen – knusprig wird es erst kalt.",15]);
+ }
+ tip=I.t+" "+(sweet?W.t:"Herzhaft braucht sanfte Hitze, damit Gewürze nicht verbrennen.");
+ var kc=I.k*a/100+(sweet?W.k*sug/100:W.k*sug/100+9*oil)+0;
+ var total=a+sug+oil;kc=Math.round(kc);
+ var per=Math.round(kc/total*30);
+ var zu=Math.round((sweet?sug:sug)/total*30);
+ var fat=Math.round((I.k>500?I.k*.8/9:I.k*.15/9)*a/100/total*30+oil/total*30);
+ return{L:L,steps:steps,tip:tip,heat:heat,per:per,zu:zu,fat:fat,total:Math.round(total),sweet:sweet,done:0}
+}
+
+var timerEnd=0,tInt=null;
+function tick(){var s=Math.max(0,Math.round((timerEnd-Date.now())/1000));$("tv").textContent=("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2);if(s<=0&&tInt){clearInterval(tInt);tInt=null;$("timer").classList.add("ring");try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}
+function startT(m){timerEnd=Date.now()+m*60000;$("timer").classList.remove("ring");if(tInt)clearInterval(tInt);tInt=setInterval(tick,250);tick()}
+var tm=5;
+$("tStart").onclick=function(){startT(tm)};
+$("tStop").onclick=function(){if(tInt)clearInterval(tInt);tInt=null;$("timer").classList.remove("ring");$("tv").textContent=("0"+tm).slice(-2)+":00"};
+Array.prototype.forEach.call(document.querySelectorAll("[data-m]"),function(b){b.onclick=function(){tm=+b.getAttribute("data-m");startT(tm)}});
+
+var checked={};
+function render(){
+ var rt=document.documentElement;if(S.theme==="auto")rt.removeAttribute("data-theme");else rt.setAttribute("data-theme",S.theme);$("themeSel").value=S.theme;save();var C=calc();
+ chips("ing",N,"ing");$("ingTip").textContent=N[S.ing].t;
+ var m=$("mode");m.innerHTML="";["süß","herzhaft"].forEach(function(x){var b=document.createElement("button");b.className="chip"+(S.mode===x?" on":"");b.textContent=x==="süß"?"🍯 Süß (gebrannt)":"🧂 Herzhaft (geröstet)";b.onclick=function(){S.mode=x;if(x==="herzhaft"&&S.sp<6)S.sp=6;if(x==="süß"&&S.sp>=6)S.sp=1;render()};m.appendChild(b)});
+ var s=$("sw");s.innerHTML="";SW.forEach(function(o,i){var b=document.createElement("button");b.className="chip"+(S.swm[i]!==undefined?" on":"");b.textContent=o.n;b.onclick=function(){if(S.swm[i]!==undefined){if(Object.keys(S.swm).length>1)delete S.swm[i]}else{S.swm[i]=50}render()};s.appendChild(b)});
+ var mx=$("swMix");mx.innerHTML="";var mk=Object.keys(S.swm);if(mk.length>1){mk.forEach(function(k){var d=document.createElement("div");d.className="mixr";d.dataset.k=k;var sp=document.createElement("span");var r=document.createElement("input");r.type="range";r.min=5;r.max=100;r.value=S.swm[k];r.oninput=function(){S.swm[k]=+r.value;updMix()};r.onchange=function(){render()};d.appendChild(sp);d.appendChild(r);mx.appendChild(d)});updMix()}
+ var p=$("sp");p.innerHTML="";SP.forEach(function(o,i){var ok=(S.mode==="süß")?i<6:(i===0||i>=6);if(!ok)return;var b=document.createElement("button");b.className="chip"+(S.sp===i?" on":"");b.textContent=o.n;b.onclick=function(){S.sp=i;render()};p.appendChild(b)});
+ $("amt").value=S.amt;$("amtV").textContent=S.amt;
+ var l=$("list");l.innerHTML="";C.L.forEach(function(x){var li=document.createElement("li");var k=x[0];if(checked[k])li.className="done";li.innerHTML='<input type="checkbox"'+(checked[k]?" checked":"")+'><span>'+k+'</span><span class="q">'+fmt(x[1])+(x[2].charAt(0)===" "?x[2]:" "+x[2])+'</span>';li.firstChild.onchange=function(){checked[k]=this.checked;li.className=this.checked?"done":""};l.appendChild(li)});
+ var st=$("steps");st.innerHTML="";C.steps.forEach(function(x){var li=document.createElement("li");li.innerHTML=x[0];if(x[1]){var b=document.createElement("button");b.className="btn gh mini";b.style.marginLeft="8px";b.textContent="⏱ "+x[1]+" min";b.onclick=function(){tm=x[1];startT(x[1])};li.appendChild(b)}st.appendChild(li)});
+ var h=$("heat");h.innerHTML="";for(var i=1;i<=4;i++){var e=document.createElement("i");if(i<=C.heat+1)e.className="f";h.appendChild(e)}
+ $("heatT").textContent=["sehr sanft","sanft","mittel","mittel bis kräftig"][C.heat];
+ $("tip").textContent=C.tip;
+ $("stats").innerHTML='<div><small>Kalorien</small><b>'+C.per+' kcal</b></div><div><small>Zucker</small><b>~'+C.zu+' g</b></div><div><small>Fett</small><b>~'+C.fat+' g</b></div><div><small>Ausbeute</small><b>~'+C.total+' g</b></div>';
+ var kp=C.sweet?["Luftdicht und trocken lagern – Schraubglas oder Dose.","Haltbar etwa 3–4 Wochen bei Zimmertemperatur.","Honig-Varianten eher 1–2 Wochen und kühl lagern.","Geschenk: Cellophantüte, Band und ein Etikett mit Datum."]:["Komplett abgekühlt in eine Dose füllen.","Haltbar etwa 2–3 Wochen, Gewürze verlieren mit der Zeit Aroma.","Walnüsse und Pekannüsse werden schneller ranzig – klein ansetzen."];
+ $("keep").innerHTML="<ul style='margin:0;padding-left:20px'>"+kp.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>";
+ $("note").value=S.note;
+ var f=$("favs");f.innerHTML="";S.favs.forEach(function(x,i){var d=document.createElement("div");d.className="fav";d.innerHTML="<span>"+x.name.replace(/</g,"&lt;")+' <span class="sm">· '+N[x.s.ing].n+", "+x.s.amt+" g</span></span>";var w=document.createElement("span");var a=document.createElement("button");a.className="btn gh mini";a.textContent="Laden";a.onclick=function(){var keep=S.favs;S=JSON.parse(JSON.stringify(Object.assign({},D,x.s,{favs:keep,theme:S.theme})));render();window.scrollTo(0,0)};var r=document.createElement("button");r.className="btn gh mini";r.style.marginLeft="6px";r.textContent="✕";r.onclick=function(){S.favs.splice(i,1);render()};w.appendChild(a);w.appendChild(r);d.appendChild(w);f.appendChild(d)});
+}
+$("amt").oninput=function(){S.amt=+this.value;render()};
+var q=$("quick");[100,200,300,500,1000].forEach(function(v){var b=document.createElement("button");b.className="btn gh mini";b.textContent=v+" g";b.onclick=function(){S.amt=v;render()};q.appendChild(b)});
+$("note").oninput=function(){S.note=this.value;save()};
+$("saveFav").onclick=function(){var n=$("favName").value.trim()||(N[S.ing].n+" "+S.mode);var c=JSON.parse(JSON.stringify(S));delete c.favs;delete c.theme;S.favs.push({name:n,s:c});$("favName").value="";render()};
+function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){$("msg").textContent=ok},function(){$("msg").textContent="Kopieren nicht möglich"})}catch(e){$("msg").textContent="Kopieren nicht möglich"}}
+$("copyList").onclick=function(){var C=calc();copy("Einkauf – "+N[S.ing].n+" ("+S.mode+")\n"+C.L.map(function(x){return"- "+x[0]+": "+fmt(x[1])+(x[2].charAt(0)===" "?x[2]:" "+x[2])}).join("\n"),"Liste kopiert ✓")};
+$("copyJson").onclick=function(){copy(JSON.stringify(S,null,1),"JSON kopiert ✓")};
+$("reset").onclick=function(){var keep=S.favs;S=Object.assign({},D,{favs:keep,swm:{0:100},theme:S.theme});checked={};render()};
+$("themeSel").onchange=function(){S.theme=this.value;render()};
+function buildPV(){var C=calc(),I=N[S.ing],W=mixSW(),b=document.body;var q=function(x){return fmt(x[1])+(x[2].charAt(0)===" "?x[2]:" "+x[2])};
+var h='<div class="noprint" style="margin-bottom:14px"><button class="btn" id="pvBack">← Zurück</button> <button class="btn gh" id="pvPrint">Drucken</button><p style="color:#666;font-size:.9rem">Zum Drucken oder als PDF im Seitenmenü „Export → PDF“ wählen.</p></div>';
+h+='<h1>'+I.n+' – '+S.mode+'</h1><p>'+W.n+' · '+SP[S.sp].n+' · '+S.amt+' g Ausgangsmenge · ca. '+C.total+' g Ausbeute</p>';
+h+='<h2>Zutaten</h2><ul>'+C.L.map(function(x){return'<li>☐ <b>'+q(x)+'</b> '+x[0]+'</li>'}).join("")+'</ul>';
+h+='<h2>Zubereitung</h2><ol>'+C.steps.map(function(x){return'<li>'+x[0]+(x[1]?' <i>('+x[1]+' min)</i>':'')+'</li>'}).join("")+'</ol>';
+h+='<p><i>'+C.tip+'</i></p><p>Pro 30 g: ca. '+C.per+' kcal, ~'+C.zu+' g Zucker.</p>';
+if(S.note)h+='<h2>Notizen</h2><p>'+S.note.replace(/</g,"&lt;").replace(/\n/g,"<br>")+'</p>';
+h+='<p style="color:#888;font-size:.8rem">Karamell &amp; Röst-Werkstatt · '+new Date().toLocaleDateString("de-DE")+'</p>';
+$("pv").innerHTML=h;b.classList.add("pvon");window.scrollTo(0,0);
+$("pvBack").onclick=function(){b.classList.remove("pvon")};
+$("pvPrint").onclick=function(){try{window.print()}catch(e){}toast("Falls nichts passiert: Seitenmenü → Export → PDF.")}}
+$("prBtn").onclick=buildPV;
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},4500)}
+$("fsBtn").onclick=function(){var d=document,e=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{var f=e.requestFullscreen||e.webkitRequestFullscreen;if(!f)throw 0;var p=f.call(e);if(p&&p.catch)p.catch(function(){toast("Vollbild wird hier blockiert – Seite im eigenen Browser-Tab öffnen oder zum Home-Bildschirm hinzufügen.")})}}catch(x){toast("Vollbild wird von diesem Browser nicht unterstützt – Seite zum Home-Bildschirm hinzufügen.")}};
+render();
+</script>
+</body>
+</html>

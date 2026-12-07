@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="caramel">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karamell & Röst-Werkstatt – Interaktiver Rezept-Rechner</title>
+<style>
+  :root {
+    --bg: #fdf8f3;
+    --surface: #ffffff;
+    --surface-alt: #f5ebe0;
+    --text: #2d1e12;
+    --text-muted: #6e5846;
+    --primary: #b85d19;
+    --primary-hover: #964911;
+    --accent: #d9822b;
+    --border: #e3d5c8;
+    --shadow: 0 8px 24px rgba(45, 30, 18, 0.08);
+    --badge-bg: #faedcd;
+    --badge-text: #7f4f24;
+    --success: #2a7b4c;
+    --warn: #c05621;
+  }
+
+  [data-theme="ocean"] {
+    --bg: #0b192c;
+    --surface: #132743;
+    --surface-alt: #1b365d;
+    --text: #eef4fa;
+    --text-muted: #a3bcd6;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --accent: #60a5fa;
+    --border: #254470;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --badge-bg: #1e3a5f;
+    --badge-text: #93c5fd;
+    --success: #34d399;
+    --warn: #fbbf24;
+  }
+
+  [data-theme="forest"] {
+    --bg: #f3f7f2;
+    --surface: #ffffff;
+    --surface-alt: #e4ede2;
+    --text: #1c2b1e;
+    --text-muted: #526855;
+    --primary: #386641;
+    --primary-hover: #294d30;
+    --accent: #6a994e;
+    --border: #cddbc9;
+    --shadow: 0 8px 24px rgba(28, 43, 30, 0.08);
+    --badge-bg: #dce8d8;
+    --badge-text: #2c5234;
+    --success: #2d6a4f;
+    --warn: #bc6c25;
+  }
+
+  [data-theme="dark"] {
+    --bg: #141416;
+    --surface: #1f1f23;
+    --surface-alt: #2a2a30;
+    --text: #f3f4f6;
+    --text-muted: #9ca3af;
+    --primary: #e07a38;
+    --primary-hover: #c96626;
+    --accent: #f4a261;
+    --border: #36363e;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --badge-bg: #32261e;
+    --badge-text: #f4a261;
+    --success: #4ade80;
+    --warn: #fbbf24;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    padding-bottom: 3rem;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .brand-icon {
+    font-size: 1.7rem;
+  }
+
+  .brand h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .brand p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+    color: #fff;
+  }
+
+  select.theme-select {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  main {
+    max-width: 1120px;
+    margin: 1.5rem auto;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 880px) {
+    main {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.6rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.15rem;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+
+  .grid-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .option-chip {
+    background: var(--surface-alt);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.55rem 0.65rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .option-chip:hover {
+    border-color: var(--accent);
+  }
+
+  .option-chip.active {
+    border-color: var(--primary);
+    background: var(--badge-bg);
+    color: var(--badge-text);
+  }
+
+  .option-chip .chip-title {
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .option-chip .chip-sub {
+    font-size: 0.74rem;
+    opacity: 0.85;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+    height: 6px;
+    cursor: pointer;
+  }
+
+  input[type="number"] {
+    width: 82px;
+    padding: 0.4rem 0.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-align: right;
+  }
+
+  .preset-btns {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .preset-btn {
+    font-size: 0.76rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    background: var(--surface-alt);
+    padding: 0.3rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .mode-btn.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .ingredient-list {
+    list-style: none;
+  }
+
+  .ingredient-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px dashed var(--border);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.12s;
+  }
+
+  .ingredient-item:hover {
+    background: var(--surface-alt);
+  }
+
+  .ingredient-item.checked {
+    opacity: 0.52;
+    text-decoration: line-through;
+  }
+
+  .ing-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .ing-check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .ing-amount {
+    font-weight: 700;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .info-banner {
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    border-left: 4px solid var(--primary);
+    padding: 0.75rem 0.95rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    margin-top: 1rem;
+  }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.6rem;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .stat-lbl {
+    font-size: 0.73rem;
+    color: var(--text-muted);
+  }
+
+  .step-card {
+    background: var(--surface-alt);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .step-card.active-step {
+    border-color: var(--primary);
+    background: var(--surface);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+
+  .step-card.done-step {
+    opacity: 0.6;
+  }
+
+  .step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
+  }
+
+  .step-num {
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: var(--primary);
+  }
+
+  .heat-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: var(--badge-bg);
+    color: var(--badge-text);
+  }
+
+  .step-text {
+    font-size: 0.9rem;
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .timer-display {
+    font-size: 1.6rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+  }
+
+  .timer-controls {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .saved-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .saved-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface-alt);
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .print-only {
+    display: none;
+  }
+
+  @media print {
+    header, .no-print {
+      display: none !important;
+    }
+    body {
+      background: #fff;
+      color: #000;
+    }
+    main {
+      display: block;
+    }
+    .card {
+      box-shadow: none;
+      border: 1px solid #ccc;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-icon">🌰</span>
+      <div>
+        <h1>Karamell & Röst-Werkstatt</h1>
+        <p>Interaktiver Vorbereitungs- & Küchenhelfer für Nüsse, Kerne & Gewürze</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <select class="theme-select" id="themeSelect" aria-label="Farbschema wählen">
+        <option value="caramel">Farbe: Warmes Karamell</option>
+        <option value="ocean">Farbe: Tiefes Ozeanblau</option>
+        <option value="forest">Farbe: Wald & Kräuter</option>
+        <option value="dark">Farbe: Dunkelmodus</option>
+      </select>
+      <button class="btn" id="fullscreenBtn" title="Vollbild umschalten">⛶ Vollbild</button>
+      <button class="btn" onclick="window.print()" title="Rezept drucken">🖨️ Drucken</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- LINKE SPALTE: KONFIGURATION -->
+  <section class="no-print">
+    <div class="card">
+      <div class="card-title">
+        <span>1. Basis & Menge wählen</span>
+        <span id="ratioBadge" class="heat-badge">Verhältnis 1 : 1</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Zutat (Nüsse, Kerne oder Hülsenfrüchte)</label>
+        <div class="grid-options" id="baseGrid"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="weightInput">Menge der Hauptzutat (in Gramm)</label>
+        <div class="slider-row">
+          <input type="range" id="weightSlider" min="50" max="1000" step="25" value="200">
+          <input type="number" id="weightInput" min="25" max="5000" step="25" value="200">
+        </div>
+        <div class="preset-btns">
+          <button class="preset-btn" onclick="setWeight(100)">100 g (Probierportion)</button>
+          <button class="preset-btn" onclick="setWeight(200)">200 g (1 Blech)</button>
+          <button class="preset-btn" onclick="setWeight(400)">400 g (Große Pfanne)</button>
+          <button class="preset-btn" onclick="setWeight(500)">500 g (Vorrat)</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Geschmacksrichtung</label>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="modeSweetBtn" onclick="setMode('sweet')">🍯 Süß & Karamellisiert</button>
+          <button class="mode-btn" id="modeSavoryBtn" onclick="setMode('savory')">🌿 Herzhaft & Würzig</button>
+        </div>
+      </div>
+
+      <!-- Süßungsmittel (nur bei Süß) -->
+      <div class="form-group" id="sweetenerGroup">
+        <label class="form-label">Süßungsmittel</label>
+        <div class="grid-options" id="sweetenerGrid"></div>
+      </div>
+
+      <!-- Gewürzprofil -->
+      <div class="form-group">
+        <label class="form-label">Gewürz- & Aromaprofil</label>
+        <div class="grid-options" id="spiceGrid"></div>
+      </div>
+    </div>
+
+    <!-- Merkliste / Eigene Rezepte speichern -->
+    <div class="card">
+      <div class="card-title">
+        <span>💾 Merkliste & Export</span>
+        <button class="btn btn-primary" onclick="saveCurrentPreset()">+ Kombination merken</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:0.75rem;">
+        Speichere deine Lieblingsmischungen im Browser oder exportiere sie als JSON-Datei.
+      </p>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+        <button class="btn" onclick="exportJSON()">⬇️ JSON speichern</button>
+        <label class="btn" style="cursor:pointer;">
+          ⬆️ JSON laden
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+        </label>
+        <button class="btn" onclick="copyShoppingList()">📋 Einkaufsliste kopieren</button>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+    </div>
+  </section>
+
+  <!-- RECHTE SPALTE: ZUTATEN, TIPPS & SCHRITT-FÜR-SCHRITT -->
+  <section>
+    <div class="card">
+      <div class="card-title">
+        <span id="recipeHeading">2. Zutatenliste</span>
+        <button class="btn no-print" onclick="resetChecks()">☑️ Häkchen zurücksetzen</button>
+      </div>
+
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.6rem;">
+        Klicke auf eine Zutat, um sie beim Abwiegen abzuhaken:
+      </p>
+
+      <ul class="ingredient-list" id="ingredientList"></ul>
+
+      <div class="stats-bar" id="statsBar"></div>
+
+      <div class="info-banner" id="specialTipBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>3. Zubereitung & Küchentimer</span>
+        <span class="heat-badge" id="panRecommendation">Weite Pfanne + Backpapier</span>
+      </div>
+
+      <!-- Eingebauter Timer -->
+      <div class="timer-box no-print">
+        <div>
+          <div style="font-size:0.76rem; color:var(--text-muted); font-weight:600;">KÜCHENTIMER</div>
+          <div class="timer-display" id="timerDisplay">05:00</div>
+        </div>
+        <div class="timer-controls">
+          <button class="btn" onclick="setTimer(180)">3 Min</button>
+          <button class="btn" onclick="setTimer(300)">5 Min</button>
+          <button class="btn" onclick="setTimer(480)">8 Min</button>
+          <button class="btn btn-primary" id="timerToggleBtn" onclick="toggleTimer()">▶ Start</button>
+          <button class="btn" onclick="resetTimer()">↺</button>
+        </div>
+      </div>
+
+      <div id="stepsContainer"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // --- DATENMODELLE ---
+  const BASES = [
+    {
+      id: "almonds",
+      name: "Mandeln",
+      sub: "ganz, mit Haut",
+      ratioSweet: 1.0,
+      heatLevel: "Mittel bis hoch → dann mittel",
+      sensitive: false,
+      note: "Der Klassiker. Die braune Haut sorgt für den besten Halt der Karamellkruste."
+    },
+    {
+      id: "pumpkin",
+      name: "Kürbiskerne",
+      sub: "geschält, grün",
+      ratioSweet: 0.75,
+      heatLevel: "Mittel → dann niedrig",
+      sensitive: true,
+      note: "Kürbiskerne sind flach und empfindlicher gegen Hitze. Sobald der Zucker geschmolzen ist, sofort vom Herd nehmen!"
+    },
+    {
+      id: "hazelnuts",
+      name: "Haselnüsse",
+      sub: "ganz, mit Haut",
+      ratioSweet: 1.0,
+      heatLevel: "Mittel → dann niedrig-mittel",
+      sensitive: false,
+      note: "Beim Rühren löst sich ein Teil der dunklen Schale ab – das ist ganz normal und gibt ein tolles Röstaroma."
+    },
+    {
+      id: "walnuts",
+      name: "Walnüsse / Pekannüsse",
+      sub: "Hälften",
+      ratioSweet: 0.75,
+      heatLevel: "Sanft (niedrig bis mittel)",
+      sensitive: true,
+      note: "Hoher Ölgehalt: Nicht zu stark erhitzen, sonst werden die Nüsse leicht bitter."
+    },
+    {
+      id: "cashews",
+      name: "Cashewkerne",
+      sub: "naturbelassen",
+      ratioSweet: 0.85,
+      heatLevel: "Mittel → dann niedrig",
+      sensitive: true,
+      note: "Werden besonders mürbe und mild-cremig. Nicht zu dunkel rösten."
+    },
+    {
+      id: "peanuts",
+      name: "Erdnüsse",
+      sub: "ungesalzen",
+      ratioSweet: 0.95,
+      heatLevel: "Mittel",
+      sensitive: false,
+      note: "Mit einer kräftigeren Prise Meersalz am Schluss entsteht ein fantastischer Salted-Caramel-Effekt."
+    },
+    {
+      id: "sunflower",
+      name: "Sonnenblumenkerne",
+      sub: "geschält",
+      ratioSweet: 0.75,
+      heatLevel: "Mittel → dann niedrig",
+      sensitive: true,
+      note: "Ideal als knuspriges Topping für Salate, Müsli oder Suppen. Schnell auf dem Backpapier trennen."
+    },
+    {
+      id: "chickpeas",
+      name: "Kichererbsen",
+      sub: "gekocht & abgetrocknet",
+      ratioSweet: 0.70,
+      heatLevel: "Mittel (etwas länger rösten)",
+      sensitive: false,
+      note: "Vorher sehr gut mit Küchentuch trockentupfen! Werden außen knusprig und innen leicht mürbe."
+    }
+  ];
+
+  const SWEETENERS = [
+    {
+      id: "white",
+      name: "Weißer Zucker",
+      sub: "klassisch & knusprig",
+      factor: 1.0,
+      waterRatio: 0.5,
+      hasSandPhase: true,
+      tip: "Durchläuft sauber die trockene ‚Sand-Phase‘ und ergibt eine klassische, glasharte Karamellkruste."
+    },
+    {
+      id: "cane",
+      name: "Rohrzucker",
+      sub: "fein karamellig",
+      factor: 0.95,
+      waterRatio: 0.5,
+      hasSandPhase: true,
+      tip: "Durch die enthaltene Melasse bräunt Rohrzucker schneller als weißer Zucker – ab der Sand-Phase die Hitze früher reduzieren."
+    },
+    {
+      id: "kandis",
+      name: "Brauner Kandis",
+      sub: "tiefes Röstaroma",
+      factor: 1.0,
+      waterRatio: 0.55,
+      hasSandPhase: true,
+      tip: "Grobe Kandisstücke vorher in einem Tuch oder Mörser etwas zerkleinern, damit sie sich gleichmäßig auflösen."
+    },
+    {
+      id: "honey",
+      name: "Honig",
+      sub: "mild, rund & sanft",
+      factor: 0.55,
+      waterRatio: 0.12,
+      hasSandPhase: false,
+      tip: "Honig bildet keine trockene Sand-Phase und verbrennt leicht. Nur bei sanfter Hitze schwenken; wird nach dem Abkühlen eher glänzend-mürbe."
+    }
+  ];
+
+  const SPICES_SWEET = [
+    {
+      id: "classic",
+      name: "Jahrmarkt-Klassik",
+      sub: "Zimt & Vanille",
+      items: (scale) => [
+        { name: "Zimt (gemahlen)", amount: formatTsp(1.5 * scale) },
+        { name: "Vanillezucker oder Vanillemark", amount: formatPack(1 * scale) },
+        { name: "Salz (fein)", amount: "1 Prise" }
+      ]
+    },
+    {
+      id: "salted",
+      name: "Salted Caramel",
+      sub: "Meersalz & Vanille",
+      items: (scale) => [
+        { name: "Grobes Meersalz / Fleur de Sel", amount: formatTsp(0.5 * scale) },
+        { name: "Vanilleextrakt oder Vanillezucker", amount: formatPack(1 * scale) }
+      ]
+    },
+    {
+      id: "oriental",
+      name: "Winter & Orient",
+      sub: "Kardamom, Zimt & Nelke",
+      items: (scale) => [
+        { name: "Zimt", amount: formatTsp(1 * scale) },
+        { name: "Kardamom (gemahlen)", amount: formatTsp(0.5 * scale) },
+        { name: "Gemahlene Nelke oder Sternanis", amount: "1 kräftige Prise" },
+        { name: "Salz", amount: "1 Prise" }
+      ]
+    },
+    {
+      id: "pure",
+      name: "Pur & Edel",
+      sub: "Nur Karamell & Salz",
+      items: (scale) => [
+        { name: "Meersalz", amount: "1 gute Prise" }
+      ]
+    }
+  ];
+
+  const SPICES_SAVORY = [
+    {
+      id: "smoky",
+      name: "Rauchig & Paprika",
+      sub: "Paprika edelsüß & geräuchert",
+      items: (scale) => [
+        { name: "Paprikapulver edelsüß", amount: formatTsp(1 * scale) },
+        { name: "Geräuchertes Paprikapulver", amount: formatTsp(0.5 * scale) },
+        { name: "Knoblauchpulver (optional)", amount: "1 Prise" },
+        { name: "Meersalz", amount: formatTsp(0.6 * scale) }
+      ]
+    },
+    {
+      id: "mediterranean",
+      name: "Mediterran & Kräuter",
+      sub: "Rosmarin, Thymian & Pfeffer",
+      items: (scale) => [
+        { name: "Getrockneter Rosmarin & Thymian (fein zerrieben)", amount: formatTsp(1.2 * scale) },
+        { name: "Schwarzer Pfeffer (frisch gemahlen)", amount: formatTsp(0.3 * scale) },
+        { name: "Grobes Meersalz", amount: formatTsp(0.6 * scale) }
+      ]
+    },
+    {
+      id: "curry",
+      name: "Asiatisch & Curry",
+      sub: "Mildes Curry & Ingwer",
+      items: (scale) => [
+        { name: "Mildes Currypulver", amount: formatTsp(1 * scale) },
+        { name: "Ingwerpulver oder Kurkuma", amount: formatTsp(0.25 * scale) },
+        { name: "Meersalz", amount: formatTsp(0.6 * scale) }
+      ]
+    },
+    {
+      id: "chili",
+      name: "Feurig & Würzig",
+      sub: "Chili, Salz & Hauch Süße",
+      items: (scale) => [
+        { name: "Chiliflocken oder Cayennepfeffer", amount: formatTsp(0.4 * scale) },
+        { name: "Paprikapulver edelsüß", amount: formatTsp(0.5 * scale) },
+        { name: "Meersalz", amount: formatTsp(0.6 * scale) }
+      ]
+    }
+  ];
+
+  // --- ZUSTAND ---
+  let state = {
+    baseId: "almonds",
+    weight: 200,
+    mode: "sweet",
+    sweetenerId: "white",
+    spiceId: "classic",
+    checkedItems: {},
+    activeStep: 0
+  };
+
+  let savedPresets = JSON.parse(localStorage.getItem("karamell_presets") || "[]");
+
+  // --- HILFSFUNKTIONEN FÜR EINHEITEN ---
+  function formatTsp(val) {
+    if (val < 0.2) return "1 Prise";
+    const rounded = Math.round(val * 4) / 4;
+    const map = { 0.25: "¼ TL", 0.5: "½ TL", 0.75: "¾ TL", 1: "1 TL", 1.25: "1 ¼ TL", 1.5: "1 ½ TL", 1.75: "1 ¾ TL", 2: "2 TL" };
+    return map[rounded] || `${rounded.toString().replace(".", ",")} TL`;
+  }
+
+  function formatPack(val) {
+    const rounded = Math.round(val * 2) / 2;
+    if (rounded <= 0.5) return "½ Päckchen";
+    if (rounded === 1) return "1 Päckchen";
+    return `${rounded.toString().replace(".", ",")} Päckchen`;
+  }
+
+  // --- RENDERING ---
+  function initUI() {
+    renderBaseOptions();
+    renderSweetenerOptions();
+    renderSpiceOptions();
+    renderSavedPresets();
+    updateAll();
+  }
+
+  function renderBaseOptions() {
+    const grid = document.getElementById("baseGrid");
+    grid.innerHTML = BASES.map(b => `
+      <button type="button" class="option-chip ${state.baseId === b.id ? "active" : ""}" onclick="selectBase('${b.id}')">
+        <span class="chip-title">${b.name}</span>
+        <span class="chip-sub">${b.sub}</span>
+      </button>
+    `).join("");
+  }
+
+  function renderSweetenerOptions() {
+    const grid = document.getElementById("sweetenerGrid");
+    grid.innerHTML = SWEETENERS.map(s => `
+      <button type="button" class="option-chip ${state.sweetenerId === s.id ? "active" : ""}" onclick="selectSweetener('${s.id}')">
+        <span class="chip-title">${s.name}</span>
+        <span class="chip-sub">${s.sub}</span>
+      </button>
+    `).join("");
+  }
+
+  function renderSpiceOptions() {
+    const list = state.mode === "sweet" ? SPICES_SWEET : SPICES_SAVORY;
+    if (!list.some(s => s.id === state.spiceId)) {
+      state.spiceId = list[0].id;
+    }
+    const grid = document.getElementById("spiceGrid");
+    grid.innerHTML = list.map(sp => `
+      <button type="button" class="option-chip ${state.spiceId === sp.id ? "active" : ""}" onclick="selectSpice('${sp.id}')">
+        <span class="chip-title">${sp.name}</span>
+        <span class="chip-sub">${sp.sub}</span>
+      </button>
+    `).join("");
+  }
+
+  function updateAll() {
+    const base = BASES.find(b => b.id === state.baseId);
+    const sweetener = SWEETENERS.find(s => s.id === state.sweetenerId);
+    const spiceList = state.mode === "sweet" ? SPICES_SWEET : SPICES_SAVORY;
+    const spice = spiceList.find(sp => sp.id === state.spiceId) || spiceList[0];
+    const scale = state.weight / 200;
+
+    // UI Sichtbarkeit
+    document.getElementById("sweetenerGroup").style.display = state.mode === "sweet" ? "block" : "none";
+    document.getElementById("modeSweetBtn").classList.toggle("active", state.mode === "sweet");
+    document.getElementById("modeSavoryBtn").classList.toggle("active", state.mode === "savory");
+
+    // Verhältnis Badge
+    if (state.mode === "sweet") {
+      const effRatio = (base.ratioSweet * sweetener.factor).toFixed(2).replace(".", ",");
+      document.getElementById("ratioBadge").textContent = `Zucker-Faktor: ${effRatio}`;
+    } else {
+      document.getElementById("ratioBadge").textContent = "Herzhafte Röstung";
+    }
+
+    // Zutaten berechnen
+    const ingredients = [];
+    ingredients.push({
+      id: "main",
+      name: `${base.name} (${base.sub})`,
+      amount: `${state.weight} g`
+    });
+
+    let totalWeight = state.weight;
+
+    if (state.mode === "sweet") {
+      const sweetGrams = Math.round((state.weight * base.ratioSweet * sweetener.factor) / 5) * 5;
+      const waterMl = Math.round((sweetGrams * sweetener.waterRatio) / 5) * 5;
+      totalWeight += sweetGrams;
+
+      ingredients.push({
+        id: "sweetener",
+        name: sweetener.name,
+        amount: `${sweetGrams} g`
+      });
+      if (waterMl > 0) {
+        ingredients.push({
+          id: "water",
+          name: "Wasser",
+          amount: `${waterMl} ml`
+        });
+      }
+    } else {
+      const oilTsp = Math.max(0.5, Math.round(scale * 2) / 2);
+      const bindSugar = Math.max(0.5, Math.round(scale * 2) / 2);
+      ingredients.push({
+        id: "oil",
+        name: "Neutrales Bratöl (z. B. Raps- oder Sonnenblumenöl)",
+        amount: formatTsp(oilTsp)
+      });
+      ingredients.push({
+        id: "bind",
+        name: "Zucker oder Honig (für Haftung & Knusper, optional)",
+        amount: formatTsp(bindSugar)
+      });
+    }
+
+    spice.items(scale).forEach((spItem, idx) => {
+      ingredients.push({
+        id: `spice_${idx}`,
+        name: spItem.name,
+        amount: spItem.amount
+      });
+    });
+
+    // Zutatenliste rendern
+    const ingUl = document.getElementById("ingredientList");
+    ingUl.innerHTML = ingredients.map(item => {
+      const isChecked = !!state.checkedItems[item.id];
+      return `
+        <li class="ingredient-item ${isChecked ? "checked" : ""}" onclick="toggleCheck('${item.id}')">
+          <div class="ing-left">
+            <input type="checkbox" class="ing-check" ${isChecked ? "checked" : ""} onclick="event.stopPropagation(); toggleCheck('${item.id}')">
+            <span>${item.name}</span>
+          </div>
+          <span class="ing-amount">${item.amount}</span>
+        </li>
+      `;
+    }).join("");
+
+    // Überschrift & Stats
+    document.getElementById("recipeHeading").textContent =
+      `2. Zutaten: Gebrannte ${base.name} (${state.mode === "sweet" ? sweetener.name : "Herzhaft"})`;
+
+    const portions = Math.max(1, Math.round(totalWeight / 35));
+    const prepTime = state.mode === "sweet" ? (state.weight > 300 ? "12–15 Min" : "8–12 Min") : "6–8 Min";
+
+    document.getElementById("statsBar").innerHTML = `
+      <div class="stat-box">
+        <div class="stat-val">~${totalWeight} g</div>
+        <div class="stat-lbl">Fertige Menge</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">~${portions} Port.</div>
+        <div class="stat-lbl">à ca. 35 g Snack</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">${prepTime}</div>
+        <div class="stat-lbl">Pfannenzeit</div>
+      </div>
+    `;
+
+    // Spezieller Hinweis
+    const tipText = state.mode === "sweet"
+      ? `<strong>💡 Hinweis zu ${base.name} & ${sweetener.name}:</strong> ${base.note} ${sweetener.tip}`
+      : `<strong>💡 Hinweis zur herzhaften Röstung:</strong> ${base.note} Gewürze wie Paprika oder Curry verbrennen schnell – lieber sanft rösten und ständig wenden.`;
+    document.getElementById("specialTipBox").innerHTML = tipText;
+
+    // Zubereitungsschritte generieren
+    renderSteps(base, sweetener);
+  }
+
+  function renderSteps(base, sweetener) {
+    let steps = [];
+
+    if (state.mode === "sweet") {
+      if (sweetener.hasSandPhase) {
+        steps = [
+          {
+            title: "Schritt 1: Arbeitsplatz vorbereiten",
+            heat: "Vorbereitung",
+            text: "Ein Backblech mit Backpapier auslegen und zwei Löffel oder einen Pfannenwender bereitlegen. Eine weite Pfanne mit dickem Boden wählen."
+          },
+          {
+            title: "Schritt 2: Aufkochen & Wasser verdampfen",
+            heat: "Mittel bis hoch",
+            text: `${sweetener.name}, Wasser und Gewürze in der Pfanne aufkochen. ${base.name} zugeben und unter Rühren köcheln lassen, bis das Wasser fast vollständig verdampft ist.`
+          },
+          {
+            title: "Schritt 3: Der „Sand-Moment“",
+            heat: "Mittel → reduzieren",
+            text: "Jetzt ununterbrochen rühren! Der Zucker kristallisiert plötzlich aus und legt sich als trockener, krümeliger Belag um die Kerne/Nüsse. Genau so soll es sein."
+          },
+          {
+            title: "Schritt 4: Karamellisieren",
+            heat: base.heatLevel,
+            text: `Hitze reduzieren und weiter rühren, bis der Zucker wieder schmilzt und glänzt. ${base.sensitive ? "Achtung: Bei dieser Sorte besonders früh vom Herd nehmen, die Resthitze reicht!" : "Nicht zu dunkel werden lassen, sonst wird es bitter."}`
+          },
+          {
+            title: "Schritt 5: Trennen & Auskühlen",
+            heat: "Pfanne aus",
+            text: "Sofort auf das Backpapier schütten und mit zwei Löffeln rasch auseinanderziehen, damit keine großen Klumpen entstehen. Vollständig auskühlen lassen."
+          }
+        ];
+      } else {
+        // Honig-Variante
+        steps = [
+          {
+            title: "Schritt 1: Arbeitsplatz vorbereiten",
+            heat: "Vorbereitung",
+            text: "Ein Backblech mit Backpapier auslegen. Eine beschichtete oder gut geölte Pfanne bereithalten."
+          },
+          {
+            title: "Schritt 2: Honig sanft erwärmen",
+            heat: "Niedrig bis mittel",
+            text: "Honig mit dem kleinen Schuss Wasser und den Gewürzen in der Pfanne sanft erwärmen, bis er flüssig wird und leicht schäumt."
+          },
+          {
+            title: "Schritt 3: Glasieren & Rösten",
+            heat: "Niedrig (sanft)",
+            text: `${base.name} zugeben und 4–6 Minuten unter ständigem Rühren schwenken, bis der Honig leicht eindickt und alles glänzend umhüllt. Nicht zu heiß werden lassen!`
+          },
+          {
+            title: "Schritt 4: Abkühlen lassen",
+            heat: "Pfanne aus",
+            text: "Auf das Backpapier geben, gut verteilen und komplett abkühlen lassen. Danach luftdicht in ein Glas füllen."
+          }
+        ];
+      }
+    } else {
+      // Herzhafte Variante
+      steps = [
+        {
+          title: "Schritt 1: Trocken anrösten",
+          heat: "Mittlere Hitze",
+          text: `${base.name} ohne Fett in einer weiten Pfanne 3–4 Minuten unter Schwenken anrösten, bis ein feiner Röstduft aufsteigt.`
+        },
+        {
+          title: "Schritt 2: Öl & Gewürze zugeben",
+          heat: "Niedrig bis mittel",
+          text: "Hitze herunterdrehen! Öl (und optional die kleine Menge Zucker/Honig für die Kruste) sowie Salz und Gewürze zugeben."
+        },
+        {
+          title: "Schritt 3: Kurz fertig rösten",
+          heat: "Sanfte Hitze",
+          text: "Unter ständigem Rühren 1–2 Minuten weiter rösten, bis die Gewürze haften und duften – sofort vom Herd nehmen, bevor Paprika oder Kräuter dunkel werden."
+        },
+        {
+          title: "Schritt 4: Auskühlen",
+          heat: "Pfanne aus",
+          text: "Auf Backpapier oder einem flachen Teller ausbreiten und vollständig abkühlen lassen, damit sie schön knackig werden."
+        }
+      ];
+    }
+
+    const container = document.getElementById("stepsContainer");
+    container.innerHTML = steps.map((st, idx) => `
+      <div class="step-card ${state.activeStep === idx ? "active-step" : ""} ${idx < state.activeStep ? "done-step" : ""}" onclick="setActiveStep(${idx})">
+        <div class="step-header">
+          <span class="step-num">${idx < state.activeStep ? "✅ " : ""}${st.title}</span>
+          <span class="heat-badge">🔥 ${st.heat}</span>
+        </div>
+        <div class="step-text">${st.text}</div>
+      </div>
+    `).join("");
+  }
+
+  // --- INTERAKTIONEN ---
+  function selectBase(id) {
+    state.baseId = id;
+    state.activeStep = 0;
+    renderBaseOptions();
+    updateAll();
+  }
+
+  function selectSweetener(id) {
+    state.sweetenerId = id;
+    state.activeStep = 0;
+    renderSweetenerOptions();
+    updateAll();
+  }
+
+  function selectSpice(id) {
+    state.spiceId = id;
+    renderSpiceOptions();
+    updateAll();
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    state.activeStep = 0;
+    renderSpiceOptions();
+    updateAll();
+  }
+
+  function setWeight(val) {
+    const clamped = Math.max(25, Math.min(5000, Number(val) || 200));
+    state.weight = clamped;
+    document.getElementById("weightSlider").value = Math.min(1000, clamped);
+    document.getElementById("weightInput").value = clamped;
+    updateAll();
+  }
+
+  document.getElementById("weightSlider").addEventListener("input", e => setWeight(e.target.value));
+  document.getElementById("weightInput").addEventListener("input", e => setWeight(e.target.value));
+
+  function toggleCheck(id) {
+    state.checkedItems[id] = !state.checkedItems[id];
+    updateAll();
+  }
+
+  function resetChecks() {
+    state.checkedItems = {};
+    updateAll();
+  }
+
+  function setActiveStep(idx) {
+    state.activeStep = idx;
+    updateAll();
+  }
+
+  // --- TIMER ---
+  let timerSeconds = 300;
+  let timerInitial = 300;
+  let timerInterval = null;
+
+  function updateTimerDisplay() {
+    const mins = Math.floor(timerSeconds / 60).toString().padStart(2, "0");
+    const secs = (timerSeconds % 60).toString().padStart(2, "0");
+    document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+  }
+
+  function setTimer(sec) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerSeconds = sec;
+    timerInitial = sec;
+    document.getElementById("timerToggleBtn").textContent = "▶ Start";
+    updateTimerDisplay();
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById("timerToggleBtn");
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = "▶ Weiter";
+    } else {
+      if (timerSeconds <= 0) timerSeconds = timerInitial;
+      btn.textContent = "⏸ Pause";
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerDisplay();
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = "▶ Start";
+          playBeep();
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    setTimer(timerInitial);
+  }
+
+  function playBeep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        osc.type = "sine";
+        gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.22 + 0.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.22);
+        osc.stop(ctx.currentTime + i * 0.22 + 0.4);
+      });
+    } catch (e) {}
+  }
+
+  // --- SPEICHERN, LADEN & EXPORT ---
+  function saveCurrentPreset() {
+    const base = BASES.find(b => b.id === state.baseId);
+    const sw = SWEETENERS.find(s => s.id === state.sweetenerId);
+    const label = `${state.weight}g ${base.name} (${state.mode === "sweet" ? sw.name : "Herzhaft"})`;
+    savedPresets.unshift({
+      id: Date.now(),
+      label,
+      state: { ...state, checkedItems: {}, activeStep: 0 }
+    });
+    localStorage.setItem("karamell_presets", JSON.stringify(savedPresets));
+    renderSavedPresets();
+  }
+
+  function loadPreset(id) {
+    const found = savedPresets.find(p => p.id === id);
+    if (!found) return;
+    state = { ...found.state, checkedItems: {}, activeStep: 0 };
+    document.getElementById("weightSlider").value = Math.min(1000, state.weight);
+    document.getElementById("weightInput").value = state.weight;
+    renderBaseOptions();
+    renderSweetenerOptions();
+    renderSpiceOptions();
+    updateAll();
+  }
+
+  function deletePreset(id) {
+    savedPresets = savedPresets.filter(p => p.id !== id);
+    localStorage.setItem("karamell_presets", JSON.stringify(savedPresets));
+    renderSavedPresets();
+  }
+
+  function renderSavedPresets() {
+    const list = document.getElementById("savedList");
+    if (savedPresets.length === 0) {
+      list.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted);">Noch keine eigenen Kombinationen gespeichert.</div>`;
+      return;
+    }
+    list.innerHTML = savedPresets.map(p => `
+      <div class="saved-item">
+        <span style="font-weight:600; cursor:pointer;" onclick="loadPreset(${p.id})">${p.label}</span>
+        <div style="display:flex; gap:0.35rem;">
+          <button class="preset-btn" onclick="loadPreset(${p.id})">Laden</button>
+          <button class="preset-btn" onclick="deletePreset(${p.id})">✕</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function exportJSON() {
+    const data = {
+      app: "Karamell & Röst-Werkstatt",
+      exportedAt: new Date().toISOString(),
+      currentConfig: state,
+      savedPresets
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "karamell_werkstatt_rezepte.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (parsed.savedPresets) {
+          savedPresets = parsed.savedPresets;
+          localStorage.setItem("karamell_presets", JSON.stringify(savedPresets));
+          renderSavedPresets();
+        }
+        if (parsed.currentConfig) {
+          state = { ...parsed.currentConfig, checkedItems: {}, activeStep: 0 };
+          setWeight(state.weight);
+          renderBaseOptions();
+          renderSweetenerOptions();
+          renderSpiceOptions();
+          updateAll();
+        }
+      } catch (err) {
+        alert("Die JSON-Datei konnte leider nicht gelesen werden.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function copyShoppingList() {
+    const items = Array.from(document.querySelectorAll("#ingredientList .ingredient-item")).map(li => {
+      const name = li.querySelector(".ing-left span").textContent;
+      const amt = li.querySelector(".ing-amount").textContent;
+      return `• ${amt} ${name}`;
+    });
+    const heading = document.getElementById("recipeHeading").textContent.replace("2. ", "");
+    const text = `${heading}\n${items.join("\n")}`;
+    navigator.clipboard.writeText(text).then(() => {
+      alert("Zutatenliste wurde in die Zwischenablage kopiert!");
+    });
+  }
+
+  // --- FARBSCHEMA & VOLLBILD ---
+  const themeSelect = document.getElementById("themeSelect");
+  themeSelect.addEventListener("change", e => {
+    document.documentElement.setAttribute("data-theme", e.target.value);
+    localStorage.setItem("karamell_theme", e.target.value);
+  });
+
+  const savedTheme = localStorage.getItem("karamell_theme");
+  if (savedTheme) {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeSelect.value = savedTheme;
+  }
+
+  document.getElementById("fullscreenBtn").addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
+
+  initUI();
+</script>
+</body>
+</html>
