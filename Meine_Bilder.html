@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meine Bilder</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: sans-serif;
+      color: #112255;
+      background: #ededfd;
+      max-width: 1850px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #112299;
+      margin-top: 0;
+      text-align: left;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: flex-end;
+      padding: 6px 0 14px 0;
+      gap: 10px;
+    }
+
+    .link-box-button {
+      padding: 10px 18px;
+      background: #112299;
+      color: #eeddff;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+
+    .link-box-button:hover {
+      background: #666688;
+      transform: translateY(-1px);
+    }
+
+    /* Drei Iframes nebeneinander auf Desktop, untereinander auf Smartphones */
+    .iframe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+      width: 100%;
+    }
+
+    .iframe-card {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .iframe-card iframe {
+      width: 100%;
+      max-width: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Tablet / schmalerer Desktop: 2 Spalten */
+    @media (max-width: 1100px) {
+      .iframe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Smartphone: 1 Spalte und angepasste Höhe */
+    @media (max-width: 767px) {
+      body {
+        padding: 14px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .iframe-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .iframe-card iframe {
+        height: 540px !important;
+      }
+    }
+    .link-box-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #818cf8;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  text-decoration: none;
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.link-box-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 12px 20px rgba(0,0,0,0.15);
+}
+
+.link-box-icon {
+  font-size: 28px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.link-box-content {
+  flex-grow: 1;
+}
+
+.link-box-title {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.link-box-description {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.85;
+  color: #ffffff;
+  line-height: 1.4;
+}
+
+.link-box-button {
+  padding: 10px 18px;
+  background: #6366f1;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+}
+
+.link-box-container:hover .link-box-button {
+  opacity: 0.9;
+}
+
+@media (max-width: 520px) {
+  .link-box-container {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+}
+    
+  </style>
+</head>
+<body>
+  <div class="button-container">
+    <button class="link-box-button" onclick="toggleFullscreen()" title="Vollbild umschalten">⛶</button>
+  </div>
+
+  <h1>Meine Bilder (ohne KI)</h1>
+
+  <div class="iframe-grid">
+    <div class="iframe-card">
+      <iframe
+        src="https://assets.pinterest.com/ext/embed.html?id=553872454184859751"
+        height="900"
+        width="600"
+        scrolling="no"
+        loading="lazy"
+        title="Pinterest Bild 1">
+      </iframe>
+    </div>
+
+    <div class="iframe-card">
+      <iframe
+        src="https://assets.pinterest.com/ext/embed.html?id=553872454184859786"
+        height="972"
+        width="600"
+        scrolling="no"
+        loading="lazy"
+        title="Pinterest Bild 2">
+      </iframe>
+    </div>
+
+    <div class="iframe-card">
+      <iframe
+        src="https://assets.pinterest.com/ext/embed.html?id=553872454184859822"
+        height="949"
+        width="600"
+        scrolling="no"
+        loading="lazy"
+        title="Pinterest Bild 3">
+      </iframe>
+    </div>
+    
+        <iframe src="https://assets.pinterest.com/ext/embed.html?id=553872454173539946" height="475" width="600" frameborder="0" scrolling="no" ></iframe>
+    
+    <iframe src="https://assets.pinterest.com/ext/embed.html?id=553872454184968416" height="550" width="600" frameborder="0" scrolling="no" ></iframe>
+    
+<iframe src="https://assets.pinterest.com/ext/embed.html?id=553872454173539939" height="501" width="600" frameborder="0" scrolling="no" ></iframe>
+    
+    <iframe src="https://assets.pinterest.com/ext/embed.html?id=553872454173539964" height="1015" width="600" frameborder="0" scrolling="no" ></iframe>
+    
+    <iframe src="https://assets.pinterest.com/ext/embed.html?id=553872454173539952" height="948" width="600" frameborder="0" scrolling="no" ></iframe>
+       
+    <iframe src="https://assets.pinterest.com/ext/embed.html?id=553872454173539909" height="900" width="600" frameborder="0" scrolling="no" ></iframe>
+    
+    
+  </div>
+  
+<a href="https://pin.it/3SXPhZil9" class="link-box-container" target="_blank" rel="noopener noreferrer">
+  <div class="link-box-icon">😊</div>
+  <div class="link-box-content">
+    <h3 class="link-box-title">Meine Bilder Auf Pinterest</h3>
+    <p class="link-box-description">Meine Bilder (Ohne KI) Auf Pinterest</p>
+  </div>
+  <div class="link-box-button">Jetzt ansehen →</div>
+</a>
+
+  <script>
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          alert("Fehler beim Aktivieren des Vollbildmodus!");
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
