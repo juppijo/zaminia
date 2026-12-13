@@ -88,6 +88,7 @@ details p{margin:6px 0 0;color:var(--mu)}
   <div class="row seg" id="mode"></div>
   <label>Süßungsmittel – mehrere antippen zum Mischen</label><div class="row" id="sw"></div><div id="swMix"></div>
   <label>Gewürzprofil</label><div class="row" id="sp"></div>
+  <div id="zkWrap"><label>Zuckeranteil: <b id="zkV"></b> % – weniger Zucker ergibt einen dünneren, weicheren Überzug</label><input type="range" id="zk" min="50" max="100" step="5"></div>
  </div>
 
  <div class="card"><h2>3 · Menge</h2>
@@ -165,7 +166,7 @@ var SP=[
 {n:"Rosmarin-Thymian",tsp:1.5,s:"Rosmarin &amp; Thymian"},
 {n:"Curry",tsp:2,s:"Currypulver"},
 {n:"Chili",tsp:.75,s:"Chiliflocken"}];
-var D={ing:0,mode:"süß",swm:{0:100},sp:1,amt:200,note:"",favs:[],theme:"dark"};
+var D={ing:0,mode:"süß",swm:{0:100},sp:1,zk:100,amt:200,note:"",favs:[],theme:"dark"};
 function mixSW(){var ks=Object.keys(S.swm||{}).filter(function(k){return SW[k]});if(!ks.length){S.swm={0:100};ks=["0"]}var tot=0;ks.forEach(function(k){tot+=S.swm[k]});var f=0,sd=0,kc=0,names=[],tips=[],honey=0,dark=0;ks.forEach(function(k){var w=S.swm[k]/tot,o=SW[k];f+=w*o.f;sd+=w*o.sand;kc+=w*o.k;names.push(ks.length>1?o.n+" "+Math.round(w*100)+" %":o.n);tips.push(o.t);if(+k===3)honey=w;if(+k===2||+k===4)dark=1});return{f:f,sandf:sd,sand:sd>=.5,k:kc,n:names.join(" + "),t:tips.join(" "),honey:honey,dark:dark}}
 function updMix(){var t=0;Object.keys(S.swm).forEach(function(k){t+=S.swm[k]});Array.prototype.forEach.call(document.querySelectorAll("#swMix .mixr"),function(d){var k=d.dataset.k;d.firstChild.textContent=SW[k].n+" · "+Math.round(S.swm[k]/t*100)+" %"})}
 var S=JSON.parse(JSON.stringify(D));
@@ -182,7 +183,7 @@ function calc(){
  var sug,wat=0,oil=0,salt;
  var heat=I.h;
  if(sweet){
-  sug=a*I.r*W.f;wat=sug*(.5*W.sandf+.15*(1-W.sandf));salt=a*.004;
+  sug=a*I.r*W.f*(S.zk||100)/100;wat=sug*(.5*W.sandf+.15*(1-W.sandf));salt=a*.004;
   L.push([I.n,a,"g"],[W.n,r5(sug),"g"],[W.sand?"Wasser":"Wasser (nur ein Schluck)",r5(wat),"ml"],["Salz",Math.max(.5,Math.round(a/200*.5*10)/10)," Prise"]);
   if(P.tsp){var q=Math.round(a/200*P.tsp*10)/10;L.push([P.s.replace("&amp;","&"),q,"TL"])}
   if(W.honey>0)heat=Math.min(heat,W.honey>.5?1:2);
@@ -237,7 +238,7 @@ function render(){
  var s=$("sw");s.innerHTML="";SW.forEach(function(o,i){var b=document.createElement("button");b.className="chip"+(S.swm[i]!==undefined?" on":"");b.textContent=o.n;b.onclick=function(){if(S.swm[i]!==undefined){if(Object.keys(S.swm).length>1)delete S.swm[i]}else{S.swm[i]=50}render()};s.appendChild(b)});
  var mx=$("swMix");mx.innerHTML="";var mk=Object.keys(S.swm);if(mk.length>1){mk.forEach(function(k){var d=document.createElement("div");d.className="mixr";d.dataset.k=k;var sp=document.createElement("span");var r=document.createElement("input");r.type="range";r.min=5;r.max=100;r.value=S.swm[k];r.oninput=function(){S.swm[k]=+r.value;updMix()};r.onchange=function(){render()};d.appendChild(sp);d.appendChild(r);mx.appendChild(d)});updMix()}
  var p=$("sp");p.innerHTML="";SP.forEach(function(o,i){var ok=(S.mode==="süß")?i<6:(i===0||i>=6);if(!ok)return;var b=document.createElement("button");b.className="chip"+(S.sp===i?" on":"");b.textContent=o.n;b.onclick=function(){S.sp=i;render()};p.appendChild(b)});
- $("amt").value=S.amt;$("amtV").textContent=S.amt;
+ $("amt").value=S.amt;$("amtV").textContent=S.amt;$("zk").value=S.zk;$("zkV").textContent=S.zk;$("zkWrap").style.display=S.mode==="süß"?"block":"none";
  var l=$("list");l.innerHTML="";C.L.forEach(function(x){var li=document.createElement("li");var k=x[0];if(checked[k])li.className="done";li.innerHTML='<input type="checkbox"'+(checked[k]?" checked":"")+'><span>'+k+'</span><span class="q">'+fmt(x[1])+(x[2].charAt(0)===" "?x[2]:" "+x[2])+'</span>';li.firstChild.onchange=function(){checked[k]=this.checked;li.className=this.checked?"done":""};l.appendChild(li)});
  var st=$("steps");st.innerHTML="";C.steps.forEach(function(x){var li=document.createElement("li");li.innerHTML=x[0];if(x[1]){var b=document.createElement("button");b.className="btn gh mini";b.style.marginLeft="8px";b.textContent="⏱ "+x[1]+" min";b.onclick=function(){tm=x[1];startT(x[1])};li.appendChild(b)}st.appendChild(li)});
  var h=$("heat");h.innerHTML="";for(var i=1;i<=4;i++){var e=document.createElement("i");if(i<=C.heat+1)e.className="f";h.appendChild(e)}
@@ -250,6 +251,7 @@ function render(){
  var f=$("favs");f.innerHTML="";S.favs.forEach(function(x,i){var d=document.createElement("div");d.className="fav";d.innerHTML="<span>"+x.name.replace(/</g,"&lt;")+' <span class="sm">· '+N[x.s.ing].n+", "+x.s.amt+" g</span></span>";var w=document.createElement("span");var a=document.createElement("button");a.className="btn gh mini";a.textContent="Laden";a.onclick=function(){var keep=S.favs;S=JSON.parse(JSON.stringify(Object.assign({},D,x.s,{favs:keep,theme:S.theme})));render();window.scrollTo(0,0)};var r=document.createElement("button");r.className="btn gh mini";r.style.marginLeft="6px";r.textContent="✕";r.onclick=function(){S.favs.splice(i,1);render()};w.appendChild(a);w.appendChild(r);d.appendChild(w);f.appendChild(d)});
 }
 $("amt").oninput=function(){S.amt=+this.value;render()};
+$("zk").oninput=function(){S.zk=+this.value;render()};
 var q=$("quick");[100,200,300,500,1000].forEach(function(v){var b=document.createElement("button");b.className="btn gh mini";b.textContent=v+" g";b.onclick=function(){S.amt=v;render()};q.appendChild(b)});
 $("note").oninput=function(){S.note=this.value;save()};
 $("saveFav").onclick=function(){var n=$("favName").value.trim()||(N[S.ing].n+" "+S.mode);var c=JSON.parse(JSON.stringify(S));delete c.favs;delete c.theme;S.favs.push({name:n,s:c});$("favName").value="";render()};
@@ -260,7 +262,7 @@ $("reset").onclick=function(){var keep=S.favs;S=Object.assign({},D,{favs:keep,sw
 $("themeSel").onchange=function(){S.theme=this.value;render()};
 function buildPV(){var C=calc(),I=N[S.ing],W=mixSW(),b=document.body;var q=function(x){return fmt(x[1])+(x[2].charAt(0)===" "?x[2]:" "+x[2])};
 var h='<div class="noprint" style="margin-bottom:14px"><button class="btn" id="pvBack">← Zurück</button> <button class="btn gh" id="pvPrint">Drucken</button><p style="color:#666;font-size:.9rem">Zum Drucken oder als PDF im Seitenmenü „Export → PDF“ wählen.</p></div>';
-h+='<h1>'+I.n+' – '+S.mode+'</h1><p>'+W.n+' · '+SP[S.sp].n+' · '+S.amt+' g Ausgangsmenge · ca. '+C.total+' g Ausbeute</p>';
+h+='<h1>'+I.n+' – '+S.mode+'</h1><p>'+W.n+' · '+SP[S.sp].n+' · '+S.amt+' g Ausgangsmenge'+(S.mode==="süß"&&S.zk<100?' · Zucker '+S.zk+' %':'')+' · ca. '+C.total+' g Ausbeute</p>';
 h+='<h2>Zutaten</h2><ul>'+C.L.map(function(x){return'<li>☐ <b>'+q(x)+'</b> '+x[0]+'</li>'}).join("")+'</ul>';
 h+='<h2>Zubereitung</h2><ol>'+C.steps.map(function(x){return'<li>'+x[0]+(x[1]?' <i>('+x[1]+' min)</i>':'')+'</li>'}).join("")+'</ol>';
 h+='<p><i>'+C.tip+'</i></p><p>Pro 30 g: ca. '+C.per+' kcal, ~'+C.zu+' g Zucker.</p>';
