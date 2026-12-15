@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>5 Elemente – Gewür</title>
+
+  <style>
+  body {
+    font-family: sans-serif;
+    margin: 40px;
+    color: #112255;
+    background: #ededfd;
+    max-width : 1000px;
+    text-align: justify;
+    padding : auto;
+    margin  : auto;
+    }
+    h1 {
+      color: #112299;
+    }
+    .button-container {
+      display: flex;
+      justify-content: flex-end; 
+      padding: 10px 15px; 
+      gap: 10px; 
+    }
+    .link-box-button {
+      justify-content: flex-end;
+      padding: 10px 18px;
+      background: #112299;
+      color: #eeddff;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease;
+      cursor: pointer; 
+    }
+    .link-box-button:hover {
+      background: #666688;
+      padding: 10px 19px;
+    }
+  </style>
+</head>
+<body>
+  <div class="button-container">
+    <button class="link-box-button" onclick="toggleFullscreen()">⛶</button>
+  </div>
+  <h1>5 Elemente – Gewürz</h1>
+
+  <p>
+    5 Elemente – Gewürz
+  </p>
+<hr>
+<h3>Korrigierte Zutatenliste („5 Elemente – Gewürz“)</h3>
+<ul>
+<li><p><strong>W</strong> – 30 g Salz</p>
+</li>
+<li><p><strong>F</strong> – 1 TL Galanga (Galant)</p>
+</li>
+<li><p><strong>F</strong> – 1 gestrichener TL Oregano</p>
+</li>
+<li><p><strong>M</strong> – 1 Prise Pili-Pili / Cayennepfeffer</p>
+</li>
+<li><p><strong>E</strong> – 2 TL zarte Paprika <em>(Zusatz rechts: <strong>E:</strong> Anis, Fenchel / <strong>E:</strong> Zucker)</em></p>
+</li>
+<li><p><strong>M</strong> – 1 Prise China-Gewürz / Zimt</p>
+</li>
+<li><p><strong>H, F</strong> – 1 gestrichener TL Basilikum <em>(Zusatz rechts: <strong>H, E:</strong> Dill)</em></p>
+</li>
+<li><p><strong>M</strong> – 1 Prise Thymian</p>
+</li>
+<li><p><strong>M</strong> – 1 gestrichener TL Ingwer</p>
+</li>
+<li><p><strong>M</strong> – 1 gestrichener TL Kurkuma</p>
+</li>
+<li><p><strong>F</strong> – 1 Hauch Muskatnuss</p>
+</li>
+<li><p><strong>M</strong> – 1 TL Koriander-Blatt</p>
+</li>
+<li><p><strong>M</strong> – 1 kleiner TL gemahlener Koriander (-Körner)</p>
+</li>
+<li><p><strong>M</strong> – 1 Prise schwarzer Pfeffer</p>
+</li>
+<li><p><strong>W</strong> – 1 Hauch Kümmel</p>
+</li>
+<li><p><strong>M</strong> – 1 Prise Curry pikant</p>
+</li>
+<li><p><strong>W</strong> – Zum Schluss noch mal 10 g Salz</p>
+</li>
+</ul>
+<hr>
+<p>✨</p>
+
+
+  
+  <script>
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {
+        alert("Fehler beim Aktivieren des Vollbildmodus!");
+      });
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+  }
+  </script>
+</body>
+</html>
