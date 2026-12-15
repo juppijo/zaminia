@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>5 ELEMENTE GEWÜRZ</title>
+   <script>
+    MathJax = {
+      tex: {
+        inlineMath: [
+          ['$', '$'],
+          ['\(', '\)']
+        ],
+        displayMath: [
+          ['$$', '$$'],
+          ['\[', '\]']
+        ]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+  body {
+    font-family: sans-serif;
+    margin: 40px;
+    color: #112255;
+    background: #ededfd;
+    max-width : 1000px;
+    text-align: justify;
+    padding : auto;
+    margin  : auto;
+    }
+    h1 {
+      color: #112299;
+    }
+    .button-container {
+      display: flex;
+      justify-content: flex-end; 
+      padding: 10px 15px; 
+      gap: 10px; 
+    }
+    .link-box-button {
+      justify-content: flex-end;
+      padding: 10px 18px;
+      background: #112299;
+      color: #eeddff;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease;
+      cursor: pointer; 
+    }
+    .link-box-button:hover {
+      background: #666688;
+      padding: 10px 19px;
+    }
+  </style>
+</head>
+<body>
+  <div class="button-container">
+    <button class="link-box-button" onclick="toggleFullscreen()">⛶</button>
+  </div>
+  <h1>5 ELEMENTE GEWÜRZ</h1>
+ 
+  <h2>(Gesamt: 421.0 g)
+Reihenfolge: Holz -&gt; Feuer -&gt; Erde -&gt; Metall -&gt; Wasser</h2>
+<p>[1. HOLZ - sauer] (30.0 g)
+  • Basilikum (getrocknet): 18.0 g
+  • Dill (getrocknet): 12.0 g</p>
+<p>[2. FEUER - bitter] (27.0 g)
+  • Oregano (getrocknet): 12.0 g
+  • Galanga / Galant (gemahlen): 7.0 g
+  • Bertram (Wurzel, gemahlen): 4.0 g
+  • Muskatnuss (gemahlen): 4.0 g</p>
+<p>[3. ERDE - süß] (101.0 g)
+  • Paprika (edelsüß / zart): 100.0 g
+  • Fenchel (gemahlen): 0.0 g
+  • Anis (gemahlen): 1.0 g</p>
+<p>[4. METALL - scharf] (159.0 g)
+  • Kurkuma (gemahlen): 40.0 g
+  • Ingwer (gemahlen): 18.0 g
+  • Koriander-Blatt (getrocknet): 2.0 g
+  • Koriander-Samen (gemahlen): 16.0 g
+  • Curry pikant: 50.0 g
+  • Thymian (getrocknet): 20.0 g
+  • Quendel (Wilder Thymian, getrocknet): 3.0 g
+  • China-Gewürz (5-Gewürze-Pulver): 2.0 g
+  • Schwarzer Pfeffer (gemahlen): 4.0 g
+  • Pili-Pili (gemahlen): 4.0 g</p>
+<p>[5. WASSER - salzig] (104.0 g)
+  • Umami-Würzpulver (Steinpilz / Shiitake / Kombu): 4.0 g
+  • Kümmel (gemahlen): 0.0 g
+  • Salz (gesamt: 75% Anfang + 25% Schluss): 100.0 g (75.0 g Anfang + 25.0 g Schluss)</p>
+
+
+  
+  <script>
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {
+        alert("Fehler beim Aktivieren des Vollbildmodus!");
+      });
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+  }
+  </script>
+</body>
+</html>
