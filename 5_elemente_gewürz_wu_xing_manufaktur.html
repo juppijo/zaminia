@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>☯️ 5 ELEMENTE GEWÜRZ — Wu Xing Manufaktur</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (Edle Serifenschrift) & Inter / JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: {
+              50: '#fbf9f5',
+              100: '#f5f0e6',
+              200: '#e8decb',
+              300: '#d6c5a7',
+              800: '#2d261e',
+              900: '#1c1813',
+              950: '#120f0c',
+            },
+            elHolz: '#2e6f40',
+            elFeuer: '#b83b2b',
+            elErde: '#c4841d',
+            elMetall: '#5b6770',
+            elWasser: '#1d4e89',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtile Pergament- & Gewürz-Textur im Hintergrund */
+    .bg-manufaktur {
+      background-image:
+        radial-gradient(at 15% 10%, rgba(196, 132, 29, 0.08) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(46, 111, 64, 0.07) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(29, 78, 137, 0.07) 0px, transparent 55%);
+    }
+
+    .dark .bg-manufaktur {
+      background-image:
+        radial-gradient(at 15% 10%, rgba(196, 132, 29, 0.12) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(46, 111, 64, 0.10) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(29, 78, 137, 0.12) 0px, transparent 55%);
+    }
+
+    /* Sanfte Puls-Animation für das aktive Element im Wu-Xing-Kreislauf */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 48s linear infinite;
+    }
+
+    /* Druckoptimierung */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .recipe-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-parchment-50 text-parchment-900 dark:bg-parchment-950 dark:text-parchment-100 bg-manufaktur font-sans antialiased min-h-screen transition-colors duration-300 selection:bg-elErde/20">
+
+  <!-- Benachrichtigungs-Toast (ersetzt alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-parchment-900 dark:bg-parchment-100 text-parchment-50 dark:text-parchment-950 px-4 py-3 rounded-2xl shadow-xl border border-parchment-300/30 text-sm font-medium flex items-center gap-2.5">
+    <span id="toast-icon">☯️</span>
+    <span id="toast-msg">Hinweis</span>
+  </div>
+
+  <!-- Obere Steuerungsleiste -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-parchment-50/85 dark:bg-parchment-950/85 border-b border-parchment-200 dark:border-parchment-800/80 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Marken-Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-elErde/20 via-elFeuer/15 to-elHolz/20 border border-parchment-300 dark:border-parchment-800 flex items-center justify-center text-xl shadow-sm">
+          ☯️
+        </div>
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-elErde dark:text-amber-400 block">Wu Xing Gewürzkunst</span>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight leading-none">5 ELEMENTE GEWÜRZ</h1>
+        </div>
+      </div>
+
+      <!-- Aktions-Buttons (Theme, Drucken, Vollbild) -->
+      <div class="flex items-center gap-2">
+        <button
+          onclick="toggleTheme()"
+          title="Hell- / Dunkelmodus wechseln"
+          class="p-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 dark:bg-parchment-900 dark:hover:bg-parchment-800 border border-parchment-200 dark:border-parchment-800 text-sm font-medium transition-all flex items-center gap-1.5"
+        >
+          <span id="theme-icon">🌙</span>
+          <span class="hidden sm:inline text-xs font-semibold" id="theme-label">Dunkel</span>
+        </button>
+
+        <button
+          onclick="window.print()"
+          title="Rezeptur drucken"
+          class="p-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 dark:bg-parchment-900 dark:hover:bg-parchment-800 border border-parchment-200 dark:border-parchment-800 text-sm font-medium transition-all flex items-center gap-1.5"
+        >
+          <span>🖨️</span>
+          <span class="hidden sm:inline text-xs font-semibold">Drucken</span>
+        </button>
+
+        <button
+          onclick="toggleFullscreen()"
+          title="Vollbildmodus umschalten"
+          class="px-3.5 py-2.5 rounded-xl bg-parchment-900 hover:bg-parchment-800 dark:bg-parchment-100 dark:hover:bg-white text-parchment-50 dark:text-parchment-950 text-sm font-bold shadow-sm transition-all flex items-center gap-1.5"
+        >
+          <span>⛶</span>
+          <span class="hidden md:inline text-xs">Vollbild</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hauptbereich -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+    <!-- Hero & Visueller Wu-Xing-Kreislauf (Sheng-Zyklus) -->
+    <section class="rounded-3xl bg-white/80 dark:bg-parchment-900/70 backdrop-blur-sm border border-parchment-200 dark:border-parchment-800 p-6 sm:p-8 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+        <!-- Linke Spalte: Philosophie & Reihenfolge -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-parchment-100 dark:bg-parchment-800/80 border border-parchment-200 dark:border-parchment-700 text-xs font-semibold text-parchment-800 dark:text-parchment-200">
+            <span>Traditionelle Chinesische Medizin</span>
+            <span>•</span>
+            <span>Sheng-Nährungszyklus</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-parchment-950 dark:text-parchment-50 leading-tight">
+            Harmonische Gewürz-Alchemie der fünf Wandlungsphasen
+          </h2>
+
+          <p class="text-sm sm:text-base text-parchment-800/85 dark:text-parchment-200/80 leading-relaxed">
+            Jede Zutat wird exakt nach dem schöpferischen Kreislauf (<strong class="font-semibold text-parchment-950 dark:text-white">Holz → Feuer → Erde → Metall → Wasser</strong>) eingeschichtet und verrührt, um die fünf Geschmacksrichtungen und thermischen Energien in vollkommene Balance zu bringen.
+          </p>
+
+          <!-- Kompakte Zyklus-Pills (klickbar zum Hervorheben eines Elements) -->
+          <div class="pt-2 flex flex-wrap items-center gap-2 no-print" id="element-filter-bar">
+            <button onclick="highlightElement('all')" data-el="all" class="el-pill active-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-parchment-900 text-white border-parchment-900 dark:bg-parchment-100 dark:text-parchment-950 dark:border-parchment-100">
+              Alle 5 Elemente
+            </button>
+            <button onclick="highlightElement('holz')" data-el="holz" class="el-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-elHolz/30 bg-elHolz/10 text-elHolz dark:text-emerald-300 hover:bg-elHolz/20 transition-all">
+              1. Holz · sauer
+            </button>
+            <span class="text-parchment-400 text-xs">→</span>
+            <button onclick="highlightElement('feuer')" data-el="feuer" class="el-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-elFeuer/30 bg-elFeuer/10 text-elFeuer dark:text-rose-300 hover:bg-elFeuer/20 transition-all">
+              2. Feuer · bitter
+            </button>
+            <span class="text-parchment-400 text-xs">→</span>
+            <button onclick="highlightElement('erde')" data-el="erde" class="el-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-elErde/30 bg-elErde/10 text-elErde dark:text-amber-300 hover:bg-elErde/20 transition-all">
+              3. Erde · süß
+            </button>
+            <span class="text-parchment-400 text-xs">→</span>
+            <button onclick="highlightElement('metall')" data-el="metall" class="el-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-elMetall/30 bg-elMetall/10 text-elMetall dark:text-slate-300 hover:bg-elMetall/20 transition-all">
+              4. Metall · scharf
+            </button>
+            <span class="text-parchment-400 text-xs">→</span>
+            <button onclick="highlightElement('wasser')" data-el="wasser" class="el-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-elWasser/30 bg-elWasser/10 text-elWasser dark:text-sky-300 hover:bg-elWasser/20 transition-all">
+              5. Wasser · salzig
+            </button>
+          </div>
+        </div>
+
+        <!-- Rechte Spalte: Elegantes Wu-Xing SVG Diagramm -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+            <!-- Äußerer rotierender Deko-Ring -->
+            <svg class="w-full h-full animate-spin-slow opacity-30 dark:opacity-40" viewBox="0 0 260 260" fill="none">
+              <circle cx="130" cy="130" r="118" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+              <circle cx="130" cy="130" r="96" stroke="currentColor" stroke-width="0.75" />
+            </svg>
+
+            <!-- Statisches Pentagon & Sheng-Pfeile -->
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 260 260" fill="none">
+              <!-- Verbindungskreis -->
+              <circle cx="130" cy="130" r="88" stroke="currentColor" stroke-opacity="0.18" stroke-width="2" />
+              <!-- Innerer Stern (Ko-Zyklus zart angedeutet) -->
+              <polygon points="130,42 214,103 182,201 78,201 46,103" stroke="currentColor" stroke-opacity="0.12" stroke-width="1.2" fill="none" />
+              <polygon points="130,42 182,201 46,103 214,103 78,201" stroke="currentColor" stroke-opacity="0.10" stroke-width="1" fill="none" />
+
+              <!-- Zentrum: Yin-Yang -->
+              <circle cx="130" cy="130" r="24" class="fill-parchment-100 dark:fill-parchment-800 stroke-parchment-300 dark:stroke-parchment-700" stroke-width="1.5" />
+              <text x="130" y="137" text-anchor="middle" font-size="22">☯️</text>
+            </svg>
+
+            <!-- 1. HOLZ (Oben / 12 Uhr) -->
+            <button onclick="highlightElement('holz')" title="1. Holz (sauer)" class="absolute top-1 left-1/2 -translate-x-1/2 w-16 h-16 rounded-2xl bg-elHolz text-white shadow-lg shadow-elHolz/25 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+              <span class="text-[10px] font-mono opacity-80">1 · 木</span>
+              <span class="font-serif font-bold text-sm leading-tight">HOLZ</span>
+              <span class="text-[10px] opacity-90">sauer</span>
+            </button>
+
+            <!-- 2. FEUER (Oben Rechts / 2 Uhr) -->
+            <button onclick="highlightElement('feuer')" title="2. Feuer (bitter)" class="absolute top-[68px] right-0 w-16 h-16 rounded-2xl bg-elFeuer text-white shadow-lg shadow-elFeuer/25 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+              <span class="text-[10px] font-mono opacity-80">2 · 火</span>
+              <span class="font-serif font-bold text-sm leading-tight">FEUER</span>
+              <span class="text-[10px] opacity-90">bitter</span>
+            </button>
+
+            <!-- 3. ERDE (Unten Rechts / 5 Uhr) -->
+            <button onclick="highlightElement('erde')" title="3. Erde (süß)" class="absolute bottom-2 right-5 w-16 h-16 rounded-2xl bg-elErde text-white shadow-lg shadow-elErde/25 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+              <span class="text-[10px] font-mono opacity-80">3 · 土</span>
+              <span class="font-serif font-bold text-sm leading-tight">ERDE</span>
+              <span class="text-[10px] opacity-90">süß</span>
+            </button>
+
+            <!-- 4. METALL (Unten Links / 7 Uhr) -->
+            <button onclick="highlightElement('metall')" title="4. Metall (scharf)" class="absolute bottom-2 left-5 w-16 h-16 rounded-2xl bg-elMetall text-white shadow-lg shadow-elMetall/25 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+              <span class="text-[10px] font-mono opacity-80">4 · 金</span>
+              <span class="font-serif font-bold text-sm leading-tight">METALL</span>
+              <span class="text-[10px] opacity-90">scharf</span>
+            </button>
+
+            <!-- 5. WASSER (Oben Links / 10 Uhr) -->
+            <button onclick="highlightElement('wasser')" title="5. Wasser (salzig)" class="absolute top-[68px] left-0 w-16 h-16 rounded-2xl bg-elWasser text-white shadow-lg shadow-elWasser/25 flex flex-col items-center justify-center hover:scale-105 transition-transform">
+              <span class="text-[10px] font-mono opacity-80">5 · 水</span>
+              <span class="font-serif font-bold text-sm leading-tight">WASSER</span>
+              <span class="text-[10px] opacity-90">salzig</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontrollzentrum: Mischungs-Tabs & Küchen-Mengenskalierer -->
+    <section class="rounded-3xl bg-white/90 dark:bg-parchment-900/80 border border-parchment-200 dark:border-parchment-800 p-4 sm:p-6 shadow-sm space-y-5 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+        <!-- Rezept-Auswahl-Tabs -->
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider font-semibold text-parchment-800/70 dark:text-parchment-300/70 mb-2">
+            Gewürzmischung wählen
+          </label>
+          <div class="flex flex-wrap gap-2" id="recipe-tabs">
+            <button onclick="selectRecipe('all')" data-tab="all" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all bg-parchment-900 text-white border-parchment-900 dark:bg-parchment-100 dark:text-parchment-950 dark:border-parchment-100 shadow-sm">
+              📚 Alle 3 Mischungen
+            </button>
+            <button onclick="selectRecipe('mix600')" data-tab="mix600" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border border-parchment-300 dark:border-parchment-700 bg-parchment-50 dark:bg-parchment-950 hover:bg-parchment-100 dark:hover:bg-parchment-800 transition-all">
+              ⚖️ 600,0 g <span class="opacity-70 font-normal">(Basis-Erweiterung)</span>
+            </button>
+            <button onclick="selectRecipe('mix614')" data-tab="mix614" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border border-parchment-300 dark:border-parchment-700 bg-parchment-50 dark:bg-parchment-950 hover:bg-parchment-100 dark:hover:bg-parchment-800 transition-all">
+              ✨ 614,5 g <span class="opacity-70 font-normal">(Verfeinert + Safran)</span>
+            </button>
+            <button onclick="selectRecipe('mix421')" data-tab="mix421" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border border-parchment-300 dark:border-parchment-700 bg-parchment-50 dark:bg-parchment-950 hover:bg-parchment-100 dark:hover:bg-parchment-800 transition-all">
+              🌿 421,0 g <span class="opacity-70 font-normal">(Ur-Rezeptur)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mengen-Skalierer & Küchenhilfe -->
+        <div class="flex flex-wrap items-end gap-3 bg-parchment-100/80 dark:bg-parchment-950/80 p-3.5 rounded-2xl border border-parchment-200 dark:border-parchment-800">
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider font-semibold text-parchment-800/70 dark:text-parchment-300/70 mb-1.5">
+              Mengen-Faktor (Waage)
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="setScale(0.5)" data-scale="0.5" class="scale-btn px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border border-parchment-300 dark:border-parchment-700 bg-white dark:bg-parchment-900 hover:border-elErde transition-all">0.5×</button>
+              <button onclick="setScale(1)" data-scale="1" class="scale-btn px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border border-elErde bg-elErde text-white shadow-sm transition-all">1.0×</button>
+              <button onclick="setScale(1.5)" data-scale="1.5" class="scale-btn px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border border-parchment-300 dark:border-parchment-700 bg-white dark:bg-parchment-900 hover:border-elErde transition-all">1.5×</button>
+              <button onclick="setScale(2)" data-scale="2" class="scale-btn px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border border-parchment-300 dark:border-parchment-700 bg-white dark:bg-parchment-900 hover:border-elErde transition-all">2.0×</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div>
+              <label for="custom-scale" class="block text-[11px] uppercase tracking-wider font-semibold text-parchment-800/70 dark:text-parchment-300/70 mb-1.5">
+                Eigener Faktor
+              </label>
+              <input
+                id="custom-scale"
+                type="number"
+                step="0.1"
+                min="0.1"
+                max="20"
+                value="1.0"
+                onchange="setScale(parseFloat(this.value) || 1)"
+                class="w-20 px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-white dark:bg-parchment-900 border border-parchment-300 dark:border-parchment-700 focus:outline-none focus:ring-2 focus:ring-elErde"
+              />
+            </div>
+
+            <button
+              onclick="resetCheckboxes()"
+              title="Alle Abhak-Häkchen zurücksetzen"
+              class="mt-5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-parchment-900 hover:bg-parchment-200 dark:hover:bg-parchment-800 border border-parchment-300 dark:border-parchment-700 transition-all"
+            >
+              ↺ Häkchen leeren
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Container für die dynamisch & exakt gerenderten Rezept-Karten -->
+    <div id="recipes-container" class="space-y-10"></div>
+
+    <!-- Einklappbare Wu Xing Wissens-Sektion am Ende der Rezepte -->
+    <section aria-labelledby="wuxing-accordion-btn" class="rounded-3xl bg-white/90 dark:bg-parchment-900/85 border border-parchment-200 dark:border-parchment-800 shadow-md overflow-hidden transition-all">
+      <!-- Interaktiver Accordion-Header -->
+      <button
+        id="wuxing-accordion-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="wuxing-accordion-panel"
+        onclick="toggleWuXingInfo()"
+        class="w-full px-5 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-4 text-left bg-gradient-to-r from-parchment-100/80 via-white/40 to-parchment-100/80 dark:from-parchment-950/70 dark:via-parchment-900/40 dark:to-parchment-950/70 hover:bg-parchment-100 dark:hover:bg-parchment-800/70 transition-colors cursor-pointer group"
+      >
+        <div class="flex items-center gap-3.5 sm:gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-elHolz/15 via-elErde/20 to-elWasser/15 border border-parchment-300/80 dark:border-parchment-700 flex items-center justify-center text-xl shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+            ☯️
+          </div>
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.18em] font-semibold text-elErde dark:text-amber-400 block">
+              Hintergrundwissen · 五行 Philosophie
+            </span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-parchment-950 dark:text-parchment-50 leading-snug">
+              Was ist Wu Xing? — Die Lehre der fünf Wandlungsphasen
+            </h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0 no-print">
+          <span id="wuxing-toggle-label" class="hidden sm:inline-block px-3 py-1 rounded-full text-xs font-semibold bg-parchment-200/70 dark:bg-parchment-800 text-parchment-800 dark:text-parchment-200 border border-parchment-300/60 dark:border-parchment-700">
+            Aufklappen
+          </span>
+          <span class="w-9 h-9 rounded-xl bg-parchment-900 dark:bg-parchment-100 text-parchment-50 dark:text-parchment-950 flex items-center justify-center shadow-xs transition-transform duration-300" id="wuxing-chevron">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </div>
+      </button>
+
+      <!-- Einklappbarer Inhaltsbereich (Grid-Row-Transition für weiche Animation) -->
+      <div
+        id="wuxing-accordion-panel"
+        class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out"
+      >
+        <div class="overflow-hidden">
+          <div class="px-5 sm:px-8 pb-7 pt-5 border-t border-parchment-200 dark:border-parchment-800 space-y-6">
+
+            <!-- 1. Einführung -->
+            <div class="rounded-2xl bg-parchment-50/90 dark:bg-parchment-950/70 border border-parchment-200/80 dark:border-parchment-800 p-4 sm:p-5 space-y-2">
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-parchment-950 dark:text-parchment-50 flex items-center gap-2">
+                <span>📜</span>
+                <span>1. Fünf dynamische Wandlungsphasen statt starrer Elemente</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-parchment-800/90 dark:text-parchment-200/85 leading-relaxed">
+                <strong class="font-semibold text-parchment-950 dark:text-white">Wu Xing (五行)</strong> bedeutet wörtlich <em>„fünf Bewegungen“</em> oder <em>„fünf Wandlungsphasen“</em>. In der traditionellen chinesischen Philosophie, Naturbeobachtung und Medizin (TCM) beschreibt Wu Xing keine statischen Grundstoffe, sondern <strong class="font-semibold text-parchment-950 dark:text-white">dynamische Prozesse, Qualitäten und Übergänge</strong>, in denen sich Energie (Qi) im Kreislauf der Jahreszeiten, im Körper und in der Kochkunst entfaltet.
+              </p>
+            </div>
+
+            <!-- 2. Übersicht der 5 Phasen & Geschmäcker -->
+            <div class="space-y-3">
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-parchment-950 dark:text-parchment-50 flex items-center gap-2">
+                <span>🌿</span>
+                <span>2. Die fünf Phasen &amp; Geschmäcker in deiner Gewürzmischung</span>
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <!-- Holz -->
+                <div class="rounded-2xl p-3.5 border border-elHolz/30 bg-elHolz/10 dark:bg-elHolz/20 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-xs uppercase tracking-wider text-elHolz dark:text-emerald-300">1. Holz · 木</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-elHolz text-white">sauer</span>
+                  </div>
+                  <p class="text-[11px] font-medium text-parchment-800/80 dark:text-parchment-200/80">Frühling · Osten</p>
+                  <p class="text-xs text-parchment-900 dark:text-parchment-100 leading-snug">
+                    Steht für Aufbruch, Wachstum und aromatische Frische; setzt belebende Kräuterakzente.
+                  </p>
+                </div>
+
+                <!-- Feuer -->
+                <div class="rounded-2xl p-3.5 border border-elFeuer/30 bg-elFeuer/10 dark:bg-elFeuer/20 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-xs uppercase tracking-wider text-elFeuer dark:text-rose-300">2. Feuer · 火</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-elFeuer text-white">bitter</span>
+                  </div>
+                  <p class="text-[11px] font-medium text-parchment-800/80 dark:text-parchment-200/80">Sommer · Süden</p>
+                  <p class="text-xs text-parchment-900 dark:text-parchment-100 leading-snug">
+                    Verkörpert Wärme, Herzenergie und Lebendigkeit; gibt der Mischung würzige Tiefe.
+                  </p>
+                </div>
+
+                <!-- Erde -->
+                <div class="rounded-2xl p-3.5 border border-elErde/30 bg-elErde/10 dark:bg-elErde/20 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-xs uppercase tracking-wider text-elErde dark:text-amber-300">3. Erde · 土</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-elErde text-white">süß</span>
+                  </div>
+                  <p class="text-[11px] font-medium text-parchment-800/80 dark:text-parchment-200/80">Spätsommer · Mitte</p>
+                  <p class="text-xs text-parchment-900 dark:text-parchment-100 leading-snug">
+                    Bildet die nährende, harmonisierende Mitte; sorgt für runde Fülle und sanften Ausgleich.
+                  </p>
+                </div>
+
+                <!-- Metall -->
+                <div class="rounded-2xl p-3.5 border border-elMetall/30 bg-elMetall/10 dark:bg-elMetall/25 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-xs uppercase tracking-wider text-elMetall dark:text-slate-300">4. Metall · 金</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-elMetall text-white">scharf</span>
+                  </div>
+                  <p class="text-[11px] font-medium text-parchment-800/80 dark:text-parchment-200/80">Herbst · Westen</p>
+                  <p class="text-xs text-parchment-900 dark:text-parchment-100 leading-snug">
+                    Steht für Klarheit, Struktur und bewegende Würze; öffnet und trägt die ätherischen Aromen.
+                  </p>
+                </div>
+
+                <!-- Wasser -->
+                <div class="rounded-2xl p-3.5 border border-elWasser/30 bg-elWasser/10 dark:bg-elWasser/20 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-xs uppercase tracking-wider text-elWasser dark:text-sky-300">5. Wasser · 水</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-elWasser text-white">salzig</span>
+                  </div>
+                  <p class="text-[11px] font-medium text-parchment-800/80 dark:text-parchment-200/80">Winter · Norden</p>
+                  <p class="text-xs text-parchment-900 dark:text-parchment-100 leading-snug">
+                    Symbolisiert Tiefe, Ursprung und Speicherung; bindet alle Nuancen zu einem runden Ganzen.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Die zwei Kreisläufe & Wu Wei (Fünf Geschmäcker) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-parchment-50/90 dark:bg-parchment-950/70 border border-parchment-200/80 dark:border-parchment-800 p-4 sm:p-5 space-y-2">
+                <h4 class="font-serif text-base sm:text-lg font-bold text-parchment-950 dark:text-parchment-50 flex items-center gap-2">
+                  <span>🔄</span>
+                  <span>Nährender Sheng-Zyklus &amp; Regulierender Ke-Zyklus</span>
+                </h4>
+                <p class="text-xs sm:text-sm text-parchment-800/90 dark:text-parchment-200/85 leading-relaxed">
+                  Im <strong class="font-semibold text-parchment-950 dark:text-white">Sheng-Zyklus</strong> (Hervorbringungszyklus) nährt jede Phase die nächste: <span class="font-mono text-xs font-semibold text-elErde dark:text-amber-400">Holz → Feuer → Erde → Metall → Wasser → Holz</span> — exakt in dieser Reihenfolge werden die Gewürze eingeschichtet. Der <strong class="font-semibold text-parchment-950 dark:text-white">Ke-Zyklus</strong> (Kontrollzyklus) sorgt zugleich für natürliche Balance, damit kein einzelnes Element überhandnimmt.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-parchment-50/90 dark:bg-parchment-950/70 border border-parchment-200/80 dark:border-parchment-800 p-4 sm:p-5 space-y-2">
+                <h4 class="font-serif text-base sm:text-lg font-bold text-parchment-950 dark:text-parchment-50 flex items-center gap-2">
+                  <span>✨</span>
+                  <span>Wu Wei (五味) — Harmonie der fünf Geschmäcker</span>
+                </h4>
+                <p class="text-xs sm:text-sm text-parchment-800/90 dark:text-parchment-200/85 leading-relaxed">
+                  In der chinesischen Ernährungslehre entspricht jeder Phase ein Geschmack (<strong class="font-semibold text-parchment-950 dark:text-white">sauer, bitter, süß, scharf, salzig</strong>). Erst wenn alle fünf Geschmacksrichtungen in ausgewogenem Verhältnis zusammenwirken — unterstützt durch das zweistufige Einsalzen am Anfang und Schluss — entsteht ein vollmundiges, harmonisches Gewürzprofil.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fußzeile -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 border-t border-parchment-200 dark:border-parchment-800/80 text-center text-xs text-parchment-800/70 dark:text-parchment-300/60 space-y-1">
+    <p class="font-serif text-base font-semibold text-parchment-900 dark:text-parchment-200">☯️ 5 ELEMENTE GEWÜRZ — Wu Xing Manufaktur</p>
+    <p>Reihenfolge der Verarbeitung: Holz (sauer) → Feuer (bitter) → Erde (süß) → Metall (scharf) → Wasser (salzig)</p>
+  </footer>
+
+  <script>
+    /**
+     * Exakte Rezeptdaten aus der Originaldatei '5 Elemente Gewürz.html'
+     * Alle Zahlen, Kommastellen, Reihenfolgen, Salz-Aufteilungen und Notizen sind 100% bewahrt.
+     */
+    const RECIPES = [
+      {
+        id: 'mix600',
+        badge: 'Mischung I · Erweiterte Hauptrezeptur',
+        title: '5 Elemente Gewürz — 600.0 g',
+        totalWeight: 600.0,
+        orderText: 'Reihenfolge: Holz -> Feuer -> Erde -> Metall -> Wasser',
+        notes: 'Erweiterung der 421 g Mischung auf 600 g: +40 g Paprika, +24 g Fenchel (Erde), +15 g Bohnenkraut (Metall) und +100 g Salz (75 g Anfang + 25 g Schluss).',
+        elements: [
+          {
+            key: 'holz',
+            header: '1. HOLZ - sauer',
+            chinese: '木',
+            weight: 30.0,
+            items: [
+              { name: 'Basilikum', detail: 'getrocknet', weight: 18.0 },
+              { name: 'Dill', detail: 'getrocknet', weight: 12.0 }
+            ]
+          },
+          {
+            key: 'feuer',
+            header: '2. FEUER - bitter',
+            chinese: '火',
+            weight: 27.0,
+            items: [
+              { name: 'Oregano', detail: 'getrocknet', weight: 12.0 },
+              { name: 'Galanga / Galant', detail: 'gemahlen', weight: 7.0 },
+              { name: 'Bertram', detail: 'Wurzel, gemahlen', weight: 4.0 },
+              { name: 'Muskatnuss', detail: 'gemahlen', weight: 4.0 }
+            ]
+          },
+          {
+            key: 'erde',
+            header: '3. ERDE - süß',
+            chinese: '土',
+            weight: 164.9,
+            items: [
+              { name: 'Paprika', detail: 'edelsüß / zart', weight: 140.0 },
+              { name: 'Fenchel', detail: 'gemahlen', weight: 23.9 },
+              { name: 'Anis', detail: 'gemahlen', weight: 1.0 }
+            ]
+          },
+          {
+            key: 'metall',
+            header: '4. METALL - scharf',
+            chinese: '金',
+            weight: 174.0,
+            items: [
+              { name: 'Kurkuma', detail: 'gemahlen', weight: 40.0 },
+              { name: 'Ingwer', detail: 'gemahlen', weight: 18.0 },
+              { name: 'Koriander-Blatt', detail: 'getrocknet', weight: 2.0 },
+              { name: 'Koriander-Samen', detail: 'gemahlen', weight: 16.0 },
+              { name: 'Curry pikant', detail: '', weight: 50.0 },
+              { name: 'Thymian', detail: 'getrocknet', weight: 20.0 },
+              { name: 'Quendel', detail: 'Wilder Thymian, getrocknet', weight: 3.0 },
+              { name: 'Bohnenkraut', detail: 'getrocknet', weight: 15.0 },
+              { name: 'China-Gewürz', detail: '5-Gewürze-Pulver', weight: 2.0 },
+              { name: 'Schwarzer Pfeffer', detail: 'gemahlen', weight: 4.0 },
+              { name: 'Pili-Pili', detail: 'gemahlen', weight: 4.0 }
+            ]
+          },
+          {
+            key: 'wasser',
+            header: '5. WASSER - salzig',
+            chinese: '水',
+            weight: 204.1,
+            items: [
+              { name: 'Umami-Würzpulver', detail: 'Steinpilz / Shiitake / Kombu', weight: 4.0 },
+              { name: 'Kümmel', detail: 'gemahlen', weight: 0.1 },
+              {
+                name: 'Salz',
+                detail: 'gesamt: 75% Anfang + 25% Schluss',
+                weight: 200.0,
+                saltSplit: { start: 150.0, end: 50.0 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mix614',
+        badge: 'Mischung II · Edle Safran- & Kräuter-Edition',
+        title: '5 Elemente Gewürz — 614.5 g',
+        totalWeight: 614.5,
+        orderText: 'Reihenfolge: Holz -> Feuer -> Erde -> Metall -> Wasser',
+        notes: 'Erweiterung der 421 g Mischung auf 600 g: +40 g Paprika, +24 g Fenchel (Erde), +15 g Bohnenkraut (Metall) und +100 g Salz (75 g Anfang + 25 g Schluss).',
+        elements: [
+          {
+            key: 'holz',
+            header: '1. HOLZ - sauer',
+            chinese: '木',
+            weight: 38.0,
+            items: [
+              { name: 'Basilikum', detail: 'getrocknet', weight: 18.0 },
+              { name: 'Dill', detail: 'getrocknet', weight: 12.0 },
+              { name: 'Petersilie', detail: 'getrocknet', weight: 8.0, isNew: true }
+            ]
+          },
+          {
+            key: 'feuer',
+            header: '2. FEUER - bitter',
+            chinese: '火',
+            weight: 33.0,
+            items: [
+              { name: 'Oregano', detail: 'getrocknet', weight: 12.0 },
+              { name: 'Galanga / Galant', detail: 'gemahlen', weight: 7.0 },
+              { name: 'Bertram', detail: 'Wurzel, gemahlen', weight: 4.0 },
+              { name: 'Muskatnuss', detail: 'gemahlen', weight: 4.0 },
+              { name: 'Rosmarin', detail: 'getrocknet / gemahlen', weight: 6.0, isNew: true }
+            ]
+          },
+          {
+            key: 'erde',
+            header: '3. ERDE - süß',
+            chinese: '土',
+            weight: 165.4,
+            items: [
+              { name: 'Paprika', detail: 'edelsüß / zart', weight: 140.0 },
+              { name: 'Fenchel', detail: 'gemahlen', weight: 23.9 },
+              { name: 'Anis', detail: 'gemahlen', weight: 1.0 },
+              { name: 'Safran', detail: 'Fäden / gemahlen', weight: 0.5, isNew: true }
+            ]
+          },
+          {
+            key: 'metall',
+            header: '4. METALL - scharf',
+            chinese: '金',
+            weight: 174.0,
+            items: [
+              { name: 'Kurkuma', detail: 'gemahlen', weight: 40.0 },
+              { name: 'Ingwer', detail: 'gemahlen', weight: 18.0 },
+              { name: 'Koriander-Blatt', detail: 'getrocknet', weight: 2.0 },
+              { name: 'Koriander-Samen', detail: 'gemahlen', weight: 16.0 },
+              { name: 'Curry pikant', detail: '', weight: 50.0 },
+              { name: 'Thymian', detail: 'getrocknet', weight: 20.0 },
+              { name: 'Quendel', detail: 'Wilder Thymian, getrocknet', weight: 3.0 },
+              { name: 'Bohnenkraut', detail: 'getrocknet', weight: 15.0 },
+              { name: 'China-Gewürz', detail: '5-Gewürze-Pulver', weight: 2.0 },
+              { name: 'Schwarzer Pfeffer', detail: 'gemahlen', weight: 4.0 },
+              { name: 'Pili-Pili', detail: 'gemahlen', weight: 4.0 }
+            ]
+          },
+          {
+            key: 'wasser',
+            header: '5. WASSER - salzig',
+            chinese: '水',
+            weight: 204.1,
+            items: [
+              { name: 'Umami-Würzpulver', detail: 'Steinpilz / Shiitake / Kombu', weight: 4.0 },
+              { name: 'Kümmel', detail: 'gemahlen', weight: 0.1 },
+              {
+                name: 'Salz',
+                detail: 'gesamt: 75% Anfang + 25% Schluss',
+                weight: 200.0,
+                saltSplit: { start: 150.0, end: 50.0 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mix421',
+        badge: 'Mischung III · Klassische Ur-Rezeptur',
+        title: '5 Elemente Gewürz — 421.0 g',
+        totalWeight: 421.0,
+        orderText: 'Reihenfolge: Holz -> Feuer -> Erde -> Metall -> Wasser',
+        notes: null,
+        elements: [
+          {
+            key: 'holz',
+            header: '1. HOLZ - sauer',
+            chinese: '木',
+            weight: 30.0,
+            items: [
+              { name: 'Basilikum', detail: 'getrocknet', weight: 18.0 },
+              { name: 'Dill', detail: 'getrocknet', weight: 12.0 }
+            ]
+          },
+          {
+            key: 'feuer',
+            header: '2. FEUER - bitter',
+            chinese: '火',
+            weight: 27.0,
+            items: [
+              { name: 'Oregano', detail: 'getrocknet', weight: 12.0 },
+              { name: 'Galanga / Galant', detail: 'gemahlen', weight: 7.0 },
+              { name: 'Bertram', detail: 'Wurzel, gemahlen', weight: 4.0 },
+              { name: 'Muskatnuss', detail: 'gemahlen', weight: 4.0 }
+            ]
+          },
+          {
+            key: 'erde',
+            header: '3. ERDE - süß',
+            chinese: '土',
+            weight: 101.0,
+            items: [
+              { name: 'Paprika', detail: 'edelsüß / zart', weight: 100.0 },
+              { name: 'Fenchel', detail: 'gemahlen', weight: 0.0 },
+              { name: 'Anis', detail: 'gemahlen', weight: 1.0 }
+            ]
+          },
+          {
+            key: 'metall',
+            header: '4. METALL - scharf',
+            chinese: '金',
+            weight: 159.0,
+            items: [
+              { name: 'Kurkuma', detail: 'gemahlen', weight: 40.0 },
+              { name: 'Ingwer', detail: 'gemahlen', weight: 18.0 },
+              { name: 'Koriander-Blatt', detail: 'getrocknet', weight: 2.0 },
+              { name: 'Koriander-Samen', detail: 'gemahlen', weight: 16.0 },
+              { name: 'Curry pikant', detail: '', weight: 50.0 },
+              { name: 'Thymian', detail: 'getrocknet', weight: 20.0 },
+              { name: 'Quendel', detail: 'Wilder Thymian, getrocknet', weight: 3.0 },
+              { name: 'China-Gewürz', detail: '5-Gewürze-Pulver', weight: 2.0 },
+              { name: 'Schwarzer Pfeffer', detail: 'gemahlen', weight: 4.0 },
+              { name: 'Pili-Pili', detail: 'gemahlen', weight: 4.0 }
+            ]
+          },
+          {
+            key: 'wasser',
+            header: '5. WASSER - salzig',
+            chinese: '水',
+            weight: 104.0,
+            items: [
+              { name: 'Umami-Würzpulver', detail: 'Steinpilz / Shiitake / Kombu', weight: 4.0 },
+              { name: 'Kümmel', detail: 'gemahlen', weight: 0.0 },
+              {
+                name: 'Salz',
+                detail: 'gesamt: 75% Anfang + 25% Schluss',
+                weight: 100.0,
+                saltSplit: { start: 75.0, end: 25.0 }
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /**
+     * Farb- & Stil-Definitionen der 5 Elemente
+     */
+    const ELEMENT_STYLES = {
+      holz: {
+        border: 'border-elHolz/30 dark:border-emerald-500/30',
+        headerBg: 'bg-elHolz/10 dark:bg-elHolz/20',
+        badgeBg: 'bg-elHolz text-white',
+        textAccent: 'text-elHolz dark:text-emerald-300',
+        barColor: 'bg-elHolz',
+        icon: '🌿'
+      },
+      feuer: {
+        border: 'border-elFeuer/30 dark:border-rose-500/30',
+        headerBg: 'bg-elFeuer/10 dark:bg-elFeuer/20',
+        badgeBg: 'bg-elFeuer text-white',
+        textAccent: 'text-elFeuer dark:text-rose-300',
+        barColor: 'bg-elFeuer',
+        icon: '🔥'
+      },
+      erde: {
+        border: 'border-elErde/30 dark:border-amber-500/30',
+        headerBg: 'bg-elErde/10 dark:bg-elErde/20',
+        badgeBg: 'bg-elErde text-white',
+        textAccent: 'text-elErde dark:text-amber-300',
+        barColor: 'bg-elErde',
+        icon: '🌾'
+      },
+      metall: {
+        border: 'border-elMetall/30 dark:border-slate-400/30',
+        headerBg: 'bg-elMetall/10 dark:bg-elMetall/25',
+        badgeBg: 'bg-elMetall text-white',
+        textAccent: 'text-elMetall dark:text-slate-300',
+        barColor: 'bg-elMetall',
+        icon: '⚔️'
+      },
+      wasser: {
+        border: 'border-elWasser/30 dark:border-sky-500/30',
+        headerBg: 'bg-elWasser/10 dark:bg-elWasser/20',
+        badgeBg: 'bg-elWasser text-white',
+        textAccent: 'text-elWasser dark:text-sky-300',
+        barColor: 'bg-elWasser',
+        icon: '💧'
+      }
+    };
+
+    // Anwendungsstatus
+    let currentTab = 'all';
+    let currentScale = 1.0;
+    let activeElementFilter = 'all';
+    const checkedItems = new Set();
+
+    /**
+     * Formatiert Grammangaben sauber (behält .1 / .5 / .9 exakt bei)
+     */
+    function formatGrams(val) {
+      const scaled = val * currentScale;
+      const rounded = Math.round(scaled * 100) / 100;
+      return Number.isInteger(rounded) ? rounded.toFixed(1) : rounded.toString();
+    }
+
+    /**
+     * Rendert alle sichtbaren Rezepte in den DOM
+     */
+    function renderRecipes() {
+      const container = document.getElementById('recipes-container');
+      container.innerHTML = '';
+
+      const visibleRecipes = currentTab === 'all'
+        ? RECIPES
+        : RECIPES.filter(r => r.id === currentTab);
+
+      visibleRecipes.forEach((recipe) => {
+        const scaledTotal = formatGrams(recipe.totalWeight);
+
+        // Anteils-Balken für die 5 Elemente berechnen
+        const ratioBarsHtml = recipe.elements.map((el) => {
+          const pct = ((el.weight / recipe.totalWeight) * 100).toFixed(1);
+          const style = ELEMENT_STYLES[el.key];
+          return `
+            <div style="width: ${pct}%" class="${style.barColor} h-2.5 first:rounded-l-full last:rounded-r-full transition-all" title="${el.header}: ${formatGrams(el.weight)} g (${pct}%)"></div>
+          `;
+        }).join('');
+
+        // Element-Karten innerhalb des Rezepts
+        const elementsHtml = recipe.elements.map((el) => {
+          const style = ELEMENT_STYLES[el.key];
+          const isDimmed = activeElementFilter !== 'all' && activeElementFilter !== el.key;
+          const pct = ((el.weight / recipe.totalWeight) * 100).toFixed(1);
+
+          const itemsHtml = el.items.map((item, idx) => {
+            const checkId = `${recipe.id}-${el.key}-${idx}`;
+            const isChecked = checkedItems.has(checkId);
+            const isZero = item.weight === 0;
+
+            let saltInfoHtml = '';
+            if (item.saltSplit) {
+              saltInfoHtml = `
+                <span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-lg bg-elWasser/10 dark:bg-sky-900/40 text-elWasser dark:text-sky-300 font-mono text-[11px] font-medium">
+                  (${formatGrams(item.saltSplit.start)} g Anfang + ${formatGrams(item.saltSplit.end)} g Schluss)
+                </span>
+              `;
+            }
+
+            return `
+              <li
+                onclick="toggleCheck('${checkId}')"
+                class="group flex items-start justify-between gap-3 py-2.5 px-3 rounded-xl cursor-pointer transition-all hover:bg-parchment-100/70 dark:hover:bg-parchment-800/50 ${isChecked ? 'opacity-45 line-through' : ''} ${isZero ? 'opacity-60' : ''}"
+              >
+                <div class="flex items-start gap-2.5">
+                  <input
+                    type="checkbox"
+                    ${isChecked ? 'checked' : ''}
+                    onclick="event.stopPropagation(); toggleCheck('${checkId}')"
+                    class="mt-1 w-4 h-4 rounded border-parchment-300 text-elErde focus:ring-elErde cursor-pointer"
+                  />
+                  <div>
+                    <div class="text-sm font-semibold text-parchment-950 dark:text-parchment-100 flex flex-wrap items-center gap-1.5">
+                      <span>${item.name}</span>
+                      ${item.detail ? `<span class="font-normal italic text-xs text-parchment-800/75 dark:text-parchment-300/75">(${item.detail})</span>` : ''}
+                      ${item.isNew ? `<span class="px-1.5 py-0.2 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30">+ Neu</span>` : ''}
+                    </div>
+                    ${saltInfoHtml}
+                  </div>
+                </div>
+
+                <div class="font-mono text-sm font-semibold whitespace-nowrap text-right text-parchment-900 dark:text-parchment-100">
+                  ${formatGrams(item.weight)} <span class="text-xs font-normal opacity-70">g</span>
+                </div>
+              </li>
+            `;
+          }).join('');
+
+          return `
+            <div data-element-card="${el.key}" class="rounded-2xl border ${style.border} bg-white/75 dark:bg-parchment-950/60 overflow-hidden shadow-xs transition-all duration-300 ${isDimmed ? 'opacity-30 scale-[0.99]' : 'opacity-100'}">
+              <!-- Element-Kopf -->
+              <div class="${style.headerBg} px-4 py-3 border-b ${style.border} flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-xl ${style.badgeBg} flex items-center justify-center text-xs font-bold shadow-xs">
+                    ${el.chinese}
+                  </span>
+                  <div>
+                    <h4 class="font-bold text-sm tracking-wide ${style.textAccent}">
+                      [${el.header}]
+                    </h4>
+                    <span class="text-[11px] text-parchment-800/70 dark:text-parchment-300/70">
+                      Anteil: ${pct}%
+                    </span>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-sm sm:text-base font-bold ${style.textAccent}">
+                    (${formatGrams(el.weight)} g)
+                  </span>
+                </div>
+              </div>
+
+              <!-- Zutatenliste -->
+              <ul class="p-2 divide-y divide-parchment-200/50 dark:divide-parchment-800/50">
+                ${itemsHtml}
+              </ul>
+            </div>
+          `;
+        }).join('');
+
+        // Notiz-Block (falls vorhanden)
+        const notesHtml = recipe.notes ? `
+          <div class="mt-6 rounded-2xl bg-parchment-100/90 dark:bg-parchment-950/90 border border-parchment-300/70 dark:border-parchment-800 p-4 flex items-start gap-3">
+            <span class="text-lg mt-0.5">📜</span>
+            <div class="text-xs sm:text-sm text-parchment-800 dark:text-parchment-200 leading-relaxed">
+              <strong class="font-semibold text-parchment-950 dark:text-white">Notizen:</strong> ${recipe.notes}
+            </div>
+          </div>
+        ` : '';
+
+        // Gesamte Rezept-Karte zusammensetzen
+        const card = document.createElement('article');
+        card.className = 'recipe-card rounded-3xl bg-white/90 dark:bg-parchment-900/85 border border-parchment-200 dark:border-parchment-800 p-5 sm:p-8 shadow-md transition-all';
+        card.innerHTML = `
+          <!-- Rezept-Kopfzeile -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-parchment-200 dark:border-parchment-800">
+            <div class="space-y-1.5">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-parchment-100 dark:bg-parchment-800 text-parchment-800 dark:text-parchment-200 border border-parchment-200 dark:border-parchment-700">
+                ${recipe.badge}
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-parchment-950 dark:text-parchment-50">
+                (Gesamt: <span class="font-mono text-elErde dark:text-amber-400">${scaledTotal} g</span>)
+                ${currentScale !== 1 ? `<span class="text-sm font-sans font-normal opacity-65 ml-1">[Original: ${recipe.totalWeight.toFixed(1)} g · Faktor ${currentScale}×]</span>` : ''}
+              </h3>
+              <p class="text-xs sm:text-sm font-medium text-parchment-800/80 dark:text-parchment-300/80 flex items-center gap-2">
+                <span>🧭</span>
+                <span>${recipe.orderText}</span>
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 no-print">
+              <button
+                onclick="copyRecipeText('${recipe.id}')"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment-100 hover:bg-parchment-200 dark:bg-parchment-800 dark:hover:bg-parchment-700 border border-parchment-300/70 dark:border-parchment-700 transition-all flex items-center gap-1.5"
+              >
+                <span>📋</span>
+                <span>Rezept kopieren</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Visueller Element-Verteilungsbalken -->
+          <div class="my-5 space-y-1.5">
+            <div class="flex justify-between text-[11px] font-medium text-parchment-800/70 dark:text-parchment-300/70">
+              <span>Gewichtsverteilung der 5 Wandlungsphasen</span>
+              <span>100% Balance</span>
+            </div>
+            <div class="w-full flex gap-0.5 rounded-full overflow-hidden bg-parchment-200 dark:bg-parchment-800 p-0.5">
+              ${ratioBarsHtml}
+            </div>
+          </div>
+
+          <!-- 5-Elemente-Grid (Reihenfolge 1 -> 5 klar lesbar) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-6">
+            ${elementsHtml}
+          </div>
+
+          ${notesHtml}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Tab-Wechsel zwischen den Mischungen
+     */
+    function selectRecipe(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.tab === tabId;
+        if (isActive) {
+          btn.className = 'tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all bg-parchment-900 text-white border-parchment-900 dark:bg-parchment-100 dark:text-parchment-950 dark:border-parchment-100 shadow-sm';
+        } else {
+          btn.className = 'tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border border-parchment-300 dark:border-parchment-700 bg-parchment-50 dark:bg-parchment-950 hover:bg-parchment-100 dark:hover:bg-parchment-800 transition-all';
+        }
+      });
+      renderRecipes();
+    }
+
+    /**
+     * Element-Hervorhebung im Kreislauf & in den Karten
+     */
+    function highlightElement(elKey) {
+      activeElementFilter = (activeElementFilter === elKey && elKey !== 'all') ? 'all' : elKey;
+      renderRecipes();
+      if (activeElementFilter !== 'all') {
+        showToast(`Fokus auf Element: ${activeElementFilter.toUpperCase()}`, '☯️');
+      }
+    }
+
+    /**
+     * Skalierungsfaktor setzen
+     */
+    function setScale(factor) {
+      if (!factor || factor <= 0) factor = 1;
+      currentScale = factor;
+      document.getElementById('custom-scale').value = factor;
+
+      document.querySelectorAll('.scale-btn').forEach((btn) => {
+        const btnVal = parseFloat(btn.dataset.scale);
+        if (btnVal === factor) {
+          btn.className = 'scale-btn px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border border-elErde bg-elErde text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'scale-btn px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border border-parchment-300 dark:border-parchment-700 bg-white dark:bg-parchment-900 hover:border-elErde transition-all';
+        }
+      });
+
+      renderRecipes();
+    }
+
+    /**
+     * Abhak-Checkboxen beim Abwiegen umschalten
+     */
+    function toggleCheck(checkId) {
+      if (checkedItems.has(checkId)) {
+        checkedItems.delete(checkId);
+      } else {
+        checkedItems.add(checkId);
+      }
+      renderRecipes();
+    }
+
+    function resetCheckboxes() {
+      checkedItems.clear();
+      renderRecipes();
+      showToast('Alle Abhak-Häkchen wurden zurückgesetzt.', '↺');
+    }
+
+    /**
+     * Rezept als formatierten Text in die Zwischenablage kopieren
+     */
+    function copyRecipeText(recipeId) {
+      const recipe = RECIPES.find(r => r.id === recipeId);
+      if (!recipe) return;
+
+      let lines = [];
+      lines.push(`☯️ 5 ELEMENTE GEWÜRZ (Gesamt: ${formatGrams(recipe.totalWeight)} g)`);
+      lines.push(recipe.orderText);
+      lines.push('');
+
+      recipe.elements.forEach((el) => {
+        lines.push(`[${el.header}] (${formatGrams(el.weight)} g)`);
+        el.items.forEach((item) => {
+          const detailStr = item.detail ? ` (${item.detail})` : '';
+          const saltStr = item.saltSplit
+            ? ` (${formatGrams(item.saltSplit.start)} g Anfang + ${formatGrams(item.saltSplit.end)} g Schluss)`
+            : '';
+          lines.push(`  • ${item.name}${detailStr}: ${formatGrams(item.weight)} g${saltStr}`);
+        });
+        lines.push('');
+      });
+
+      if (recipe.notes) {
+        lines.push(`Notizen: ${recipe.notes}`);
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = lines.join('\n');
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Rezeptur in die Zwischenablage kopiert!', '📋');
+      } catch (err) {
+        showToast('Kopieren leider nicht möglich.', '⚠️');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * Hell-/Dunkelmodus umschalten
+     */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isDark ? 'Hell' : 'Dunkel';
+    }
+
+    /**
+     * Einklappbare Wu-Xing-Erklärung umschalten
+     */
+    function toggleWuXingInfo() {
+      const btn = document.getElementById('wuxing-accordion-btn');
+      const panel = document.getElementById('wuxing-accordion-panel');
+      const chevron = document.getElementById('wuxing-chevron');
+      const label = document.getElementById('wuxing-toggle-label');
+
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const nextState = !isExpanded;
+
+      btn.setAttribute('aria-expanded', String(nextState));
+
+      if (nextState) {
+        panel.classList.remove('grid-rows-[0fr]', 'opacity-0');
+        panel.classList.add('grid-rows-[1fr]', 'opacity-100');
+        chevron.classList.add('rotate-180');
+        label.textContent = 'Einklappen';
+      } else {
+        panel.classList.remove('grid-rows-[1fr]', 'opacity-100');
+        panel.classList.add('grid-rows-[0fr]', 'opacity-0');
+        chevron.classList.remove('rotate-180');
+        label.textContent = 'Aufklappen';
+      }
+    }
+
+    /**
+     * Vollbildmodus (ohne alert(), mit eleganter Toast-Meldung)
+     */
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast('Vollbildmodus wird in dieser Vorschau-Ansicht vom Browser blockiert.', '⛶');
+        });
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+
+    /**
+     * Toast-Nachricht anzeigen
+     */
+    let toastTimer;
+    function showToast(message, icon = '☯️') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // Initiales Rendering beim Laden
+    document.addEventListener('DOMContentLoaded', () => {
+      renderRecipes();
+    });
+  </script>
+</body>
+</html>

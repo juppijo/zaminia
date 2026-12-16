@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="cosmic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Elemente Gewürz – Chinesische 5-Elemente-Ernährung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #070d19;
+      --bg-secondary: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --bg-card-solid: #111c33;
+      --bg-input: rgba(30, 41, 59, 0.75);
+      --border-color: rgba(148, 163, 184, 0.18);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --el-holz: #10b981;
+      --el-feuer: #ef4444;
+      --el-erde: #eab308;
+      --el-metall: #e2e8f0;
+      --el-wasser: #3b82f6;
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="slate"] {
+      --bg-primary: #121214;
+      --bg-secondary: #1c1c21;
+      --bg-card: rgba(28, 28, 33, 0.85);
+      --bg-card-solid: #1e1e24;
+      --bg-input: rgba(39, 39, 46, 0.85);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-glow: rgba(234, 179, 8, 0.12);
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="parchment"] {
+      --bg-primary: #f5efe4;
+      --bg-secondary: #ebe2d2;
+      --bg-card: rgba(255, 251, 245, 0.88);
+      --bg-card-solid: #fffbf5;
+      --bg-input: rgba(237, 228, 213, 0.85);
+      --border-color: rgba(120, 95, 65, 0.22);
+      --text-primary: #292118;
+      --text-secondary: #5c4d3c;
+      --text-muted: #8a7760;
+      --accent-glow: rgba(180, 120, 40, 0.12);
+      --el-holz: #059669;
+      --el-feuer: #dc2626;
+      --el-erde: #d97706;
+      --el-metall: #64748b;
+      --el-wasser: #2563eb;
+      --shadow-card: 0 10px 28px -6px rgba(85, 60, 30, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--accent-glow), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.08), transparent 45%);
+      min-height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.3s ease;
+    }
+
+    .input-surface {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .input-surface:focus {
+      outline: none;
+      border-color: var(--el-erde);
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: currentColor;
+      cursor: pointer;
+      border: 2px solid var(--bg-card-solid);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* SVG Pentagram Node Hover */
+    .element-node {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+      transform-origin: center;
+    }
+    .element-node:hover {
+      filter: brightness(1.15) drop-shadow(0 0 8px currentColor);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.5);
+    }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+    .toast-msg {
+      pointer-events: auto;
+      animation: slideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        margin: 14mm;
+      }
+      body, html {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #111827 !important;
+        font-size: 11pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .glass-card, .input-surface {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        break-inside: avoid;
+      }
+      #view-mixer {
+        display: block !important;
+      }
+      #view-cook, #view-food {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30">
+
+  <!-- Toast Container (statt alert()) -->
+  <div id="toast-container"></div>
+
+  <!-- Dediziertes Druck-Kopfblatt (nur im Druck sichtbar) -->
+  <div class="hidden print-only mb-6 pb-4 border-b-2 border-slate-800">
+    <div class="flex items-start justify-between">
+      <div>
+        <h1 class="font-display text-2xl font-bold text-slate-900">5 Elemente Gewürz – Rezept &amp; Wiegeliste</h1>
+        <p class="text-xs text-slate-600 mt-1">Chinesische 5-Elemente-Ernährung &bull; Reihenfolge: Holz &rarr; Feuer &rarr; Erde &rarr; Metall &rarr; Wasser</p>
+      </div>
+      <div class="text-right text-xs text-slate-700">
+        <div class="font-bold text-base text-slate-900" id="print-total-weight">Gesamt: 200.0 g</div>
+        <div id="print-date"></div>
+      </div>
+    </div>
+    <div id="print-notes-box" class="mt-3 p-2.5 rounded border border-slate-300 bg-slate-50 text-xs text-slate-800 hidden"></div>
+  </div>
+
+  <!-- Top Navigation & Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-x-0 border-t-0 rounded-none px-4 py-3 sm:px-6 no-print">
+      <!-- Theme, Fullscreen & Actions -->
+      <div class="no-print flex items-center gap-2 order-2 sm:order-3">
+        <!-- Gut sichtbarer Rezept drucken Button -->
+        <button onclick="printRecipe()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow transition-all flex items-center gap-1.5" title="Rezept druckfertig aufbereiten und drucken">
+          <span>🖨️</span>
+          <span>Rezept drucken</span>
+        </button>
+
+        <!-- Theme Switcher -->
+        <div class="flex items-center rounded-xl input-surface p-1" title="Farbschema wählen">
+          <button onclick="setTheme('cosmic')" data-theme-btn="cosmic" class="theme-btn px-2 py-1 rounded-lg text-xs font-medium transition-all" title="Tiefblau / Kosmisch">🌌</button>
+          <button onclick="setTheme('slate')" data-theme-btn="slate" class="theme-btn px-2 py-1 rounded-lg text-xs font-medium transition-all" title="Dunkel / Schiefer">🌑</button>
+          <button onclick="setTheme('parchment')" data-theme-btn="parchment" class="theme-btn px-2 py-1 rounded-lg text-xs font-medium transition-all" title="Warmes Pergament">📜</button>
+        </div>
+
+        <!-- Fullscreen Toggle -->
+        <button onclick="toggleFullscreen()" class="p-2 rounded-xl input-surface hover:border-amber-500/50 transition-all text-xs sm:text-sm" title="Vollbild umschalten" aria-label="Vollbild umschalten">
+          ⛶
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 space-y-6">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: REZEPT & ZIELGEWICHTS-RECHNER                      -->
+    <!-- ========================================================= -->
+    <section id="view-mixer" class="space-y-6">
+
+      <!-- Top Dashboard Grid: Zielgewichts-Rechner + Pentagramm + Auswertung -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Column: Zielgewichts-Rechner & Export/Import (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Zielgewicht Card -->
+          <div class="glass-card rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Skalierung</span>
+                <h2 class="text-lg font-bold">Zielgewicht der Mischung</h2>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl font-extrabold tracking-tight" id="total-weight-display">200.0 g</div>
+                <div class="text-xs" style="color: var(--text-secondary);" id="salt-ratio-display">Salzanteil: 20.0% (40.0 g)</div>
+              </div>
+            </div>
+
+            <!-- Schnellwahl Buttons -->
+            <div class="grid grid-cols-5 gap-2 no-print">
+              <button onclick="scaleToTarget(50)" class="preset-btn py-2 px-1 rounded-xl text-xs font-bold input-surface hover:border-amber-400 transition-all" data-preset="50">50 g</button>
+              <button onclick="scaleToTarget(100)" class="preset-btn py-2 px-1 rounded-xl text-xs font-bold input-surface hover:border-amber-400 transition-all" data-preset="100">100 g</button>
+              <button onclick="scaleToTarget(200)" class="preset-btn py-2 px-1 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 shadow transition-all" data-preset="200">200 g</button>
+              <button onclick="scaleToTarget(421)" class="preset-btn py-2 px-1 rounded-xl text-xs font-bold input-surface hover:border-amber-400 transition-all" data-preset="421">421 g</button>
+              <button onclick="scaleToTarget(600)" class="preset-btn py-2 px-1 rounded-xl text-xs font-bold input-surface hover:border-amber-400 transition-all" data-preset="600">600 g</button>
+            </div>
+
+            <!-- Freies Eingabefeld -->
+            <div class="flex items-center gap-2 no-print">
+              <div class="relative flex-1">
+                <input type="number" id="custom-target-input" min="10" max="10000" step="5" value="200"
+                  class="w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold input-surface pr-10"
+                  placeholder="Eigene Grammzahl..." />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold" style="color: var(--text-secondary);">g</span>
+              </div>
+              <button onclick="applyCustomTarget()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all shadow">
+                Skalieren
+              </button>
+            </div>
+
+            <!-- Salz-Aufteilung Hinweis (Originalzettel) -->
+            <div class="rounded-xl p-3.5 border border-blue-500/25 bg-blue-500/10 flex items-start gap-3">
+              <span class="text-lg leading-none mt-0.5">💧</span>
+              <div class="text-xs leading-relaxed">
+                <span class="font-bold text-blue-400">Originalzettel-Regel (Salz-Aufteilung):</span><br />
+                Von insgesamt <strong id="salt-total-inline">40.0 g</strong> Salz kommen
+                <strong class="text-blue-300" id="salt-start-inline">30.0 g (75%)</strong> an den Anfang und
+                <strong class="text-blue-300" id="salt-end-inline">10.0 g (25%)</strong> zum Schluss hinein.
+              </div>
+            </div>
+
+            <!-- Aktionsleiste: Reset, Kopieren, Drucken, JSON -->
+            <div class="pt-2 border-t flex flex-wrap gap-2 no-print" style="border-color: var(--border-color);">
+              <button onclick="resetToDefault()" class="flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs font-semibold input-surface hover:border-rose-400/50 transition-all">
+                ↺ Grundrezept (200g)
+              </button>
+              <button onclick="loadExtended600Batch()" class="flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition-all" title="Deine 421g-Mischung + Paprika, Bohnenkraut, Fenchel & 100g Salz laden">
+                ✨ 421g &rarr; 600g Batch
+              </button>
+              <button onclick="copyRecipeToClipboard()" class="flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs font-semibold input-surface hover:border-emerald-400/50 transition-all">
+                📋 Wiegeliste kopieren
+              </button>
+              <button onclick="printRecipe()" class="py-2 px-3 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition-all" title="Rezept drucken">
+                🖨️ Drucken
+              </button>
+              <button onclick="exportJSON()" class="py-2 px-3 rounded-xl text-xs font-semibold input-surface hover:border-sky-400/50 transition-all" title="Als JSON speichern">
+                💾 Export
+              </button>
+              <label class="py-2 px-3 rounded-xl text-xs font-semibold input-surface hover:border-sky-400/50 transition-all cursor-pointer" title="JSON laden">
+                📂 Import
+                <input type="file" id="json-import-input" accept=".json" class="hidden" onchange="importJSON(event)" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Schnell-Schalter: Bertram, Quendel & Umami -->
+          <div class="glass-card rounded-2xl p-5 space-y-3 no-print">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Kräuter &amp; Würz-Erweiterungen</span>
+                <h3 class="text-sm font-bold">Bertram, Quendel &amp; Umami</h3>
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded-lg input-surface" style="color: var(--text-secondary);">1-Klick-Steuerung</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="quick-special-toggles">
+              <!-- Dynamisch befüllt -->
+            </div>
+          </div>
+
+          <!-- Notizen & Eigene Zutat hinzufügen (Einklappbar) -->
+          <div class="glass-card rounded-2xl p-5 space-y-4 no-print">
+            <div class="flex items-center justify-between cursor-pointer" onclick="toggleCollapsible('custom-tools-body', 'custom-tools-arrow')">
+              <h3 class="text-sm font-bold flex items-center gap-2">
+                <span>✍️</span> Eigene Zutat &amp; Rezept-Notizen
+              </h3>
+              <span id="custom-tools-arrow" class="text-xs transition-transform">▼</span>
+            </div>
+
+            <div id="custom-tools-body" class="space-y-4 pt-1">
+              <!-- Neue Zutat Formular -->
+              <form onsubmit="addCustomIngredient(event)" class="space-y-2.5">
+                <div class="text-xs font-semibold" style="color: var(--text-secondary);">Neue Zutat ergänzen:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input type="text" id="new-ing-name" required placeholder="z. B. Kardamom (gemahlen)"
+                    class="rounded-xl px-3 py-2 text-xs input-surface" />
+                  <div class="flex gap-2">
+                    <select id="new-ing-element" class="flex-1 rounded-xl px-2.5 py-2 text-xs input-surface font-semibold">
+                      <option value="H">🌿 Holz (H)</option>
+                      <option value="F">🔥 Feuer (F)</option>
+                      <option value="E" selected>🌾 Erde (E)</option>
+                      <option value="M">⚔️ Metall (M)</option>
+                      <option value="W">💧 Wasser (W)</option>
+                    </select>
+                    <input type="number" id="new-ing-grams" min="0.5" max="500" step="0.5" value="4" required
+                      class="w-20 rounded-xl px-2.5 py-2 text-xs input-surface font-bold text-right" />
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <input type="text" id="new-ing-note" placeholder="Optionaler Hinweis (z. B. Randnotiz / Thermik)"
+                    class="flex-1 rounded-xl px-3 py-2 text-xs input-surface" />
+                  <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all">
+                    + Hinzufügen
+                  </button>
+                </div>
+              </form>
+
+              <!-- Persönliche Notizen -->
+              <div class="space-y-1.5 pt-2 border-t" style="border-color: var(--border-color);">
+                <label for="recipe-notes" class="text-xs font-semibold flex justify-between" style="color: var(--text-secondary);">
+                  <span>Persönliche Misch- &amp; Geschmacksnotizen:</span>
+                  <span class="text-[11px] opacity-75">Speichert automatisch</span>
+                </label>
+                <textarea id="recipe-notes" rows="2" oninput="saveNotes()"
+                  placeholder="z. B. Schärfe mit Pili-Pili passt super zu Gemüsepfannen und Suppen..."
+                  class="w-full rounded-xl p-2.5 text-xs input-surface resize-y"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gewürz-Bibliothek (Auswahl-Liste aus Nahrungsmittel.doc + weitere 5E-Gewürze) -->
+          <div class="glass-card rounded-2xl p-5 space-y-3 no-print">
+            <div class="flex items-center justify-between cursor-pointer" onclick="toggleCollapsible('spice-catalog-body', 'spice-catalog-arrow')">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">Auswahl-Liste (trockene Gewürze)</span>
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                  <span>🧂</span> Weitere 5-Elemente-Gewürze hinzufügen
+                </h3>
+              </div>
+              <span id="spice-catalog-arrow" class="text-xs transition-transform">▼</span>
+            </div>
+
+            <div id="spice-catalog-body" class="space-y-3 pt-1">
+              <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">
+                Alle trockenen Gewürze aus deiner <strong>Nahrungsmittel-Tabelle</strong>, die noch nicht im Grundrezept stehen (ohne flüssige Würzmittel), ergänzt um weitere passende 5-Elemente-Gewürze:
+              </p>
+
+              <!-- Filter & Suche für die Auswahl-Liste -->
+              <div class="flex flex-wrap items-center gap-1.5" id="catalog-filter-pills">
+                <button onclick="setCatalogFilter('ALL')" data-cat-filter="ALL" class="cat-filter-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 text-slate-950 transition">Alle</button>
+                <button onclick="setCatalogFilter('H')" data-cat-filter="H" class="cat-filter-pill px-2.5 py-1 rounded-lg text-[11px] font-bold input-surface hover:border-emerald-400 transition">🌿 Holz</button>
+                <button onclick="setCatalogFilter('F')" data-cat-filter="F" class="cat-filter-pill px-2.5 py-1 rounded-lg text-[11px] font-bold input-surface hover:border-red-400 transition">🔥 Feuer</button>
+                <button onclick="setCatalogFilter('E')" data-cat-filter="E" class="cat-filter-pill px-2.5 py-1 rounded-lg text-[11px] font-bold input-surface hover:border-amber-400 transition">🌾 Erde</button>
+                <button onclick="setCatalogFilter('M')" data-cat-filter="M" class="cat-filter-pill px-2.5 py-1 rounded-lg text-[11px] font-bold input-surface hover:border-slate-300 transition">⚔️ Metall</button>
+                <button onclick="setCatalogFilter('W')" data-cat-filter="W" class="cat-filter-pill px-2.5 py-1 rounded-lg text-[11px] font-bold input-surface hover:border-blue-400 transition">💧 Wasser</button>
+              </div>
+
+              <div class="relative">
+                <input type="text" id="catalog-search" oninput="renderSpiceCatalog()" placeholder="In Auswahl-Liste suchen (z. B. Kardamom, Rosmarin, Sumach, Lorbeer)..."
+                  class="w-full rounded-xl pl-8 pr-3 py-2 text-xs input-surface" />
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs opacity-60">🔍</span>
+              </div>
+
+              <!-- Dynamische Auswahl-Liste -->
+              <div id="spice-catalog-list" class="max-h-72 overflow-y-auto pr-1 space-y-2">
+                <!-- Wird per JS befüllt -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interaktiver 5-Elemente-Zyklus & Gewichtung (7 cols) -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Shen-Nährungszyklus</span>
+              <h2 class="text-lg font-bold">Holz &rarr; Feuer &rarr; Erde &rarr; Metall &rarr; Wasser</h2>
+            </div>
+            <button onclick="setElementFilter('ALL')" id="filter-reset-btn"
+              class="no-print px-3 py-1.5 rounded-xl text-xs font-semibold input-surface hover:border-amber-400 transition-all">
+              Alle Elemente anzeigen
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <!-- SVG Pentagramm (6 cols) -->
+            <div class="md:col-span-6 flex flex-col items-center justify-center">
+              <svg id="pentagram-svg" viewBox="0 0 320 310" class="w-full max-w-[300px] h-auto select-none">
+                <defs>
+                  <marker id="arrow-shen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(234, 179, 8, 0.75)" />
+                  </marker>
+                </defs>
+
+                <!-- Outer Nourishing Cycle Circle (Shen-Zyklus) -->
+                <circle cx="160" cy="160" r="108" fill="none" stroke="rgba(148, 163, 184, 0.2)" stroke-width="2" stroke-dasharray="5 5" />
+
+                <!-- Shen-Cycle Directional Arcs -->
+                <!-- H (Top: 160,52) -> F (TopRight: 263,127) -->
+                <path d="M 192 57 A 108 108 0 0 1 253 102" fill="none" stroke="rgba(234, 179, 8, 0.65)" stroke-width="2" marker-end="url(#arrow-shen)" />
+                <!-- F (263,127) -> E (BottomRight: 223,247) -->
+                <path d="M 265 160 A 108 108 0 0 1 241 225" fill="none" stroke="rgba(234, 179, 8, 0.65)" stroke-width="2" marker-end="url(#arrow-shen)" />
+                <!-- E (223,247) -> M (BottomLeft: 97,247) -->
+                <path d="M 195 262 A 108 108 0 0 1 125 262" fill="none" stroke="rgba(234, 179, 8, 0.65)" stroke-width="2" marker-end="url(#arrow-shen)" />
+                <!-- M (97,247) -> W (TopLeft: 57,127) -->
+                <path d="M 79 225 A 108 108 0 0 1 55 160" fill="none" stroke="rgba(234, 179, 8, 0.65)" stroke-width="2" marker-end="url(#arrow-shen)" />
+                <!-- W (57,127) -> H (Top: 160,52) -->
+                <path d="M 67 102 A 108 108 0 0 1 128 57" fill="none" stroke="rgba(234, 179, 8, 0.65)" stroke-width="2" marker-end="url(#arrow-shen)" />
+
+                <!-- Inner Control Star (Ko-Zyklus subtle lines) -->
+                <polygon points="160,52 223,247 57,127 263,127 97,247" fill="none" stroke="rgba(148, 163, 184, 0.14)" stroke-width="1.2" />
+
+                <!-- Center Label -->
+                <text x="160" y="154" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700" opacity="0.75">NÄHRUNGS-</text>
+                <text x="160" y="169" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700" opacity="0.75">ZYKLUS</text>
+                <text x="160" y="184" text-anchor="middle" fill="#eab308" font-size="9.5" font-weight="600">Klick = Filter</text>
+
+                <!-- Node 1: HOLZ (Top) -->
+                <g class="element-node" onclick="setElementFilter('H')" id="node-H" style="color: var(--el-holz);">
+                  <circle cx="160" cy="48" r="32" fill="var(--bg-card-solid)" stroke="var(--el-holz)" stroke-width="3" />
+                  <text x="160" y="44" text-anchor="middle" fill="var(--el-holz)" font-size="12" font-weight="800">HOLZ</text>
+                  <text x="160" y="58" text-anchor="middle" fill="currentColor" font-size="10" font-weight="600" id="svg-pct-H">11.0%</text>
+                  <text x="160" y="70" text-anchor="middle" fill="var(--text-secondary)" font-size="8.5">sauer</text>
+                </g>
+
+                <!-- Node 2: FEUER (Top Right) -->
+                <g class="element-node" onclick="setElementFilter('F')" id="node-F" style="color: var(--el-feuer);">
+                  <circle cx="266" cy="125" r="32" fill="var(--bg-card-solid)" stroke="var(--el-feuer)" stroke-width="3" />
+                  <text x="266" y="121" text-anchor="middle" fill="var(--el-feuer)" font-size="12" font-weight="800">FEUER</text>
+                  <text x="266" y="135" text-anchor="middle" fill="currentColor" font-size="10" font-weight="600" id="svg-pct-F">15.0%</text>
+                  <text x="266" y="147" text-anchor="middle" fill="var(--text-secondary)" font-size="8.5">bitter</text>
+                </g>
+
+                <!-- Node 3: ERDE (Bottom Right) -->
+                <g class="element-node" onclick="setElementFilter('E')" id="node-E" style="color: var(--el-erde);">
+                  <circle cx="225" cy="252" r="32" fill="var(--bg-card-solid)" stroke="var(--el-erde)" stroke-width="3" />
+                  <text x="225" y="248" text-anchor="middle" fill="var(--el-erde)" font-size="12" font-weight="800">ERDE</text>
+                  <text x="225" y="262" text-anchor="middle" fill="currentColor" font-size="10" font-weight="600" id="svg-pct-E">22.0%</text>
+                  <text x="225" y="274" text-anchor="middle" fill="var(--text-secondary)" font-size="8.5">süß</text>
+                </g>
+
+                <!-- Node 4: METALL (Bottom Left) -->
+                <g class="element-node" onclick="setElementFilter('M')" id="node-M" style="color: var(--el-metall);">
+                  <circle cx="95" cy="252" r="32" fill="var(--bg-card-solid)" stroke="var(--el-metall)" stroke-width="3" />
+                  <text x="95" y="248" text-anchor="middle" fill="var(--el-metall)" font-size="12" font-weight="800">METALL</text>
+                  <text x="95" y="262" text-anchor="middle" fill="currentColor" font-size="10" font-weight="600" id="svg-pct-M">31.0%</text>
+                  <text x="95" y="274" text-anchor="middle" fill="var(--text-secondary)" font-size="8.5">scharf</text>
+                </g>
+
+                <!-- Node 5: WASSER (Top Left) -->
+                <g class="element-node" onclick="setElementFilter('W')" id="node-W" style="color: var(--el-wasser);">
+                  <circle cx="54" cy="125" r="32" fill="var(--bg-card-solid)" stroke="var(--el-wasser)" stroke-width="3" />
+                  <text x="54" y="121" text-anchor="middle" fill="var(--el-wasser)" font-size="12" font-weight="800">WASSER</text>
+                  <text x="54" y="135" text-anchor="middle" fill="currentColor" font-size="10" font-weight="600" id="svg-pct-W">21.0%</text>
+                  <text x="54" y="147" text-anchor="middle" fill="var(--text-secondary)" font-size="8.5">salzig</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Element Breakdown Bars & Wirkrichtungen (6 cols) -->
+            <div class="md:col-span-6 space-y-3" id="element-summary-bars">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+
+          <!-- Active Element Info Banner -->
+          <div id="active-element-banner" class="rounded-xl p-3.5 input-surface text-xs flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-bold">Reihenfolge beim Mischen &amp; Kochen:</span>
+              <span style="color: var(--text-secondary);">1. Holz (H) &rarr; 2. Feuer (F) &rarr; 3. Erde (E) &rarr; 4. Metall (M) &rarr; 5. Wasser (W)</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-semibold">Alle 5 Elemente aktiv</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Pills & Search for Ingredients -->
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-1.5" id="element-filter-pills">
+          <button onclick="setElementFilter('ALL')" data-filter="ALL" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition-all">
+            Alle (21)
+          </button>
+          <button onclick="setElementFilter('H')" data-filter="H" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold input-surface hover:border-emerald-400 transition-all">
+            🌿 1. Holz (sauer)
+          </button>
+          <button onclick="setElementFilter('F')" data-filter="F" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold input-surface hover:border-red-400 transition-all">
+            🔥 2. Feuer (bitter)
+          </button>
+          <button onclick="setElementFilter('E')" data-filter="E" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold input-surface hover:border-amber-400 transition-all">
+            🌾 3. Erde (süß)
+          </button>
+          <button onclick="setElementFilter('M')" data-filter="M" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold input-surface hover:border-slate-300 transition-all">
+            ⚔️ 4. Metall (scharf)
+          </button>
+          <button onclick="setElementFilter('W')" data-filter="W" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold input-surface hover:border-blue-400 transition-all">
+            💧 5. Wasser (salzig)
+          </button>
+        </div>
+
+        <div class="relative w-full sm:w-64">
+          <input type="text" id="ingredient-search" oninput="renderIngredients()" placeholder="Gewürz suchen (z. B. Bertram, Quendel, Umami)..."
+            class="w-full rounded-xl pl-9 pr-3 py-2 text-xs input-surface" />
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs opacity-60">🔍</span>
+        </div>
+      </div>
+
+      <!-- Ingredients Grouped by 5 Elements in Shen Order (H -> F -> E -> M -> W) -->
+      <div id="ingredients-container" class="space-y-6">
+        <!-- Dynamically rendered cards per element -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: INTERAKTIVER MISCH- & KOCHMODUS (STEP-BY-STEP)     -->
+    <!-- ========================================================= -->
+    <section id="view-cook" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b pb-4" style="border-color: var(--border-color);">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Schritt-für-Schritt-Assistent</span>
+            <h2 class="text-xl font-bold">Misch- &amp; Kochmodus nach dem 5-Elemente-Zyklus</h2>
+            <p class="text-xs mt-1" style="color: var(--text-secondary);">
+              Hake jede Zutat beim Abwiegen oder Zugeben ab. Die Reihenfolge folgt exakt dem Aufbauzyklus
+              <strong>Holz &rarr; Feuer &rarr; Erde &rarr; Metall &rarr; Wasser</strong> (inkl. 30 g Salz zu Beginn &amp; 10 g zum Schluss).
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-xs" style="color: var(--text-secondary);">Fortschritt</div>
+              <div class="text-lg font-extrabold text-emerald-400" id="cook-progress-text">0 / 20 Schritte</div>
+            </div>
+            <button onclick="resetChecklist()" class="px-3.5 py-2 rounded-xl text-xs font-semibold input-surface hover:border-amber-400 transition-all">
+              ↺ Zurücksetzen
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 rounded-full overflow-hidden input-surface">
+          <div id="cook-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 via-amber-500 to-blue-500 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Praxistipps Box -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl input-surface space-y-1">
+            <div class="font-bold text-amber-400">1. Frisch mahlen</div>
+            <p style="color: var(--text-secondary);">Ganze Samen (Kümmel, Fenchel, Anis, Koriander) und Muskatnuss idealerweise frisch im Mörser oder in der Gewürzmühle mahlen.</p>
+          </div>
+          <div class="p-3.5 rounded-xl input-surface space-y-1">
+            <div class="font-bold text-red-400">2. Hitze beim Kochen</div>
+            <p style="color: var(--text-secondary);">Feine Kräuter (Basilikum, Dill, Korianderblatt) und Pili-Pili/Paprika nicht in stark rauchendem Öl anbrennen, sondern sanft einrühren.</p>
+          </div>
+          <div class="p-3.5 rounded-xl input-surface space-y-1">
+            <div class="font-bold text-blue-400">3. Luftdichte Lagerung</div>
+            <p style="color: var(--text-secondary);">Fertige Mischung gründlich vermengen und in einem dunklen, luftdichten Schraubglas aufbewahren.</p>
+          </div>
+        </div>
+
+        <!-- Checklist Steps Container -->
+        <div id="cook-steps-container" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 5-ELEMENTE-NAHRUNGSMITTEL TABELLE                  -->
+    <!-- ========================================================= -->
+    <section id="view-food" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Nachschlagewerk aus deiner Übersicht</span>
+            <h2 class="text-xl font-bold">5-Elemente-Nahrungsmittel &amp; Thermik</h2>
+            <p class="text-xs mt-1" style="color: var(--text-secondary);">
+              Finde passende Zutaten nach Element, Geschmack, Wirkrichtung und thermischer Qualität (heiß, warm, neutral, erfrischend, kalt) für deine Gerichte.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">Element wählen</label>
+            <select id="food-filter-element" onchange="renderFoodTable()" class="w-full rounded-xl px-3 py-2.5 text-xs font-semibold input-surface">
+              <option value="ALL">Alle 5 Elemente</option>
+              <option value="H">🌿 Holz (sauer – leitet nach innen &amp; unten)</option>
+              <option value="F">🔥 Feuer (bitter – regt Transformation an)</option>
+              <option value="E">🌾 Erde (süß – nährt &amp; befeuchtet)</option>
+              <option value="M">⚔️ Metall (scharf – bewegt &amp; löst Stagnation)</option>
+              <option value="W">💧 Wasser (salzig – festigt &amp; leitet in die Tiefe)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">Thermische Wirkung</label>
+            <select id="food-filter-thermik" onchange="renderFoodTable()" class="w-full rounded-xl px-3 py-2.5 text-xs font-semibold input-surface">
+              <option value="ALL">Alle Thermiken</option>
+              <option value="heiß">🔥 Heiß</option>
+              <option value="warm">☀️ Warm</option>
+              <option value="neutral">⚖️ Neutral</option>
+              <option value="erfrischend">🍃 Erfrischend</option>
+              <option value="kalt">❄️ Kalt</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">Lebensmittel suchen</label>
+            <div class="relative">
+              <input type="text" id="food-search" oninput="renderFoodTable()" placeholder="z. B. Dinkel, Kürbis, Ingwer, Lachs, Zitrone..."
+                class="w-full rounded-xl pl-9 pr-3 py-2.5 text-xs input-surface" />
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs opacity-60">🔍</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Food Results Grid -->
+        <div id="food-table-container" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 py-6 sm:px-6 text-center text-xs no-print" style="color: var(--text-muted);">
+    5 Elemente Gewürz &bull; Chinesische 5-Elemente-Ernährung (Holz &rarr; Feuer &rarr; Erde &rarr; Metall &rarr; Wasser)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. DATENMODELL: ELEMENTE, BASIS-REZEPT (200g) & NAHRUNGSMITTEL-TABELLE
+    // =========================================================================
+    const ELEMENTS = {
+      H: {
+        code: 'H',
+        order: 1,
+        name: 'Holz',
+        icon: '🌿',
+        taste: 'sauer',
+        direction: 'leitet nach innen und unten, bewahrt die Säfte',
+        colorVar: 'var(--el-holz)',
+        hex: '#10b981',
+        badgeBg: 'rgba(16, 185, 129, 0.16)',
+        borderCls: 'border-emerald-500/35'
+      },
+      F: {
+        code: 'F',
+        order: 2,
+        name: 'Feuer',
+        icon: '🔥',
+        taste: 'bitter',
+        direction: 'leitet nach unten, regt die Transformation an',
+        colorVar: 'var(--el-feuer)',
+        hex: '#ef4444',
+        badgeBg: 'rgba(239, 68, 68, 0.16)',
+        borderCls: 'border-red-500/35'
+      },
+      E: {
+        code: 'E',
+        order: 3,
+        name: 'Erde',
+        icon: '🌾',
+        taste: 'süß',
+        direction: 'verteilt in alle Richtungen, nährt und befeuchtet',
+        colorVar: 'var(--el-erde)',
+        hex: '#eab308',
+        badgeBg: 'rgba(234, 179, 8, 0.16)',
+        borderCls: 'border-amber-500/35'
+      },
+      M: {
+        code: 'M',
+        order: 4,
+        name: 'Metall',
+        icon: '⚔️',
+        taste: 'scharf',
+        direction: 'leitet nach oben und außen, bewegt und löst Stagnation',
+        colorVar: 'var(--el-metall)',
+        hex: '#cbd5e1',
+        badgeBg: 'rgba(148, 163, 184, 0.18)',
+        borderCls: 'border-slate-400/35'
+      },
+      W: {
+        code: 'W',
+        order: 5,
+        name: 'Wasser',
+        icon: '💧',
+        taste: 'salzig',
+        direction: 'leitet in die Tiefe, festigt die Knochen, löst Stagnation',
+        colorVar: 'var(--el-wasser)',
+        hex: '#3b82f6',
+        badgeBg: 'rgba(59, 130, 246, 0.16)',
+        borderCls: 'border-blue-500/35'
+      }
+    };
+
+    const ELEMENT_ORDER = ['H', 'F', 'E', 'M', 'W'];
+
+    const DEFAULT_INGREDIENTS = [
+      // HOLZ (H) – 22 g
+      { id: 'basilikum', element: 'H', name: 'Basilikum (getrocknet)', grams: 12, note: 'Notiz auf Zettel: H, F – 1 gestr. TL', isSalt: false, custom: false },
+      { id: 'dill', element: 'H', name: 'Dill (getrocknet)', grams: 10, note: 'Randnotiz auf Zettel: H, E', isSalt: false, custom: false },
+
+      // FEUER (F) – 32 g (inkl. Bertram als Alternative/Ergänzung zu Galanga)
+      { id: 'oregano', element: 'F', name: 'Oregano (getrocknet)', grams: 14, note: '1 gestr. TL – kräftige Kräuterbasis', isSalt: false, custom: false },
+      {
+        id: 'galanga',
+        element: 'F',
+        name: 'Galanga / Galant (gemahlen)',
+        grams: 8,
+        defaultGrams: 8,
+        note: '1 TL – warm-würziger Akzent (Feuer)',
+        altGroup: 'galanga_bertram',
+        altLabel: 'Galanga',
+        altRole: 'Original',
+        isSalt: false,
+        custom: false
+      },
+      {
+        id: 'bertram',
+        element: 'F',
+        name: 'Bertram (Wurzel, gemahlen)',
+        grams: 6,
+        defaultGrams: 6,
+        note: 'Hildegard-Klassiker – wärmend (Feuer), Alternative/Ergänzung zu Galanga',
+        altGroup: 'galanga_bertram',
+        altLabel: 'Bertram',
+        altRole: 'Alternative / Ergänzung',
+        isSalt: false,
+        custom: false
+      },
+      { id: 'muskat', element: 'F', name: 'Muskatnuss (gemahlen)', grams: 4, note: '1 Hauch – fein dosieren', isSalt: false, custom: false },
+
+      // ERDE (E) – 42 g
+      { id: 'paprika', element: 'E', name: 'Paprika (edelsüß / zart)', grams: 26, note: '2 TL zarte Paprika – trägt das Erde-Element', isSalt: false, custom: false },
+      { id: 'fenchel', element: 'E', name: 'Fenchel (gemahlen)', grams: 10, note: 'Randnotiz E – mild-aromatisch', isSalt: false, custom: false },
+      { id: 'anis', element: 'E', name: 'Anis (gemahlen)', grams: 6, note: 'Randnotiz E – dezente Süße', isSalt: false, custom: false },
+
+      // METALL (M) – 58 g (inkl. Quendel als Alternative/Ergänzung zu Thymian + Variantenwahl bei Zimt & Pili-Pili)
+      { id: 'kurkuma', element: 'M', name: 'Kurkuma (gemahlen)', grams: 13, note: '1 gestr. TL – erdige Tiefe & Farbe', isSalt: false, custom: false },
+      { id: 'ingwer', element: 'M', name: 'Ingwer (gemahlen)', grams: 11, note: '1 gestr. TL – wärmende Schärfe', isSalt: false, custom: false },
+      { id: 'koriander_blatt', element: 'M', name: 'Koriander-Blatt (getrocknet)', grams: 8, note: '1 TL – kräuterige Ergänzung', isSalt: false, custom: false },
+      { id: 'koriander_samen', element: 'M', name: 'Koriander-Samen (gemahlen)', grams: 8, note: '1 kleiner TL – zitrus-würzig', isSalt: false, custom: false },
+      { id: 'curry', element: 'M', name: 'Curry pikant', grams: 6, note: '1 Prise – vorsichtig dosiert', isSalt: false, custom: false },
+      {
+        id: 'thymian',
+        element: 'M',
+        name: 'Thymian (getrocknet)',
+        grams: 3,
+        defaultGrams: 3,
+        note: '1 Prise – klassisch aromatisch',
+        altGroup: 'thymian_quendel',
+        altLabel: 'Thymian',
+        altRole: 'Original',
+        isSalt: false,
+        custom: false
+      },
+      {
+        id: 'quendel',
+        element: 'M',
+        name: 'Quendel (Wilder Thymian, getrocknet)',
+        grams: 3,
+        defaultGrams: 3,
+        note: 'Wilder Thymian – fein-würzige Alternative/Ergänzung zu Thymian',
+        altGroup: 'thymian_quendel',
+        altLabel: 'Quendel',
+        altRole: 'Alternative / Ergänzung',
+        isSalt: false,
+        custom: false
+      },
+      { id: 'bohnenkraut', element: 'M', name: 'Bohnenkraut (getrocknet)', grams: 0, defaultGrams: 15, note: 'Tabelle: Metall (neutral) – kräftig-würzig, ideal zu Hülsenfrüchten & Eintöpfen', isSalt: false, custom: false },
+      {
+        id: 'zimt',
+        element: 'M',
+        name: 'China-Gewürz (5-Gewürze-Pulver)',
+        grams: 2,
+        note: '1 Prise – sehr dezent (Zettel: China-Gewürz / Zimt)',
+        variantOptions: ['China-Gewürz (5-Gewürze-Pulver)', 'Ceylon-Zimt (gemahlen)', 'China-Gewürz & Zimt (50/50)'],
+        activeVariant: 0,
+        isSalt: false,
+        custom: false
+      },
+      { id: 'pfeffer', element: 'M', name: 'Schwarzer Pfeffer (gemahlen)', grams: 2, note: '1 Prise – feine Schärfe', isSalt: false, custom: false },
+      {
+        id: 'pilipili',
+        element: 'M',
+        name: 'Pili-Pili (gemahlen)',
+        grams: 2,
+        note: '1 Prise – nach Schärfewunsch (Zettel: Pili-Pili / Cayennepfeffer)',
+        variantOptions: ['Pili-Pili (gemahlen)', 'Cayennepfeffer (gemahlen)', 'Pili-Pili & Cayenne (50/50)'],
+        activeVariant: 0,
+        isSalt: false,
+        custom: false
+      },
+
+      // WASSER (W) – 46 g (inkl. natürlichem Umami-Booster + Kümmel + 40 g Salz)
+      {
+        id: 'umami',
+        element: 'W',
+        name: 'Umami-Würzpulver (Steinpilz / Shiitake / Kombu)',
+        grams: 4,
+        defaultGrams: 4,
+        note: 'Natürliche Umami-Tiefe (Element Wasser/Erde) – zuschaltbar & regulierbar',
+        variantOptions: [
+          'Umami-Würzpulver (Steinpilz / Shiitake)',
+          'Umami-Würzpulver (Kombu-Algen & Shiitake)',
+          'Umami-Würzpulver (Hefeflocken & Steinpilz)'
+        ],
+        activeVariant: 0,
+        isOptionalBooster: true,
+        isSalt: false,
+        custom: false
+      },
+      { id: 'kuemmel', element: 'W', name: 'Kümmel (gemahlen)', grams: 2, note: '1 Hauch – dezent', isSalt: false, custom: false },
+      { id: 'salz', element: 'W', name: 'Salz (gesamt: 75% Anfang + 25% Schluss)', grams: 40, note: 'Originalzettel: 30 g Anfang + 10 g zum Schluss', isSalt: true, custom: false }
+    ];
+
+    // Nahrungsmittel aus der beigefügten 5-Elemente-Tabelle (ergänzt um Bertram, Quendel & Umami)
+    const FOOD_DATABASE = [
+      // HOLZ
+      { element: 'H', thermik: 'warm', category: 'Getreide', items: ['Grünkern'] },
+      { element: 'H', thermik: 'warm', category: 'Obst', items: ['Granatapfel', 'Pflaume'] },
+      { element: 'H', thermik: 'warm', category: 'Fleisch', items: ['Huhn'] },
+      { element: 'H', thermik: 'warm', category: 'Kräuter & Würze', items: ['Essig', 'Petersilie'] },
+      { element: 'H', thermik: 'warm', category: 'Getränke', items: ['Kirschsaft'] },
+      { element: 'H', thermik: 'neutral', category: 'Getreide', items: ['Bulgur', 'Dinkel'] },
+      { element: 'H', thermik: 'neutral', category: 'Obst', items: ['Brombeere', 'Himbeere'] },
+      { element: 'H', thermik: 'neutral', category: 'Getränke & Sonstiges', items: ['Hagebuttentee', 'Hefe'] },
+      { element: 'H', thermik: 'erfrischend', category: 'Getreide', items: ['Weizen'] },
+      { element: 'H', thermik: 'erfrischend', category: 'Obst', items: ['Apfel (sauer)', 'Clementine', 'Erdbeere', 'Heidelbeere', 'Johannisbeere', 'Kirsche (sauer)', 'Mandarine', 'Orange', 'Preiselbeere', 'Stachelbeere'] },
+      { element: 'H', thermik: 'erfrischend', category: 'Fleisch & Milch', items: ['Ente', 'Dickmilch', 'Kefir', 'Quark', 'Sauerrahm'] },
+      { element: 'H', thermik: 'erfrischend', category: 'Getränke', items: ['Brottrunk', 'Champagner', 'Malventee', 'Prosecco', 'Weißwein'] },
+      { element: 'H', thermik: 'kalt', category: 'Getreide & Gemüse', items: ['Weizenkleie / -sprossen', 'Tomate', 'Sauerampfer'] },
+      { element: 'H', thermik: 'kalt', category: 'Obst & Milchprod.', items: ['Ananas', 'Kiwi', 'Zitrone', 'Rhabarber', 'Joghurt'] },
+
+      // FEUER
+      { element: 'F', thermik: 'heiß', category: 'Fleisch', items: ['Hammel', 'Lamm', 'Schaf', 'Ziege'] },
+      { element: 'F', thermik: 'heiß', category: 'Getränke', items: ['Bitterlikör', 'Cognac', 'Glühwein'] },
+      { element: 'F', thermik: 'warm', category: 'Gemüse & Milchprod.', items: ['Rosenkohl', 'Schafskäse', 'Ziegenkäse', 'Ziegenmilch'] },
+      { element: 'F', thermik: 'warm', category: 'Gewürze', items: ['Basilikum', 'Bertram (Wurzel)', 'Galanga / Galant', 'Kakao', 'Mohn', 'Oregano', 'Rosmarin', 'Thymian'] },
+      { element: 'F', thermik: 'warm', category: 'Getränke', items: ['Kaffee', 'Rotwein'] },
+      { element: 'F', thermik: 'neutral', category: 'Getreide', items: ['Roggen', 'Amaranth'] },
+      { element: 'F', thermik: 'neutral', category: 'Gemüse & Salate', items: ['Brennnessel', 'Eisbergsalat', 'Feldsalat', 'Rote Bete'] },
+      { element: 'F', thermik: 'neutral', category: 'Getränke', items: ['Bancha-Tee', 'Pu-Erh-Tee', 'Schwarzer Tee', 'Tuo-Cha-Tee'] },
+      { element: 'F', thermik: 'erfrischend', category: 'Getreide & Salate', items: ['Buchweizen', 'Artischocke', 'Chicorée', 'Kopfsalat', 'Löwenzahn', 'Rucola / Rauke', 'Radicchio'] },
+      { element: 'F', thermik: 'erfrischend', category: 'Getränke', items: ['Altbier', 'Grüner Tee', 'Pils', 'Wasser (heiß)'] },
+
+      // ERDE
+      { element: 'E', thermik: 'warm', category: 'Getreide & Gemüse', items: ['Süßreis', 'Fenchel', 'Zwiebel'] },
+      { element: 'E', thermik: 'warm', category: 'Obst', items: ['Aprikose', 'Kirsche (süß)', 'Rosine', 'Pfirsich'] },
+      { element: 'E', thermik: 'warm', category: 'Öle, Nüsse & Getränke', items: ['Rapsöl', 'Sojaöl', 'Erdnuss', 'Kokosnuss', 'Walnuss', 'Fencheltee', 'Likör', 'Portwein', 'Honigwein'] },
+      { element: 'E', thermik: 'neutral', category: 'Getreide', items: ['Hirse', 'Maiskolben'] },
+      { element: 'E', thermik: 'neutral', category: 'Gemüse', items: ['Bohne (grün)', 'Erbse', 'Karotte', 'Kartoffel', 'Kohlrabi', 'Kürbis', 'Rotkohl', 'Steckrübe', 'Weißkohl', 'Wirsingkohl'] },
+      { element: 'E', thermik: 'neutral', category: 'Obst, Fleisch & Süßes', items: ['Dattel', 'Feige', 'Pflaume', 'Rind', 'Safran / Vanille', 'Honig', 'Malz', 'Melasse', 'Hefeflocken (Umami)'] },
+      { element: 'E', thermik: 'erfrischend', category: 'Getreide & Gemüse', items: ['Gerste', 'Aubergine', 'Blumenkohl', 'Broccoli', 'Chinakohl', 'Mangold', 'Paprika', 'Spargel', 'Spinat', 'Zucchini'] },
+      { element: 'E', thermik: 'erfrischend', category: 'Obst, Soja, Öle & Pilze', items: ['Apfel', 'Banane', 'Birne', 'Tofu', 'Sojamilch', 'Leinöl', 'Olivenöl', 'Sesamöl', 'Estragon', 'Cashewkern', 'Avocado', 'Champignon', 'Steinpilz / Shiitake (Umami)', 'Kuzu'] },
+      { element: 'E', thermik: 'kalt', category: 'Gemüse & Obst', items: ['Salatgurke', 'Honigmelone', 'Kaki', 'Mango', 'Papaya', 'Wassermelone'] },
+
+      // METALL
+      { element: 'M', thermik: 'heiß', category: 'Fleisch & Milchprod.', items: ['Hirsch', 'Schimmelkäse'] },
+      { element: 'M', thermik: 'heiß', category: 'Gewürze & Getränke', items: ['Curry', 'Cayennepfeffer', 'Pili-Pili', 'Ingwer', 'Knoblauch', 'Alkohol', 'Yogi-Tee'] },
+      { element: 'M', thermik: 'warm', category: 'Getreide & Gemüse', items: ['Hafer', 'Frühlingszwiebel', 'Lauch (Porree)', 'Meerrettich', 'Zwiebel (roh)'] },
+      { element: 'M', thermik: 'warm', category: 'Gewürze & Kräuter', items: ['Quendel (Wilder Thymian)'] },
+      { element: 'M', thermik: 'warm', category: 'Fleisch & Getränke', items: ['Fasan', 'Reh', 'Wildhase', 'Wildschwein', 'Reiswein (Sake)'] },
+      { element: 'M', thermik: 'neutral', category: 'Gewürze', items: ['Beifuß', 'Dill', 'Estragon', 'Bohnenkraut', 'Kümmel', 'Koriander', 'Lorbeer', 'Majoran', 'Muskat', 'Nelke', 'Oregano', 'Rosmarin', 'Schnittlauch', 'Senf', 'Thymian'] },
+      { element: 'M', thermik: 'erfrischend', category: 'Gemüse, Fleisch & Kräuter', items: ['Kresse', 'Radieschen', 'Radieschensprossen', 'Rettich (weiß)', 'Kaninchen (gezüchtet)', 'Salbei', 'Pfefferminztee'] },
+
+      // WASSER
+      { element: 'W', thermik: 'warm', category: 'Fleisch, Wurst & Käse', items: ['Salami', 'Schinken (roh/gekocht)', 'Fleisch (gepökelt, geräuchert, gesalzen, luftgetrocknet)', 'Parmesankäse'] },
+      { element: 'W', thermik: 'neutral', category: 'Fisch & Meeresfrüchte', items: ['Aal', 'Garnele (Shrimps, Krabbe)', 'Hummer', 'Kabeljau', 'Languste', 'Sardelle', 'Scholle', 'Thunfisch'] },
+      { element: 'W', thermik: 'erfrischend', category: 'Hülsenfrüchte & Meer', items: ['Kichererbse', 'Mungbohne', 'Auster', 'Tintenfisch', 'Mu-Erh-Pilz', 'Olive', 'Umeboshi-Pflaume'] },
+      { element: 'W', thermik: 'kalt', category: 'Meeresfrüchte, Würze & Algen', items: ['Kaviar', 'Krabbe', 'Krebs', 'Miesmuschel', 'Salz', 'Sojasoße', 'Kombu-Alge (Umami)', 'Mineralwasser', 'Wasser (kalt)'] }
+    ];
+
+    // Auswahl-Liste: Alle fehlenden trockenen Gewürze aus Nahrungsmittel.doc + weitere passende 5-Elemente-Gewürze
+    const SPICE_CATALOG = [
+      // HOLZ (H)
+      { id: 'cat_petersilie', element: 'H', name: 'Petersilie (getrocknet)', defaultGrams: 8, source: 'Nahrungsmittel.doc', note: 'Holz (warm) – frisch-herb, bewahrt die Säfte' },
+      { id: 'cat_sumach', element: 'H', name: 'Sumach (gemahlen)', defaultGrams: 6, source: '5E-Empfehlung', note: 'Holz (erfrischend) – fruchtig-säuerliche Note ohne Flüssigkeit' },
+      { id: 'cat_zitronenmelisse', element: 'H', name: 'Zitronenmelisse (getrocknet)', defaultGrams: 5, source: '5E-Empfehlung', note: 'Holz (erfrischend) – feines Zitrus-Kräuteraroma' },
+
+      // FEUER (F)
+      { id: 'cat_rosmarin', element: 'F', name: 'Rosmarin (getrocknet / gemahlen)', defaultGrams: 6, source: 'Nahrungsmittel.doc', note: 'Feuer (warm) & Metall (neutral) – kräftig-harzig' },
+      { id: 'cat_kakao', element: 'F', name: 'Kakao / Kakaonibs (ungesüßt, fein)', defaultGrams: 4, source: 'Nahrungsmittel.doc', note: 'Feuer (warm) – edle Bitternote für dunkle Saucen & Schmorgerichte' },
+      { id: 'cat_mohn', element: 'F', name: 'Mohn (gemahlen / gequetscht)', defaultGrams: 6, source: 'Nahrungsmittel.doc', note: 'Feuer (warm) – nussig-mild für Erde/Feuer-Balance' },
+      { id: 'cat_bockshornklee', element: 'F', name: 'Bockshornkleesamen (gemahlen)', defaultGrams: 4, source: '5E-Empfehlung', note: 'Feuer (warm) – leicht bitter-würzig, rundet Curry-Noten ab' },
+      { id: 'cat_wacholder', element: 'F', name: 'Wacholderbeeren (gemahlen)', defaultGrams: 4, source: '5E-Empfehlung', note: 'Feuer (warm) – herb-aromatisch, ideal für Gemüse & Wild' },
+
+      // ERDE (E)
+      { id: 'cat_estragon', element: 'E', name: 'Estragon (getrocknet)', defaultGrams: 5, source: 'Nahrungsmittel.doc', note: 'Erde (erfrischend) & Metall (neutral) – feine Anis-Kräuternote' },
+      { id: 'cat_vanille', element: 'E', name: 'Bourbon-Vanille (gemahlen)', defaultGrams: 1, source: 'Nahrungsmittel.doc', note: 'Erde (neutral) – runde, harmonisierende Mitte' },
+      { id: 'cat_safran', element: 'E', name: 'Safran (Fäden / gemahlen)', defaultGrams: 0.5, source: 'Nahrungsmittel.doc', note: 'Erde (neutral) – edle Farbe & feines Aroma' },
+      { id: 'cat_kardamom', element: 'E', name: 'Kardamom (gemahlen)', defaultGrams: 4, source: '5E-Empfehlung', note: 'Erde (warm) – süß-würzig, stärkt die Mitte' },
+      { id: 'cat_sternanis', element: 'E', name: 'Sternanis (gemahlen)', defaultGrams: 3, source: '5E-Empfehlung', note: 'Erde (warm) – fein-süßliche Lakritznote' },
+      { id: 'cat_suessholz', element: 'E', name: 'Süßholzwurzel (gemahlen)', defaultGrams: 3, source: '5E-Empfehlung', note: 'Erde (neutral) – natürliche Süße ohne Zucker' },
+
+      // METALL (M)
+      { id: 'cat_majoran', element: 'M', name: 'Majoran (getrocknet)', defaultGrams: 6, source: 'Nahrungsmittel.doc', note: 'Metall (neutral) – mild-würziges Küchenkraut' },
+      { id: 'cat_lorbeer', element: 'M', name: 'Lorbeerblätter (gemahlen)', defaultGrams: 4, source: 'Nahrungsmittel.doc', note: 'Metall (neutral) – tiefes Aroma für Suppen & Eintöpfe' },
+      { id: 'cat_beifuss', element: 'M', name: 'Beifuß (getrocknet)', defaultGrams: 4, source: 'Nahrungsmittel.doc', note: 'Metall (neutral) – verdauungsfördernd bei deftigen Speisen' },
+      { id: 'cat_nelke', element: 'M', name: 'Gewürznelke (gemahlen)', defaultGrams: 1.5, source: 'Nahrungsmittel.doc', note: 'Metall (neutral/warm) – sehr intensiv, sparsam dosieren' },
+      { id: 'cat_schnittlauch', element: 'M', name: 'Schnittlauch (gefriergetrocknet)', defaultGrams: 5, source: 'Nahrungsmittel.doc', note: 'Metall (neutral) – mild-lauchartige Frische' },
+      { id: 'cat_senf', element: 'M', name: 'Senfmehl / Senfkörner (gemahlen)', defaultGrams: 5, source: 'Nahrungsmittel.doc', note: 'Metall (neutral/warm) – bewegende, feine Schärfe' },
+      { id: 'cat_salbei', element: 'M', name: 'Salbei (getrocknet)', defaultGrams: 4, source: 'Nahrungsmittel.doc', note: 'Metall (erfrischend) – kräftig-aromatisches Kraut' },
+      { id: 'cat_knoblauch', element: 'M', name: 'Knoblauchpulver / -granulat', defaultGrams: 6, source: 'Nahrungsmittel.doc', note: 'Metall (heiß) – kräftige Würze (trocken statt frisch)' },
+      { id: 'cat_piment', element: 'M', name: 'Piment / Nelkenpfeffer (gemahlen)', defaultGrams: 3, source: '5E-Empfehlung', note: 'Metall (warm) – vereint Pfeffer-, Zimt- und Nelkennoten' },
+      { id: 'cat_langer_pfeffer', element: 'M', name: 'Langer Pfeffer (gemahlen)', defaultGrams: 2.5, source: '5E-Empfehlung', note: 'Metall (heiß) – aromatisch-warm statt stechend scharf' },
+      { id: 'cat_kasuri_methi', element: 'M', name: 'Bockshornkleeblätter / Kasuri Methi', defaultGrams: 5, source: '5E-Empfehlung', note: 'Metall (warm) – herzhaft-würziges Blattgewürz' },
+
+      // WASSER (W)
+      { id: 'cat_nori', element: 'W', name: 'Nori- / Wakame-Algenflocken', defaultGrams: 4, source: '5E-Empfehlung', note: 'Wasser (kalt) – mineralische Meereswürze & natürliches Umami' },
+      { id: 'cat_rauchsalz', element: 'W', name: 'Rauchsalz / Kala Namak (ergänzend)', defaultGrams: 5, source: '5E-Empfehlung', note: 'Wasser (kalt) – feine Rauch- oder Ei-Note für Gemüsegerichte' }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'fuenf_elemente_gewuerz_v2';
+
+    const state = {
+      theme: 'cosmic',
+      elementFilter: 'ALL',
+      catalogFilter: 'ALL',
+      ingredients: JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS)),
+      checkedSteps: {},
+      notes: ''
+    };
+
+    function formatGrams(val) {
+      const num = Number(val) || 0;
+      return `${num.toFixed(1)} g`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer') || document.getElementById('toast-container');
+      if (!container) return;
+
+      const colors = {
+        success: 'border-emerald-500/50 bg-emerald-950/90 text-emerald-200',
+        warning: 'border-amber-500/50 bg-amber-950/90 text-amber-200',
+        error: 'border-rose-500/50 bg-rose-950/90 text-rose-200',
+        info: 'border-sky-500/50 bg-slate-900/90 text-slate-100'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `toast-msg pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignorieren, falls localStorage deaktiviert ist
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.theme) state.theme = parsed.theme;
+          if (Array.isArray(parsed.ingredients) && parsed.ingredients.length > 0) {
+            state.ingredients = parsed.ingredients;
+          }
+          if (parsed.checkedSteps && typeof parsed.checkedSteps === 'object') {
+            state.checkedSteps = parsed.checkedSteps;
+          }
+          if (typeof parsed.notes === 'string') {
+            state.notes = parsed.notes;
+          }
+        }
+      } catch (e) {
+        // Fallback auf Standardwerte
+      }
+    }
+
+    function setTheme(themeName) {
+      state.theme = themeName;
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        if (btn.dataset.themeBtn === themeName) {
+          btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow');
+        } else {
+          btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow');
+        }
+      });
+      saveState();
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    function toggleCollapsible(bodyId, arrowId) {
+      const body = document.getElementById(bodyId);
+      const arrow = document.getElementById(arrowId);
+      const isHidden = body.classList.toggle('hidden');
+      arrow.style.transform = isHidden ? 'rotate(-90deg)' : 'rotate(0deg)';
+    }
+
+    function switchTab(tabName) {
+      ['mixer', 'cook', 'food'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-${t}`);
+        if (!btn) return;
+        if (t === tabName) {
+          btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow');
+          btn.style.color = '';
+        } else {
+          btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow');
+          btn.style.color = 'var(--text-secondary)';
+        }
+      });
+
+      if (tabName === 'cook') renderCookMode();
+      if (tabName === 'food') renderFoodTable();
+    }
+
+    // =========================================================================
+    // 4. BERECHNUNGEN & SKALIERUNG
+    // =========================================================================
+    function getTotals() {
+      const byElement = { H: 0, F: 0, E: 0, M: 0, W: 0 };
+      let total = 0;
+      let saltTotal = 0;
+
+      state.ingredients.forEach(item => {
+        const g = Math.max(0, Number(item.grams) || 0);
+        byElement[item.element] = (byElement[item.element] || 0) + g;
+        total += g;
+        if (item.isSalt) saltTotal += g;
+      });
+
+      return { total, byElement, saltTotal };
+    }
+
+    function scaleToTarget(targetGrams) {
+      const target = Number(targetGrams);
+      if (!target || target <= 0) {
+        showToast('Bitte eine gültige Grammzahl größer als 0 eingeben.', 'warning');
+        return;
+      }
+
+      const { total } = getTotals();
+      if (total <= 0) {
+        resetToDefault();
+        return;
+      }
+
+      const factor = target / total;
+      state.ingredients = state.ingredients.map(item => ({
+        ...item,
+        grams: Math.max(0.1, Math.round(item.grams * factor * 10) / 10)
+      }));
+
+      // Korrektur der Rundungsdifferenz auf der größten Nicht-Salz- oder größten Zutat
+      const newSum = state.ingredients.reduce((acc, i) => acc + i.grams, 0);
+      const diff = Math.round((target - newSum) * 10) / 10;
+      if (Math.abs(diff) > 0 && state.ingredients.length > 0) {
+        let largestIdx = 0;
+        state.ingredients.forEach((item, idx) => {
+          if (item.grams > state.ingredients[largestIdx].grams) largestIdx = idx;
+        });
+        state.ingredients[largestIdx].grams = Math.max(0.1, Math.round((state.ingredients[largestIdx].grams + diff) * 10) / 10);
+      }
+
+      document.getElementById('custom-target-input').value = Math.round(target * 10) / 10;
+      updatePresetButtons(target);
+      saveState();
+      renderAll();
+      showToast(`Rezept auf ${formatGrams(target)} skaliert.`, 'success');
+    }
+
+    function applyCustomTarget() {
+      const val = parseFloat(document.getElementById('custom-target-input').value);
+      scaleToTarget(val);
+    }
+
+    function updatePresetButtons(activeGrams) {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const p = Number(btn.dataset.preset);
+        if (Math.abs(p - activeGrams) < 0.05) {
+          btn.classList.remove('input-surface');
+          btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow');
+        } else {
+          btn.classList.add('input-surface');
+          btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow');
+        }
+      });
+    }
+
+    function updateIngredientGrams(id, newGrams) {
+      const val = Math.max(0, Math.round((parseFloat(newGrams) || 0) * 10) / 10);
+      const idx = state.ingredients.findIndex(i => i.id === id);
+      if (idx !== -1) {
+        state.ingredients[idx].grams = val;
+        const { total } = getTotals();
+        document.getElementById('custom-target-input').value = Math.round(total * 10) / 10;
+        updatePresetButtons(total);
+        saveState();
+        renderSummaryOnly();
+        // Update individual card display cleanly without losing focus on slider/input
+        const badge = document.getElementById(`grams-badge-${id}`);
+        if (badge) badge.textContent = formatGrams(val);
+        const slider = document.getElementById(`slider-${id}`);
+        if (slider && document.activeElement !== slider) slider.value = val;
+        const numInput = document.getElementById(`num-${id}`);
+        if (numInput && document.activeElement !== numInput) numInput.value = val;
+      }
+    }
+
+    function stepIngredientGrams(id, delta) {
+      const item = state.ingredients.find(i => i.id === id);
+      if (!item) return;
+      const next = Math.max(0, Math.round((item.grams + delta) * 10) / 10);
+      updateIngredientGrams(id, next);
+      renderQuickSpecialToggles();
+      renderCookMode();
+    }
+
+    // -------------------------------------------------------------------------
+    // ALTERNATIV-WÄHLER & UMSCHALT-LOGIK (Galanga/Bertram, Thymian/Quendel, Umami)
+    // -------------------------------------------------------------------------
+    function setAltPairMode(groupName, mode) {
+      const pair = state.ingredients.filter(i => i.altGroup === groupName);
+      if (pair.length !== 2) return;
+      const [first, second] = pair;
+      const pairTotal = Math.round(((first.grams + second.grams) || ((first.defaultGrams || 6) + (second.defaultGrams || 6))) * 10) / 10;
+
+      if (mode === 'first') {
+        first.grams = pairTotal;
+        second.grams = 0;
+        showToast(`Nur ${first.altLabel} (${formatGrams(pairTotal)}) aktiv.`, 'info');
+      } else if (mode === 'second') {
+        first.grams = 0;
+        second.grams = pairTotal;
+        showToast(`Auf Alternative ${second.altLabel} (${formatGrams(pairTotal)}) gewechselt.`, 'success');
+      } else if (mode === 'both') {
+        const half = Math.round((pairTotal / 2) * 10) / 10;
+        first.grams = half;
+        second.grams = Math.round((pairTotal - half) * 10) / 10;
+        showToast(`${first.altLabel} & ${second.altLabel} kombiniert (50/50).`, 'success');
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function toggleIngredientActive(id) {
+      const item = state.ingredients.find(i => i.id === id);
+      if (!item) return;
+      if (item.grams > 0) {
+        item.savedGrams = item.grams;
+        item.grams = 0;
+        showToast(`${item.name.split(' (')[0]} deaktiviert (0 g).`, 'info');
+      } else {
+        item.grams = item.savedGrams || item.defaultGrams || 4;
+        showToast(`${item.name.split(' (')[0]} aktiviert (${formatGrams(item.grams)}).`, 'success');
+      }
+      const { total } = getTotals();
+      document.getElementById('custom-target-input').value = Math.round(total * 10) / 10;
+      updatePresetButtons(total);
+      saveState();
+      renderAll();
+    }
+
+    function selectIngredientVariant(id, variantIdx) {
+      const item = state.ingredients.find(i => i.id === id);
+      if (!item || !Array.isArray(item.variantOptions)) return;
+      item.activeVariant = Number(variantIdx);
+      item.name = item.variantOptions[item.activeVariant];
+      saveState();
+      renderAll();
+      showToast(`Variante gewählt: ${item.name}`, 'info');
+    }
+
+    function printRecipe() {
+      // Druck-Kopfzeile mit aktuellem Gesamtgewicht, Datum und Notizen befüllen
+      const { total } = getTotals();
+      const printWeightEl = document.getElementById('print-total-weight');
+      const printDateEl = document.getElementById('print-date');
+      const printNotesEl = document.getElementById('print-notes-box');
+
+      if (printWeightEl) printWeightEl.textContent = `Gesamtgewicht: ${formatGrams(total)}`;
+      if (printDateEl) {
+        const now = new Date();
+        printDateEl.textContent = `Erstellt am ${now.toLocaleDateString('de-DE')}`;
+      }
+      if (printNotesEl) {
+        if (state.notes && state.notes.trim()) {
+          printNotesEl.textContent = `Notizen: ${state.notes.trim()}`;
+          printNotesEl.classList.remove('hidden');
+        } else {
+          printNotesEl.classList.add('hidden');
+        }
+      }
+
+      // Sicherstellen, dass im Druck alle Elemente sichtbar sind
+      const prevFilter = state.elementFilter;
+      if (prevFilter !== 'ALL') {
+        setElementFilter('ALL');
+      }
+
+      setTimeout(() => {
+        window.print();
+      }, 80);
+    }
+
+    function renderQuickSpecialToggles() {
+      const container = document.getElementById('quick-special-toggles');
+      if (!container) return;
+
+      const specials = [
+        { id: 'bertram', label: '🔥 Bertram', sub: 'Feuer / Hildegard' },
+        { id: 'quendel', label: '⚔️ Quendel', sub: 'Metall / Wilder Thymian' },
+        { id: 'umami', label: '💧 Umami', sub: 'Wasser / Pilz-Alge' }
+      ];
+
+      container.innerHTML = specials.map(sp => {
+        const item = state.ingredients.find(i => i.id === sp.id);
+        const active = item && item.grams > 0;
+        const gramsText = item ? formatGrams(item.grams) : '0 g';
+        return `
+          <button onclick="toggleIngredientActive('${sp.id}')"
+            class="p-2.5 rounded-xl border text-left transition-all flex items-center justify-between gap-2 ${
+              active
+                ? 'border-emerald-500/50 bg-emerald-500/15'
+                : 'input-surface opacity-70 hover:opacity-100'
+            }">
+            <div>
+              <div class="text-xs font-bold">${sp.label}</div>
+              <div class="text-[10px]" style="color: var(--text-secondary);">${sp.sub}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${
+              active ? 'bg-emerald-500 text-slate-950' : 'bg-black/25 text-slate-400'
+            }">
+              ${active ? gramsText : 'AUS'}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function resetToDefault() {
+      state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS));
+      state.checkedSteps = {};
+      document.getElementById('custom-target-input').value = 200;
+      updatePresetButtons(200);
+      saveState();
+      renderAll();
+      showToast('Auf das 200 g Grundrezept zurückgesetzt.', 'info');
+    }
+
+    function loadExtended600Batch() {
+      const batch600Weights = {
+        basilikum: 18,
+        dill: 12,
+        oregano: 12,
+        galanga: 7,
+        bertram: 4,
+        muskat: 4,
+        paprika: 140,       // 100 g Bestand + 40 g Zugabe
+        fenchel: 24,        // 0 g Bestand + 24 g Zugabe
+        anis: 1,
+        kurkuma: 40,
+        ingwer: 18,
+        koriander_blatt: 2,
+        koriander_samen: 16,
+        curry: 50,
+        thymian: 20,
+        quendel: 3,
+        bohnenkraut: 15,    // 0 g Bestand + 15 g Zugabe
+        zimt: 2,
+        pfeffer: 4,
+        pilipili: 4,
+        umami: 4,
+        kuemmel: 0,
+        salz: 200           // 100 g Bestand + 100 g Zugabe (75 g Anfang + 25 g Schluss)
+      };
+
+      state.ingredients = JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS)).map(item => ({
+        ...item,
+        grams: batch600Weights[item.id] !== undefined ? batch600Weights[item.id] : item.grams
+      }));
+      state.checkedSteps = {};
+      state.notes = 'Erweiterung der 421 g Mischung auf 600 g: +40 g Paprika, +24 g Fenchel (Erde), +15 g Bohnenkraut (Metall) und +100 g Salz (75 g Anfang + 25 g Schluss).';
+      const notesEl = document.getElementById('recipe-notes');
+      if (notesEl) notesEl.value = state.notes;
+      document.getElementById('custom-target-input').value = 600;
+      updatePresetButtons(600);
+      saveState();
+      renderAll();
+      showToast('Deine 421 g Mischung erweitert auf 600 g geladen!', 'success');
+    }
+
+    function addCustomIngredient(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('new-ing-name');
+      const elSelect = document.getElementById('new-ing-element');
+      const gramsEl = document.getElementById('new-ing-grams');
+      const noteEl = document.getElementById('new-ing-note');
+
+      const name = nameEl.value.trim();
+      const element = elSelect.value;
+      const grams = Math.max(0.5, Math.round((parseFloat(gramsEl.value) || 2) * 10) / 10);
+      const note = noteEl.value.trim() || 'Eigene Ergänzung';
+
+      if (!name) return;
+
+      state.ingredients.push({
+        id: 'custom_' + Date.now(),
+        element,
+        name,
+        grams,
+        note,
+        isSalt: false,
+        custom: true
+      });
+
+      nameEl.value = '';
+      noteEl.value = '';
+      saveState();
+      renderAll();
+      showToast(`"${name}" (${ELEMENTS[element].name}) hinzugefügt.`, 'success');
+    }
+
+    function removeIngredient(id) {
+      const item = state.ingredients.find(i => i.id === id);
+      if (!item) return;
+      state.ingredients = state.ingredients.filter(i => i.id !== id);
+      saveState();
+      renderAll();
+      showToast(`"${item.name}" entfernt.`, 'info');
+    }
+
+    function setCatalogFilter(code) {
+      state.catalogFilter = code;
+      document.querySelectorAll('.cat-filter-pill').forEach(btn => {
+        if (btn.dataset.catFilter === code) {
+          btn.classList.remove('input-surface');
+          btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow');
+        } else {
+          btn.classList.add('input-surface');
+          btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow');
+        }
+      });
+      renderSpiceCatalog();
+    }
+
+    function addFromCatalog(catalogId) {
+      const entry = SPICE_CATALOG.find(c => c.id === catalogId);
+      if (!entry) return;
+
+      const existing = state.ingredients.find(i => i.id === catalogId);
+      if (existing) {
+        removeIngredient(catalogId);
+        return;
+      }
+
+      state.ingredients.push({
+        id: entry.id,
+        element: entry.element,
+        name: entry.name,
+        grams: entry.defaultGrams,
+        note: `${entry.note} (${entry.source})`,
+        isSalt: false,
+        custom: true
+      });
+
+      const { total } = getTotals();
+      const targetInput = document.getElementById('custom-target-input');
+      if (targetInput) targetInput.value = Math.round(total * 10) / 10;
+      updatePresetButtons(total);
+      saveState();
+      renderAll();
+      showToast(`"${entry.name}" (${ELEMENTS[entry.element].name}, ${formatGrams(entry.defaultGrams)}) ins Rezept übernommen.`, 'success');
+    }
+
+    function renderSpiceCatalog() {
+      const listEl = document.getElementById('spice-catalog-list');
+      if (!listEl) return;
+
+      const query = (document.getElementById('catalog-search')?.value || '').trim().toLowerCase();
+      const filtered = SPICE_CATALOG.filter(entry => {
+        if (state.catalogFilter !== 'ALL' && entry.element !== state.catalogFilter) return false;
+        if (!query) return true;
+        return entry.name.toLowerCase().includes(query) ||
+               entry.note.toLowerCase().includes(query) ||
+               entry.source.toLowerCase().includes(query);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-center py-4 opacity-70">Keine passenden Gewürze in der Auswahl-Liste gefunden.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(entry => {
+        const elInfo = ELEMENTS[entry.element];
+        const isAdded = state.ingredients.some(i => i.id === entry.id);
+        const isDoc = entry.source === 'Nahrungsmittel.doc';
+
+        return `
+          <div class="p-2.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+            isAdded ? 'border-emerald-500/45 bg-emerald-500/10' : 'input-surface'
+          }">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded" style="background: ${elInfo.badgeBg}; color: ${elInfo.colorVar};">
+                  ${elInfo.icon} ${elInfo.name}
+                </span>
+                <span class="text-xs font-bold truncate">${entry.name}</span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded font-semibold ${
+                  isDoc ? 'bg-sky-500/15 text-sky-300' : 'bg-amber-500/15 text-amber-300'
+                }">
+                  ${entry.source}
+                </span>
+              </div>
+              <div class="text-[10px] mt-0.5 truncate" style="color: var(--text-secondary);" title="${entry.note}">
+                ${entry.note}
+              </div>
+            </div>
+
+            <button onclick="addFromCatalog('${entry.id}')"
+              class="shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${
+                isAdded
+                  ? 'bg-emerald-500 text-slate-950 hover:bg-rose-400'
+                  : 'bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500 hover:text-slate-950'
+              }"
+              title="${isAdded ? 'Aus Rezept entfernen' : 'Mit empfohlener Menge hinzufügen'}">
+              ${isAdded ? '✓ Im Rezept' : `+ ${entry.defaultGrams} g`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveNotes() {
+      state.notes = document.getElementById('recipe-notes').value;
+      saveState();
+    }
+
+    // =========================================================================
+    // 5. RENDERING: SUMMARY, PENTAGRAMM & ZUTATENLISTE
+    // =========================================================================
+    function renderSummaryOnly() {
+      const { total, byElement, saltTotal } = getTotals();
+
+      document.getElementById('total-weight-display').textContent = formatGrams(total);
+      const saltPct = total > 0 ? ((saltTotal / total) * 100).toFixed(1) : '0.0';
+      document.getElementById('salt-ratio-display').textContent = `Salzanteil: ${saltPct}% (${formatGrams(saltTotal)})`;
+
+      // Salz-Aufteilung (75% Anfang / 25% Schluss)
+      const saltStart = Math.round(saltTotal * 0.75 * 10) / 10;
+      const saltEnd = Math.round((saltTotal - saltStart) * 10) / 10;
+      document.getElementById('salt-total-inline').textContent = formatGrams(saltTotal);
+      document.getElementById('salt-start-inline').textContent = `${formatGrams(saltStart)} (75%)`;
+      document.getElementById('salt-end-inline').textContent = `${formatGrams(saltEnd)} (25%)`;
+
+      // Update SVG percentages & Bars
+      const barsContainer = document.getElementById('element-summary-bars');
+      barsContainer.innerHTML = '';
+
+      ELEMENT_ORDER.forEach(code => {
+        const elInfo = ELEMENTS[code];
+        const g = byElement[code] || 0;
+        const pct = total > 0 ? ((g / total) * 100) : 0;
+        const pctStr = pct.toFixed(1) + '%';
+
+        const svgPctEl = document.getElementById(`svg-pct-${code}`);
+        if (svgPctEl) svgPctEl.textContent = pctStr;
+
+        const isSelected = state.elementFilter === code;
+        const row = document.createElement('div');
+        row.onclick = () => setElementFilter(isSelected ? 'ALL' : code);
+        row.className = `p-2.5 rounded-xl cursor-pointer transition-all border ${isSelected ? 'border-amber-400 bg-amber-500/10' : 'border-transparent hover:border-slate-500/30 input-surface'}`;
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs mb-1">
+            <div class="flex items-center gap-1.5 font-bold">
+              <span>${elInfo.icon}</span>
+              <span style="color: ${elInfo.colorVar};">${elInfo.order}. ${elInfo.name}</span>
+              <span class="font-normal opacity-75">(${elInfo.taste})</span>
+            </div>
+            <div class="font-extrabold">
+              ${formatGrams(g)} <span class="font-normal opacity-75">(${pctStr})</span>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full overflow-hidden bg-black/25">
+            <div class="h-full rounded-full transition-all duration-300" style="width: ${Math.min(100, pct)}%; background-color: ${elInfo.colorVar};"></div>
+          </div>
+        `;
+        barsContainer.appendChild(row);
+      });
+
+      // Update Filter Pills Count
+      const allBtn = document.querySelector('[data-filter="ALL"]');
+      if (allBtn) allBtn.textContent = `Alle (${state.ingredients.length})`;
+    }
+
+    function setElementFilter(code) {
+      state.elementFilter = code;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === code) {
+          btn.classList.remove('input-surface');
+          btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow');
+        } else {
+          btn.classList.add('input-surface');
+          btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow');
+        }
+      });
+
+      const banner = document.getElementById('active-element-banner');
+      if (code === 'ALL') {
+        banner.innerHTML = `
+          <div>
+            <span class="font-bold">Reihenfolge beim Mischen &amp; Kochen:</span>
+            <span style="color: var(--text-secondary);">1. Holz (H) &rarr; 2. Feuer (F) &rarr; 3. Erde (E) &rarr; 4. Metall (M) &rarr; 5. Wasser (W)</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-semibold">Alle 5 Elemente aktiv</span>
+        `;
+      } else {
+        const el = ELEMENTS[code];
+        banner.innerHTML = `
+          <div>
+            <span class="font-bold" style="color: ${el.colorVar};">${el.icon} Element ${el.name} (${el.taste}):</span>
+            <span style="color: var(--text-secondary);">Wirkrichtung: ${el.direction}</span>
+          </div>
+          <button onclick="setElementFilter('ALL')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold">Filter aufheben &times;</button>
+        `;
+      }
+
+      renderIngredients();
+    }
+
+    function renderIngredients() {
+      const container = document.getElementById('ingredients-container');
+      const query = (document.getElementById('ingredient-search')?.value || '').trim().toLowerCase();
+      container.innerHTML = '';
+
+      const elementsToShow = state.elementFilter === 'ALL' ? ELEMENT_ORDER : [state.elementFilter];
+      let totalRendered = 0;
+
+      elementsToShow.forEach(code => {
+        const elInfo = ELEMENTS[code];
+        const items = state.ingredients.filter(item => {
+          if (item.element !== code) return false;
+          if (!query) return true;
+          return item.name.toLowerCase().includes(query) || item.note.toLowerCase().includes(query);
+        });
+
+        if (items.length === 0) return;
+        totalRendered += items.length;
+
+        const groupSum = items.reduce((acc, i) => acc + (Number(i.grams) || 0), 0);
+
+        const section = document.createElement('div');
+        section.className = `glass-card rounded-2xl p-5 border ${elInfo.borderCls} space-y-4`;
+
+        section.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-color);">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg font-bold" style="background: ${elInfo.badgeBg}; color: ${elInfo.colorVar};">
+                ${elInfo.icon}
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-bold text-base" style="color: ${elInfo.colorVar};">
+                    Schritt ${elInfo.order}: ${elInfo.name} (${elInfo.code})
+                  </h3>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background: ${elInfo.badgeBg}; color: ${elInfo.colorVar};">
+                    Geschmack: ${elInfo.taste}
+                  </span>
+                </div>
+                <p class="text-xs" style="color: var(--text-secondary);">Wirkung: ${elInfo.direction}</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs" style="color: var(--text-secondary);">Element-Summe:</span>
+              <span class="ml-1 font-extrabold text-sm">${formatGrams(groupSum)}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="grid-${code}"></div>
+        `;
+
+        container.appendChild(section);
+        const grid = section.querySelector(`#grid-${code}`);
+
+        items.forEach(item => {
+          const maxSlider = Math.max(60, Math.ceil(item.grams * 2.2));
+          const isInactive = item.grams <= 0;
+          const card = document.createElement('div');
+          card.className = `p-3.5 rounded-xl input-surface flex flex-col justify-between gap-2.5 transition-opacity ${isInactive ? 'opacity-65' : ''}`;
+
+          // Sonderanzeige für Salz (30g Anfang + 10g Schluss)
+          let saltSplitHTML = '';
+          if (item.isSalt) {
+            const sStart = Math.round(item.grams * 0.75 * 10) / 10;
+            const sEnd = Math.round((item.grams - sStart) * 10) / 10;
+            saltSplitHTML = `
+              <div class="text-[11px] px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-300 font-medium">
+                Aufteilung: <strong>${formatGrams(sStart)}</strong> zu Beginn + <strong>${formatGrams(sEnd)}</strong> zum Schluss
+              </div>
+            `;
+          }
+
+          // Alternativ-Umschalter direkt an der Zutat (z. B. Galanga / Bertram, Thymian / Quendel)
+          let altControlsHTML = '';
+          if (item.altGroup) {
+            const pair = state.ingredients.filter(i => i.altGroup === item.altGroup);
+            if (pair.length === 2) {
+              const [first, second] = pair;
+              const onlyFirst = first.grams > 0 && second.grams === 0;
+              const onlySecond = second.grams > 0 && first.grams === 0;
+              const bothActive = first.grams > 0 && second.grams > 0;
+              altControlsHTML = `
+                <div class="no-print flex flex-wrap items-center gap-1 pt-0.5">
+                  <span class="text-[10px] font-semibold mr-1" style="color: var(--text-muted);">Wahl:</span>
+                  <button onclick="setAltPairMode('${item.altGroup}', 'first')"
+                    class="px-2 py-0.5 rounded-md text-[10px] font-bold transition ${onlyFirst ? 'bg-amber-500 text-slate-950' : 'bg-black/20 hover:bg-black/35'}">
+                    Nur ${first.altLabel}
+                  </button>
+                  <button onclick="setAltPairMode('${item.altGroup}', 'second')"
+                    class="px-2 py-0.5 rounded-md text-[10px] font-bold transition ${onlySecond ? 'bg-amber-500 text-slate-950' : 'bg-black/20 hover:bg-black/35'}">
+                    Nur ${second.altLabel}
+                  </button>
+                  <button onclick="setAltPairMode('${item.altGroup}', 'both')"
+                    class="px-2 py-0.5 rounded-md text-[10px] font-bold transition ${bothActive ? 'bg-emerald-500 text-slate-950' : 'bg-black/20 hover:bg-black/35'}">
+                    Beide (50/50)
+                  </button>
+                </div>
+              `;
+            }
+          }
+
+          // Varianten-Wähler (z. B. Pili-Pili / Cayenne, China-Gewürz / Zimt, Umami-Basis)
+          let variantSelectHTML = '';
+          if (Array.isArray(item.variantOptions)) {
+            variantSelectHTML = `
+              <div class="no-print flex items-center gap-1.5 pt-0.5">
+                <span class="text-[10px] font-semibold shrink-0" style="color: var(--text-muted);">Sorte:</span>
+                <select onchange="selectIngredientVariant('${item.id}', this.value)"
+                  class="flex-1 rounded-lg px-2 py-1 text-[11px] font-medium bg-black/25 border border-white/10">
+                  ${item.variantOptions.map((opt, idx) => `
+                    <option value="${idx}" ${Number(item.activeVariant || 0) === idx ? 'selected' : ''}>${opt}</option>
+                  `).join('')}
+                </select>
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-bold text-sm leading-snug">${item.name}</span>
+                  ${item.altRole ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-semibold" style="color: var(--text-secondary);">${item.altRole}</span>` : ''}
+                </div>
+                <div class="text-[11px] mt-0.5" style="color: var(--text-secondary);">${item.note}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${(item.altGroup || item.isOptionalBooster) ? `
+                  <button onclick="toggleIngredientActive('${item.id}')" class="no-print px-2 py-1 rounded-lg text-[10px] font-bold border transition ${isInactive ? 'border-slate-500/40 text-slate-400' : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'}" title="Ein-/Ausschalten">
+                    ${isInactive ? 'Aus' : 'Aktiv'}
+                  </button>
+                ` : ''}
+                <span id="grams-badge-${item.id}" class="px-2.5 py-1 rounded-lg text-xs font-extrabold" style="background: ${elInfo.badgeBg}; color: ${elInfo.colorVar};">
+                  ${formatGrams(item.grams)}
+                </span>
+                ${item.custom ? `<button onclick="removeIngredient('${item.id}')" class="no-print p-1 rounded-lg text-xs text-rose-400 hover:bg-rose-500/20" title="Zutat entfernen">✕</button>` : ''}
+              </div>
+            </div>
+
+            ${saltSplitHTML}
+            ${altControlsHTML}
+            ${variantSelectHTML}
+
+            <div class="flex items-center gap-2 pt-1 no-print">
+              <button onclick="stepIngredientGrams('${item.id}', -0.5)" class="w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center bg-black/20 hover:bg-black/35 transition-all" aria-label="Weniger">−</button>
+              <input type="range" id="slider-${item.id}" min="0" max="${maxSlider}" step="0.5" value="${item.grams}"
+                style="color: ${elInfo.colorVar};"
+                oninput="updateIngredientGrams('${item.id}', this.value); renderQuickSpecialToggles();" />
+              <button onclick="stepIngredientGrams('${item.id}', 0.5)" class="w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center bg-black/20 hover:bg-black/35 transition-all" aria-label="Mehr">+</button>
+              <input type="number" id="num-${item.id}" min="0" max="5000" step="0.5" value="${item.grams}"
+                onchange="updateIngredientGrams('${item.id}', this.value); renderQuickSpecialToggles();"
+                class="w-16 rounded-lg px-2 py-1 text-xs font-bold text-right bg-black/20 border border-white/10" />
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      });
+
+      if (totalRendered === 0) {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-8 text-center space-y-2">
+            <div class="text-2xl">🔍</div>
+            <div class="font-bold text-sm">Keine Gewürze für diese Filterauswahl gefunden.</div>
+            <button onclick="document.getElementById('ingredient-search').value=''; setElementFilter('ALL');" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">
+              Filter zurücksetzen
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERING: MISCH- & KOCHMODUS (STEP-BY-STEP CHECKLISTE)
+    // =========================================================================
+    function buildMixingSteps() {
+      const steps = [];
+
+      // Sonderregel vom Originalzettel: 75% Salz ganz am Anfang (wie "W - 30 g Salz" oben auf dem Zettel)
+      // und danach streng nach Shen-Zyklus Holz -> Feuer -> Erde -> Metall -> Wasser (25% Salz zum Schluss)
+      const saltItem = state.ingredients.find(i => i.isSalt);
+      if (saltItem && saltItem.grams > 0) {
+        const startSalt = Math.round(saltItem.grams * 0.75 * 10) / 10;
+        steps.push({
+          stepId: 'salt_start',
+          element: 'W',
+          phaseLabel: 'Auftakt (Originalzettel-Start)',
+          title: `Salz – erster Teil (75%)`,
+          grams: startSalt,
+          note: 'Auf deinem Zettel steht ganz oben: „W – 30 g Salz“ als Basis in die Schüssel.'
+        });
+      }
+
+      ELEMENT_ORDER.forEach(code => {
+        const elInfo = ELEMENTS[code];
+        const items = state.ingredients.filter(i => i.element === code && !i.isSalt && i.grams > 0);
+        items.forEach(item => {
+          steps.push({
+            stepId: item.id,
+            element: code,
+            phaseLabel: `Zyklus ${elInfo.order}: ${elInfo.name} (${elInfo.taste})`,
+            title: item.name,
+            grams: item.grams,
+            note: item.note
+          });
+        });
+      });
+
+      if (saltItem && saltItem.grams > 0) {
+        const startSalt = Math.round(saltItem.grams * 0.75 * 10) / 10;
+        const endSalt = Math.round((saltItem.grams - startSalt) * 10) / 10;
+        steps.push({
+          stepId: 'salt_end',
+          element: 'W',
+          phaseLabel: 'Abschluss (Wasser – 5. Element)',
+          title: `Salz – zweiter Teil (25%)`,
+          grams: endSalt,
+          note: 'Auf deinem Zettel steht ganz unten: „W – Zum Schluss noch mal 10 g Salz“ zum Abrunden.'
+        });
+      }
+
+      return steps;
+    }
+
+    function toggleCookStep(stepId) {
+      state.checkedSteps[stepId] = !state.checkedSteps[stepId];
+      saveState();
+      renderCookMode();
+    }
+
+    function resetChecklist() {
+      state.checkedSteps = {};
+      saveState();
+      renderCookMode();
+      showToast('Checkliste zurückgesetzt.', 'info');
+    }
+
+    function renderCookMode() {
+      const container = document.getElementById('cook-steps-container');
+      const steps = buildMixingSteps();
+      container.innerHTML = '';
+
+      let doneCount = 0;
+
+      steps.forEach((step, idx) => {
+        const isDone = !!state.checkedSteps[step.stepId];
+        if (isDone) doneCount++;
+        const elInfo = ELEMENTS[step.element];
+
+        const row = document.createElement('div');
+        row.onclick = () => toggleCookStep(step.stepId);
+        row.className = `p-4 rounded-xl border cursor-pointer transition-all flex items-center justify-between gap-3 ${
+          isDone
+            ? 'opacity-60 border-emerald-500/40 bg-emerald-500/10'
+            : 'input-surface hover:border-amber-400/60'
+        }`;
+
+        row.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <div class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm border transition-all ${
+              isDone ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-slate-500/50'
+            }">
+              ${isDone ? '✓' : idx + 1}
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md" style="background: ${elInfo.badgeBg}; color: ${elInfo.colorVar};">
+                  ${elInfo.icon} ${step.phaseLabel}
+                </span>
+                <span class="font-bold text-sm ${isDone ? 'line-through' : ''}">${step.title}</span>
+              </div>
+              <p class="text-xs mt-0.5" style="color: var(--text-secondary);">${step.note}</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold" style="background: ${elInfo.badgeBg}; color: ${elInfo.colorVar};">
+              ${formatGrams(step.grams)}
+            </span>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      const pct = steps.length > 0 ? Math.round((doneCount / steps.length) * 100) : 0;
+      document.getElementById('cook-progress-text').textContent = `${doneCount} / ${steps.length} Schritte (${pct}%)`;
+      document.getElementById('cook-progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 7. RENDERING: 5-ELEMENTE-NAHRUNGSMITTEL TABELLE
+    // =========================================================================
+    const THERMIK_BADGES = {
+      'heiß': { label: '🔥 Heiß', cls: 'bg-red-500/20 text-red-400 border-red-500/30' },
+      'warm': { label: '☀️ Warm', cls: 'bg-amber-500/20 text-amber-400 border-amber-500/30' },
+      'neutral': { label: '⚖️ Neutral', cls: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' },
+      'erfrischend': { label: '🍃 Erfrischend', cls: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30' },
+      'kalt': { label: '❄️ Kalt', cls: 'bg-blue-500/20 text-blue-400 border-blue-500/30' }
+    };
+
+    function renderFoodTable() {
+      const container = document.getElementById('food-table-container');
+      const elFilter = document.getElementById('food-filter-element').value;
+      const thFilter = document.getElementById('food-filter-thermik').value;
+      const search = document.getElementById('food-search').value.trim().toLowerCase();
+
+      container.innerHTML = '';
+
+      const elementsList = elFilter === 'ALL' ? ELEMENT_ORDER : [elFilter];
+      let matchCount = 0;
+
+      elementsList.forEach(code => {
+        const elInfo = ELEMENTS[code];
+        const groups = FOOD_DATABASE.filter(entry => {
+          if (entry.element !== code) return false;
+          if (thFilter !== 'ALL' && entry.thermik !== thFilter) return false;
+          if (!search) return true;
+          return entry.items.some(food => food.toLowerCase().includes(search)) ||
+                 entry.category.toLowerCase().includes(search);
+        });
+
+        if (groups.length === 0) return;
+
+        const block = document.createElement('div');
+        block.className = `rounded-2xl p-4 border ${elInfo.borderCls} input-surface space-y-3`;
+
+        block.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-color);">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">${elInfo.icon}</span>
+              <h3 class="font-bold text-base" style="color: ${elInfo.colorVar};">${elInfo.name} (${elInfo.taste})</h3>
+            </div>
+            <span class="text-xs" style="color: var(--text-secondary);">${elInfo.direction}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="food-grid-${code}"></div>
+        `;
+        container.appendChild(block);
+
+        const grid = block.querySelector(`#food-grid-${code}`);
+        groups.forEach(grp => {
+          const filteredItems = search
+            ? grp.items.filter(f => f.toLowerCase().includes(search) || grp.category.toLowerCase().includes(search))
+            : grp.items;
+
+          matchCount += filteredItems.length;
+          const thBadge = THERMIK_BADGES[grp.thermik];
+
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-xl border space-y-2';
+          card.style.background = 'var(--bg-card-solid)';
+          card.style.borderColor = 'var(--border-color)';
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold">${grp.category}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${thBadge.cls}">${thBadge.label}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${filteredItems.map(food => `
+                <span class="px-2 py-0.5 rounded-lg text-xs input-surface">${food}</span>
+              `).join('')}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      });
+
+      if (matchCount === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center rounded-2xl input-surface space-y-2">
+            <div class="text-2xl">🥗</div>
+            <div class="font-bold text-sm">Keine passenden Lebensmittel gefunden.</div>
+            <button onclick="document.getElementById('food-filter-element').value='ALL'; document.getElementById('food-filter-thermik').value='ALL'; document.getElementById('food-search').value=''; renderFoodTable();"
+              class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">
+              Alle anzeigen
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 8. EXPORT, IMPORT & ZWISCHENABLAGE
+    // =========================================================================
+    function copyRecipeToClipboard() {
+      const { total, byElement, saltTotal } = getTotals();
+      const saltStart = Math.round(saltTotal * 0.75 * 10) / 10;
+      const saltEnd = Math.round((saltTotal - saltStart) * 10) / 10;
+
+      let lines = [
+        `5 ELEMENTE GEWÜRZ (Gesamt: ${formatGrams(total)})`,
+        `Reihenfolge: Holz -> Feuer -> Erde -> Metall -> Wasser`,
+        `==================================================`
+      ];
+
+      ELEMENT_ORDER.forEach(code => {
+        const elInfo = ELEMENTS[code];
+        const items = state.ingredients.filter(i => i.element === code);
+        if (items.length === 0) return;
+        lines.push(`\n[${elInfo.order}. ${elInfo.name.toUpperCase()} - ${elInfo.taste}] (${formatGrams(byElement[code])})`);
+        items.forEach(item => {
+          if (item.isSalt) {
+            lines.push(`  • ${item.name}: ${formatGrams(item.grams)} (${formatGrams(saltStart)} Anfang + ${formatGrams(saltEnd)} Schluss)`);
+          } else {
+            lines.push(`  • ${item.name}: ${formatGrams(item.grams)}`);
+          }
+        });
+      });
+
+      if (state.notes.trim()) {
+        lines.push(`\nNotizen: ${state.notes.trim()}`);
+      }
+
+      const text = lines.join('\n');
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Wiegeliste in die Zwischenablage kopiert!', 'success');
+      } catch (err) {
+        showToast('Kopieren nicht möglich.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function exportJSON() {
+      const { total } = getTotals();
+      const payload = {
+        app: '5-Elemente-Gewürz',
+        exportedAt: new Date().toISOString(),
+        totalGrams: total,
+        notes: state.notes,
+        ingredients: state.ingredients
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `5-elemente-gewuerz-${Math.round(total)}g.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Rezept als JSON-Datei exportiert.', 'success');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.ingredients) || data.ingredients.length === 0) {
+            throw new Error('Ungültiges Format');
+          }
+          state.ingredients = data.ingredients.map(item => ({
+            id: item.id || 'imp_' + Math.random().toString(36).slice(2, 8),
+            element: ELEMENT_ORDER.includes(item.element) ? item.element : 'E',
+            name: String(item.name || 'Gewürz'),
+            grams: Math.max(0, Number(item.grams) || 0),
+            note: String(item.note || ''),
+            isSalt: !!item.isSalt,
+            custom: !!item.custom
+          }));
+          if (typeof data.notes === 'string') {
+            state.notes = data.notes;
+            document.getElementById('recipe-notes').value = state.notes;
+          }
+          const { total } = getTotals();
+          document.getElementById('custom-target-input').value = Math.round(total * 10) / 10;
+          updatePresetButtons(total);
+          saveState();
+          renderAll();
+          showToast('Rezept erfolgreich importiert!', 'success');
+        } catch (err) {
+          showToast('Fehler beim Importieren der JSON-Datei.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 9. INITIALISIERUNG
+    // =========================================================================
+    function renderAll() {
+      renderSummaryOnly();
+      renderQuickSpecialToggles();
+      renderSpiceCatalog();
+      renderIngredients();
+      renderCookMode();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      setTheme(state.theme);
+      document.getElementById('recipe-notes').value = state.notes || '';
+      const { total } = getTotals();
+      document.getElementById('custom-target-input').value = Math.round(total * 10) / 10;
+      updatePresetButtons(total);
+      renderAll();
+      renderFoodTable();
+    });
+  </script>
+</body>
+</html>
