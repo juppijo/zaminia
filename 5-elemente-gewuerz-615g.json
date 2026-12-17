@@ -1,0 +1,279 @@
+{
+  "app": "5-Elemente-Gewürz",
+  "exportedAt": "2026-12-17T07:58:18.030Z",
+  "totalGrams": 614.5,
+  "notes": "Erweiterung der 421 g Mischung auf 600 g: +40 g Paprika, +24 g Fenchel (Erde), +15 g Bohnenkraut (Metall) und +100 g Salz (75 g Anfang + 25 g Schluss).",
+  "ingredients": [
+    {
+      "id": "basilikum",
+      "element": "H",
+      "name": "Basilikum (getrocknet)",
+      "grams": 18,
+      "note": "Notiz auf Zettel: H, F – 1 gestr. TL",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "dill",
+      "element": "H",
+      "name": "Dill (getrocknet)",
+      "grams": 12,
+      "note": "Randnotiz auf Zettel: H, E",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "oregano",
+      "element": "F",
+      "name": "Oregano (getrocknet)",
+      "grams": 12,
+      "note": "1 gestr. TL – kräftige Kräuterbasis",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "galanga",
+      "element": "F",
+      "name": "Galanga / Galant (gemahlen)",
+      "grams": 7,
+      "defaultGrams": 8,
+      "note": "1 TL – warm-würziger Akzent (Feuer)",
+      "altGroup": "galanga_bertram",
+      "altLabel": "Galanga",
+      "altRole": "Original",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "bertram",
+      "element": "F",
+      "name": "Bertram (Wurzel, gemahlen)",
+      "grams": 4,
+      "defaultGrams": 6,
+      "note": "Hildegard-Klassiker – wärmend (Feuer), Alternative/Ergänzung zu Galanga",
+      "altGroup": "galanga_bertram",
+      "altLabel": "Bertram",
+      "altRole": "Alternative / Ergänzung",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "muskat",
+      "element": "F",
+      "name": "Muskatnuss (gemahlen)",
+      "grams": 4,
+      "note": "1 Hauch – fein dosieren",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "paprika",
+      "element": "E",
+      "name": "Paprika (edelsüß / zart)",
+      "grams": 140,
+      "note": "2 TL zarte Paprika – trägt das Erde-Element",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "fenchel",
+      "element": "E",
+      "name": "Fenchel (gemahlen)",
+      "grams": 23.9,
+      "note": "Randnotiz E – mild-aromatisch",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "anis",
+      "element": "E",
+      "name": "Anis (gemahlen)",
+      "grams": 1,
+      "note": "Randnotiz E – dezente Süße",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "kurkuma",
+      "element": "M",
+      "name": "Kurkuma (gemahlen)",
+      "grams": 40,
+      "note": "1 gestr. TL – erdige Tiefe & Farbe",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "ingwer",
+      "element": "M",
+      "name": "Ingwer (gemahlen)",
+      "grams": 18,
+      "note": "1 gestr. TL – wärmende Schärfe",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "koriander_blatt",
+      "element": "M",
+      "name": "Koriander-Blatt (getrocknet)",
+      "grams": 2,
+      "note": "1 TL – kräuterige Ergänzung",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "koriander_samen",
+      "element": "M",
+      "name": "Koriander-Samen (gemahlen)",
+      "grams": 16,
+      "note": "1 kleiner TL – zitrus-würzig",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "curry",
+      "element": "M",
+      "name": "Curry pikant",
+      "grams": 50,
+      "note": "1 Prise – vorsichtig dosiert",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "thymian",
+      "element": "M",
+      "name": "Thymian (getrocknet)",
+      "grams": 20,
+      "defaultGrams": 3,
+      "note": "1 Prise – klassisch aromatisch",
+      "altGroup": "thymian_quendel",
+      "altLabel": "Thymian",
+      "altRole": "Original",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "quendel",
+      "element": "M",
+      "name": "Quendel (Wilder Thymian, getrocknet)",
+      "grams": 3,
+      "defaultGrams": 3,
+      "note": "Wilder Thymian – fein-würzige Alternative/Ergänzung zu Thymian",
+      "altGroup": "thymian_quendel",
+      "altLabel": "Quendel",
+      "altRole": "Alternative / Ergänzung",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "bohnenkraut",
+      "element": "M",
+      "name": "Bohnenkraut (getrocknet)",
+      "grams": 15,
+      "defaultGrams": 15,
+      "note": "Tabelle: Metall (neutral) – kräftig-würzig, ideal zu Hülsenfrüchten & Eintöpfen",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "zimt",
+      "element": "M",
+      "name": "China-Gewürz (5-Gewürze-Pulver)",
+      "grams": 2,
+      "note": "1 Prise – sehr dezent (Zettel: China-Gewürz / Zimt)",
+      "variantOptions": [
+        "China-Gewürz (5-Gewürze-Pulver)",
+        "Ceylon-Zimt (gemahlen)",
+        "China-Gewürz & Zimt (50/50)"
+      ],
+      "activeVariant": 0,
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "pfeffer",
+      "element": "M",
+      "name": "Schwarzer Pfeffer (gemahlen)",
+      "grams": 4,
+      "note": "1 Prise – feine Schärfe",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "pilipili",
+      "element": "M",
+      "name": "Pili-Pili (gemahlen)",
+      "grams": 4,
+      "note": "1 Prise – nach Schärfewunsch (Zettel: Pili-Pili / Cayennepfeffer)",
+      "variantOptions": [
+        "Pili-Pili (gemahlen)",
+        "Cayennepfeffer (gemahlen)",
+        "Pili-Pili & Cayenne (50/50)"
+      ],
+      "activeVariant": 0,
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "umami",
+      "element": "W",
+      "name": "Umami-Würzpulver (Steinpilz / Shiitake / Kombu)",
+      "grams": 4,
+      "defaultGrams": 4,
+      "note": "Natürliche Umami-Tiefe (Element Wasser/Erde) – zuschaltbar & regulierbar",
+      "variantOptions": [
+        "Umami-Würzpulver (Steinpilz / Shiitake)",
+        "Umami-Würzpulver (Kombu-Algen & Shiitake)",
+        "Umami-Würzpulver (Hefeflocken & Steinpilz)"
+      ],
+      "activeVariant": 0,
+      "isOptionalBooster": true,
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "kuemmel",
+      "element": "W",
+      "name": "Kümmel (gemahlen)",
+      "grams": 0.1,
+      "note": "1 Hauch – dezent",
+      "isSalt": false,
+      "custom": false
+    },
+    {
+      "id": "salz",
+      "element": "W",
+      "name": "Salz (gesamt: 75% Anfang + 25% Schluss)",
+      "grams": 200,
+      "note": "Originalzettel: 30 g Anfang + 10 g zum Schluss",
+      "isSalt": true,
+      "custom": false
+    },
+    {
+      "id": "cat_petersilie",
+      "element": "H",
+      "name": "Petersilie (getrocknet)",
+      "grams": 8,
+      "note": "Holz (warm) – frisch-herb, bewahrt die Säfte (Nahrungsmittel.doc)",
+      "isSalt": false,
+      "custom": true
+    },
+    {
+      "id": "cat_safran",
+      "element": "E",
+      "name": "Safran (Fäden / gemahlen)",
+      "grams": 0.5,
+      "note": "Erde (neutral) – edle Farbe & feines Aroma (Nahrungsmittel.doc)",
+      "isSalt": false,
+      "custom": true
+    },
+    {
+      "id": "cat_rosmarin",
+      "element": "F",
+      "name": "Rosmarin (getrocknet / gemahlen)",
+      "grams": 6,
+      "note": "Feuer (warm) & Metall (neutral) – kräftig-harzig (Nahrungsmittel.doc)",
+      "isSalt": false,
+      "custom": true
+    }
+  ]
+}
