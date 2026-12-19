@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="paper">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achtsamkeit – Zitate von Thich Nhat Hanh</title>
+    <!-- Tailwind CSS für Layout und Responsivität -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Elegante Serifenschrift (Cormorant Garamond) und dezente UI-Schrift (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Theme-Variablen für die drei Zen-Stimmungen */
+        :root, [data-theme="paper"] {
+            --bg-primary: #f6f3ed;
+            --bg-gradient: radial-gradient(circle at 50% 45%, #fbf9f5 0%, #ebe5d9 100%);
+            --text-primary: #2d2926;
+            --text-secondary: #6e655c;
+            --accent: #8c7a6b;
+            --accent-subtle: rgba(140, 122, 107, 0.14);
+            --border-subtle: rgba(45, 41, 38, 0.1);
+            --enso-color: rgba(140, 122, 107, 0.14);
+            --btn-bg: rgba(255, 255, 255, 0.55);
+            --btn-hover: rgba(255, 255, 255, 0.9);
+            --toast-bg: #2d2926;
+            --toast-text: #f6f3ed;
+        }
+
+        [data-theme="night"] {
+            --bg-primary: #0f172a;
+            --bg-gradient: radial-gradient(circle at 50% 45%, #1e293b 0%, #0b1120 100%);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent: #cbd5e1;
+            --accent-subtle: rgba(148, 163, 184, 0.15);
+            --border-subtle: rgba(226, 232, 240, 0.12);
+            --enso-color: rgba(148, 163, 184, 0.12);
+            --btn-bg: rgba(30, 41, 59, 0.5);
+            --btn-hover: rgba(51, 65, 85, 0.8);
+            --toast-bg: #e2e8f0;
+            --toast-text: #0f172a;
+        }
+
+        [data-theme="forest"] {
+            --bg-primary: #141f1a;
+            --bg-gradient: radial-gradient(circle at 50% 45%, #1f3028 0%, #0d1511 100%);
+            --text-primary: #e5ebe7;
+            --text-secondary: #9ab0a3;
+            --accent: #b7cbbd;
+            --accent-subtle: rgba(154, 176, 163, 0.15);
+            --border-subtle: rgba(229, 235, 231, 0.12);
+            --enso-color: rgba(154, 176, 163, 0.13);
+            --btn-bg: rgba(31, 48, 40, 0.5);
+            --btn-hover: rgba(45, 68, 57, 0.8);
+            --toast-bg: #e5ebe7;
+            --toast-text: #141f1a;
+        }
+
+        /* Grundlegende Typografie und Übergänge */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            background-image: var(--bg-gradient);
+            color: var(--text-primary);
+            transition: background-color 0.8s ease, color 0.8s ease;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .quote-font {
+            font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+            font-style: italic;
+        }
+
+        /* Langsam atmender Enso-Kreis im Hintergrund */
+        @keyframes breathe {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(0.95) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.06) rotate(4deg);
+                opacity: 1;
+            }
+        }
+
+        .enso-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: min(88vw, 560px);
+            height: min(88vw, 560px);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: breathe 11s ease-in-out infinite;
+            color: var(--enso-color);
+            transition: color 0.8s ease;
+        }
+
+        /* Sanfte Ein- und Ausblend-Animation für Zitate */
+        .quote-container {
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .quote-container.fade-out {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .quote-container.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Dezente Zen-Buttons */
+        .zen-btn {
+            background-color: var(--btn-bg);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        .zen-btn:hover {
+            background-color: var(--btn-hover);
+            color: var(--text-primary);
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .zen-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Theme-Punkt-Auswahl */
+        .theme-dot {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .theme-dot:hover {
+            transform: scale(1.15);
+        }
+
+        .theme-dot.active {
+            box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 3.5px var(--accent);
+        }
+
+        /* Toast-Benachrichtigung */
+        .toast {
+            background-color: var(--toast-bg);
+            color: var(--toast-text);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .toast.hidden-toast {
+            opacity: 0;
+            transform: translate(-50%, 12px);
+            pointer-events: none;
+        }
+
+        .toast.visible-toast {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-stone-300/30">
+
+    <!-- Subtiler, atmender Enso-Zen-Kreis im Hintergrund (SVG) -->
+    <svg class="enso-bg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M168.5 72.2C157.8 43.4 130.4 23 98.3 23C56.7 23 23 56.7 23 98.3C23 139.9 56.7 173.6 98.3 173.6C132.8 173.6 161.9 150.4 170.8 118.7"
+              stroke="currentColor"
+              stroke-width="11"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              opacity="0.85"/>
+        <path d="M165 65C153 39 127 25 97 26C58 27 26 59 26 98C26 138 58 170 98 170C130 170 158 148 167 118"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+              opacity="0.45"/>
+    </svg>
+
+    <!-- Obere Leiste: Theme-Umschalter & Vollbild -->
+    <header class="relative z-10 w-full px-6 py-5 sm:px-10 sm:py-6 flex items-center justify-between">
+        <!-- Theme-Auswahl -->
+        <div class="flex items-center gap-3" role="group" aria-label="Farbschema wählen">
+            <button onclick="setTheme('paper')" id="dot-paper"
+                    class="theme-dot w-5 h-5 rounded-full bg-[#e8dfd1] border border-[#b5a491] cursor-pointer"
+                    title="Warmes Papier" aria-label="Warmes Papier Theme"></button>
+            <button onclick="setTheme('night')" id="dot-night"
+                    class="theme-dot w-5 h-5 rounded-full bg-[#1e293b] border border-[#475569] cursor-pointer"
+                    title="Nachtblau" aria-label="Nachtblau Theme"></button>
+            <button onclick="setTheme('forest')" id="dot-forest"
+                    class="theme-dot w-5 h-5 rounded-full bg-[#1f3028] border border-[#4f6e5f] cursor-pointer"
+                    title="Dunkler Wald" aria-label="Dunkler Wald Theme"></button>
+        </div>
+
+        <!-- Vollbild-Toggle Button -->
+        <button onclick="toggleFullscreen()" id="fullscreen-btn"
+                class="zen-btn p-2.5 rounded-full cursor-pointer"
+                title="Vollbild umschalten" aria-label="Vollbild umschalten">
+            <!-- Icon: Expand -->
+            <svg id="icon-expand" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/>
+            </svg>
+            <!-- Icon: Collapse (standardmäßig versteckt) -->
+            <svg id="icon-compress" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Hauptbereich: Zitat & Autor -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 sm:px-12 py-8 max-w-3xl mx-auto text-center">
+        <div id="quote-wrapper" class="quote-container fade-in w-full">
+            <!-- Dezente Anführungszeichen -->
+            <div class="quote-font text-5xl sm:text-6xl leading-none opacity-25 select-none mb-2" style="color: var(--accent);">
+                &ldquo;
+            </div>
+
+            <!-- Das eigentliche Zitat in kursiver Serifenschrift -->
+            <blockquote id="quote-text"
+                        class="quote-font text-2xl sm:text-4xl md:text-[2.75rem] font-normal leading-snug sm:leading-[1.35] tracking-wide px-2">
+                <!-- Wird per JavaScript befüllt -->
+            </blockquote>
+
+            <!-- Autor -->
+            <p class="mt-8 sm:mt-10 text-xs sm:text-sm uppercase tracking-[0.22em] font-light" style="color: var(--text-secondary);">
+                &ndash; Thich Nhat Hanh
+            </p>
+        </div>
+    </main>
+
+    <!-- Untere Leiste: Interaktionen & Zitat-Nummer -->
+    <footer class="relative z-10 w-full px-6 py-6 sm:px-10 sm:py-8 flex flex-col items-center gap-4">
+        <div class="flex items-center gap-3">
+            <!-- Nächstes Zitat Button -->
+            <button onclick="showNextRandomQuote()"
+                    class="zen-btn px-5 py-2.5 rounded-full text-xs sm:text-sm tracking-wider font-light flex items-center gap-2.5 cursor-pointer">
+                <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+                </svg>
+                <span>Nächstes Zitat</span>
+            </button>
+
+            <!-- Kopieren Button -->
+            <button onclick="copyCurrentQuote()"
+                    class="zen-btn p-2.5 rounded-full cursor-pointer"
+                    title="Zitat kopieren" aria-label="Zitat kopieren">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Dezente Zitat-Nummerierung -->
+        <div id="quote-counter" class="text-[11px] tracking-[0.2em] font-light opacity-60" style="color: var(--text-secondary);">
+            1 / 25
+        </div>
+    </footer>
+
+    <!-- Toast-Meldung (statt alert) -->
+    <div id="toast"
+         class="toast hidden-toast fixed bottom-24 left-1/2 px-4 py-2 rounded-full text-xs tracking-wide shadow-lg z-50">
+        Zitat kopiert
+    </div>
+
+    <script>
+        // Die exakt 25 vorgegebenen Zitate von Thich Nhat Hanh
+        const quotes = [
+            "Wir sind hier, um von unserer Illusion der Getrenntheit aufzuwachen.",
+            "Gehe so, als würdest du die Erde mit deinen Füßen küssen.",
+            "Sprache kann schöpferisch oder zerstörerisch sein.",
+            "Achtsames Sprechen kann wahres Glück bringen; unachtsames Sprechen kann töten.",
+            "Gefühle kommen und gehen wie Wolken an einem windigen Himmel.",
+            "Bewusstes Atmen ist mein Anker.",
+            "Wer keinen Frieden in sich selbst gefunden hat, kann nicht zum Friedenswerkzeug werden.",
+            "Unser wahres Zuhause ist der gegenwärtige Augenblick.",
+            "Wenn wir wirklich lebendig sind, ist alles, was wir tun oder spüren, ein Wunder.",
+            "Achtsamkeit zu üben bedeutet, zum Leben im gegenwärtigen Augenblick zurückzukehren.",
+            "Loslassen gibt uns Freiheit, und Freiheit ist die einzige Bedingung für Glück.",
+            "Schön sein bedeutet, du selbst zu sein.",
+            "Alles, was wir für uns selbst tun, tun wir auch für andere, und alles, was wir für andere tun, tun wir auch für uns selbst.",
+            "Wenn unsere Achtsamkeit diejenigen einschließt, die wir lieben, blühen sie wie Blumen auf.",
+            "Das Denken ist die Basis von allem.",
+            "Lass dir Zeit beim Gehen!",
+            "Langsam und achtsam zu gehen ist eine Befreiungstat.",
+            "Wenn dich eine andere Person leiden lässt, dann deshalb, weil sie tief in sich leidet und ihr Leiden überschwappt.",
+            "Frieden ist vorhanden. Wir müssen ihn nur berühren.",
+            "Verständnis und Liebe sind Werte, die alle Dogmen transzendieren.",
+            "Indem wir unsere Gegenwart umwandeln, verwandeln wir auch unsere Vergangenheit.",
+            "Wenn wir in Gedanken über die Vergangenheit verloren sind, verlieren wir die Gegenwart.",
+            "Menschen dabei behilflich zu sein, nicht von Ängsten zerstört zu werden, ist das größte Geschenk überhaupt.",
+            "Achtsames Essen verbindet uns mit der Nahrung, die uns von der Natur, den Lebewesen und dem Kosmos geschenkt wird, und drückt unsere Dankbarkeit dafür aus.",
+            "Friede beginnt damit, dass jeder von uns sich jeden Tag um seinen Körper und seinen Geist kümmert."
+        ];
+
+        let currentIndex = -1;
+        let isAnimating = false;
+        let toastTimeout = null;
+
+        const quoteWrapper = document.getElementById('quote-wrapper');
+        const quoteTextEl = document.getElementById('quote-text');
+        const quoteCounterEl = document.getElementById('quote-counter');
+        const toastEl = document.getElementById('toast');
+
+        /**
+         * Wählt einen zufälligen Index, der sich vom aktuellen unterscheidet.
+         */
+        function getRandomIndex() {
+            if (quotes.length <= 1) return 0;
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * quotes.length);
+            } while (newIndex === currentIndex);
+            return newIndex;
+        }
+
+        /**
+         * Aktualisiert den angezeigten Text und die Nummerierung.
+         */
+        function renderQuote(index) {
+            currentIndex = index;
+            quoteTextEl.textContent = quotes[index];
+            quoteCounterEl.textContent = `${index + 1} / ${quotes.length}`;
+        }
+
+        /**
+         * Wechselt mit sanfter Fade-Out/Fade-In Animation zu einem neuen zufälligen Zitat.
+         */
+        function showNextRandomQuote() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            quoteWrapper.classList.remove('fade-in');
+            quoteWrapper.classList.add('fade-out');
+
+            setTimeout(() => {
+                const nextIndex = getRandomIndex();
+                renderQuote(nextIndex);
+
+                quoteWrapper.classList.remove('fade-out');
+                quoteWrapper.classList.add('fade-in');
+
+                setTimeout(() => {
+                    isAnimating = false;
+                }, 650);
+            }, 600);
+        }
+
+        /**
+         * Kopiert das aktuelle Zitat in die Zwischenablage (iFrame-sicher).
+         */
+        function copyCurrentQuote() {
+            const textToCopy = `„${quotes[currentIndex]}“ – Thich Nhat Hanh`;
+
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = textToCopy;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                showToast('Zitat in die Zwischenablage kopiert');
+            } catch (err) {
+                showToast('Kopieren nicht möglich');
+            }
+        }
+
+        /**
+         * Zeigt eine dezente Toast-Benachrichtigung an.
+         */
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.remove('hidden-toast');
+            toastEl.classList.add('visible-toast');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.remove('visible-toast');
+                toastEl.classList.add('hidden-toast');
+            }, 2200);
+        }
+
+        /**
+         * Setzt das Farb-Theme und speichert die Auswahl.
+         */
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            try {
+                localStorage.setItem('zen-theme', theme);
+            } catch (e) {
+                // Ignorieren, falls localStorage blockiert ist
+            }
+
+            // Aktiven Punkt markieren
+            ['paper', 'night', 'forest'].forEach(t => {
+                const dot = document.getElementById(`dot-${t}`);
+                if (dot) {
+                    dot.classList.toggle('active', t === theme);
+                }
+            });
+        }
+
+        /**
+         * Schaltet den Vollbildmodus um.
+         */
+        function toggleFullscreen() {
+            const doc = document.documentElement;
+            if (!document.fullscreenElement) {
+                if (doc.requestFullscreen) {
+                    doc.requestFullscreen().catch(() => {
+                        showToast('Vollbildmodus wird vom Browser blockiert');
+                    });
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Vollbild-Icon aktualisieren, wenn sich der Status ändert
+        document.addEventListener('fullscreenchange', () => {
+            const isFull = !!document.fullscreenElement;
+            document.getElementById('icon-expand').classList.toggle('hidden', isFull);
+            document.getElementById('icon-compress').classList.toggle('hidden', !isFull);
+        });
+
+        // Initialisierung beim Laden der Seite
+        window.addEventListener('DOMContentLoaded', () => {
+            // Gespeichertes Theme laden oder Standard 'paper'
+            let savedTheme = 'paper';
+            try {
+                const stored = localStorage.getItem('zen-theme');
+                if (stored && ['paper', 'night', 'forest'].includes(stored)) {
+                    savedTheme = stored;
+                }
+            } catch (e) {
+                savedTheme = 'paper';
+            }
+            setTheme(savedTheme);
+
+            // Sofort ein zufälliges Zitat beim Öffnen anzeigen
+            const initialIndex = Math.floor(Math.random() * quotes.length);
+            renderQuote(initialIndex);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Zen-Zitate · Thich Nhat Hanh</title>
+<meta name="claude:search" content="Ruhige Zen-Seite, die beim Öffnen zufällig eines von 25 Zitaten von Thich Nhat Hanh auf Deutsch zeigt. Ein gemalter Ensō-Kreis zeichnet sich dahinter, die Schrift ist kursiv. Mit Knöpfen für neues Zitat, hell/dunkel und Vollbild. Erinnert an Achtsamkeits- und Meditations-Apps.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --stone: #e8e6df;
+  --ink: #23271f;
+  --moss: #66725d;
+  --mist: #b9c0b1;
+  --line: rgba(35,39,31,.28);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --stone: #161912; --ink: #e6e4d9; --moss: #9aa78f; --mist: #5b6552; --line: rgba(230,228,217,.3);
+  }
+}
+:root[data-theme="dark"] {
+  --stone: #161912; --ink: #e6e4d9; --moss: #9aa78f; --mist: #5b6552; --line: rgba(230,228,217,.3);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; }
+body {
+  margin: 0; height: 100%;
+  background: var(--stone); color: var(--ink);
+  font-family: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  font-style: italic;
+  display: grid; grid-template-rows: 1fr auto; justify-items: center;
+  transition: background .4s, color .4s;
+}
+main {
+  position: relative; width: 100%; display: grid; place-items: center; padding: 2rem 1.5rem;
+}
+.enso {
+  position: absolute; width: min(92vw, 78vh, 680px); height: auto; aspect-ratio: 1; pointer-events: none;
+}
+.enso path { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.enso .a { stroke: var(--mist); stroke-width: 9; opacity: .75; }
+.enso .b { stroke: var(--mist); stroke-width: 3; opacity: .6; }
+.enso.draw path { animation: brush 2.4s cubic-bezier(.45,.1,.2,1) both; }
+@keyframes brush { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+figure { position: relative; margin: 0; max-width: 24em; text-align: center; }
+blockquote {
+  margin: 0; font-weight: 500; font-size: clamp(1.55rem, 4.6vw, 2.5rem); line-height: 1.4;
+  text-wrap: balance; transition: opacity .6s ease;
+}
+blockquote.out, figcaption.out { opacity: 0; }
+figcaption {
+  margin-top: 1.8rem; font-size: 1.15rem; color: var(--moss); letter-spacing: .02em; transition: opacity .6s ease;
+}
+nav { display: flex; gap: 2.2rem; padding: 1rem 1rem 1.8rem; }
+button {
+  font: inherit; font-size: 1.15rem; color: var(--moss); background: none; border: 0;
+  padding: .4rem .2rem; cursor: pointer; border-bottom: 1px solid transparent; transition: color .25s, border-color .25s;
+}
+button:hover { color: var(--ink); border-bottom-color: var(--line); }
+button:focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .enso.draw path { animation: none; }
+  blockquote, figcaption { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <svg class="enso" id="enso" viewBox="0 0 400 400" aria-hidden="true">
+    <path class="a" pathLength="1" d="M251.3 59 A150 150 0 1 1 148.7 59"/>
+    <path class="b" pathLength="1" d="M257 66 A158 158 0 1 1 143 66"/>
+  </svg>
+  <figure aria-live="polite">
+    <blockquote id="zitat"></blockquote>
+    <figcaption id="autor"></figcaption>
+  </figure>
+</main>
+<nav>
+  <button id="neu" type="button">Neues Zitat</button>
+  <button id="stil" type="button">Hell / Dunkel</button>
+  <button id="voll" type="button">Vollbild</button>
+</nav>
+<script>
+const ZITATE = [
+  "Wir sind hier, um von unserer Illusion der Getrenntheit aufzuwachen.",
+  "Gehe so, als würdest du die Erde mit deinen Füßen küssen.",
+  "Sprache kann schöpferisch oder zerstörerisch sein.",
+  "Achtsames Sprechen kann wahres Glück bringen; unachtsames Sprechen kann töten.",
+  "Gefühle kommen und gehen wie Wolken an einem windigen Himmel.",
+  "Bewusstes Atmen ist mein Anker.",
+  "Wer keinen Frieden in sich selbst gefunden hat, kann nicht zum Friedenswerkzeug werden.",
+  "Unser wahres Zuhause ist der gegenwärtige Augenblick.",
+  "Wenn wir wirklich lebendig sind, ist alles, was wir tun oder spüren, ein Wunder.",
+  "Achtsamkeit zu üben bedeutet, zum Leben im gegenwärtigen Augenblick zurückzukehren.",
+  "Loslassen gibt uns Freiheit, und Freiheit ist die einzige Bedingung für Glück.",
+  "Schön sein bedeutet, du selbst zu sein.",
+  "Alles, was wir für uns selbst tun, tun wir auch für andere, und alles, was wir für andere tun, tun wir auch für uns selbst.",
+  "Wenn unsere Achtsamkeit diejenigen einschließt, die wir lieben, blühen sie wie Blumen auf.",
+  "Das Denken ist die Basis von allem.",
+  "Lass dir Zeit beim Gehen!",
+  "Langsam und achtsam zu gehen ist eine Befreiungstat.",
+  "Wenn dich eine andere Person leiden lässt, dann deshalb, weil sie tief in sich leidet und ihr Leiden überschwappt.",
+  "Frieden ist vorhanden. Wir müssen ihn nur berühren.",
+  "Verständnis und Liebe sind Werte, die alle Dogmen transzendieren.",
+  "Indem wir unsere Gegenwart umwandeln, verwandeln wir auch unsere Vergangenheit.",
+  "Wenn wir in Gedanken über die Vergangenheit verloren sind, verlieren wir die Gegenwart.",
+  "Menschen dabei behilflich zu sein, nicht von Ängsten zerstört zu werden, ist das größte Geschenk überhaupt.",
+  "Achtsames Essen verbindet uns mit der Nahrung, die uns von der Natur, den Lebewesen und dem Kosmos geschenkt wird, und drückt unsere Dankbarkeit dafür aus.",
+  "Friede beginnt damit, dass jeder von uns sich jeden Tag um seinen Körper und seinen Geist kümmert."
+];
+const q = document.getElementById("zitat"), a = document.getElementById("autor"), e = document.getElementById("enso");
+let aktuell = -1, busy = false;
+
+function zufall() {
+  let i;
+  do { i = Math.floor(Math.random() * ZITATE.length); } while (i === aktuell && ZITATE.length > 1);
+  return i;
+}
+function zeige(i, sofort) {
+  const set = () => {
+    q.textContent = "„" + ZITATE[i] + "“";
+    a.textContent = "Thich Nhat Hanh · " + (i + 1) + " von " + ZITATE.length;
+    e.classList.remove("draw"); void e.getBoundingClientRect(); e.classList.add("draw");
+    q.classList.remove("out"); a.classList.remove("out");
+    busy = false;
+  };
+  aktuell = i;
+  if (sofort) { set(); return; }
+  busy = true; q.classList.add("out"); a.classList.add("out");
+  setTimeout(set, 600);
+}
+function neu() { if (!busy) zeige(zufall(), false); }
+
+document.getElementById("neu").addEventListener("click", neu);
+document.addEventListener("keydown", ev => {
+  if (ev.key === "ArrowRight" || ev.key === " " && ev.target === document.body) { ev.preventDefault(); neu(); }
+});
+document.getElementById("stil").addEventListener("click", () => {
+  const r = document.documentElement;
+  const dunkel = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dunkel ? "light" : "dark";
+});
+document.getElementById("voll").addEventListener("click", () => {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  } catch (err) {}
+});
+zeige(zufall(), true);
+</script>
+</body>
+</html>

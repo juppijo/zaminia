@@ -1,399 +1,666 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<title>5 ELEMENTE GEWÜRZ</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-Elemente-Gewürzmischung · Zen Pastell</title>
+  <style>
+    :root {
+      --paper: #faf6f0;
+      --paper-soft: #fffdf9;
+      --ink: #2f2c33;
+      --ink-muted: #6f6a75;
+      --line: #e8dfd4;
+      --gold: #c2a36b;
+      --gold-soft: rgba(194, 163, 107, 0.22);
 
- <style>
-  :root {
-      --bracket-bold-color: #8b261d; /* kräftiges dunkles Rot (Ziegelrot, Rostrot, Weinrot). */
-      --paren-italic-color: #1f5c4d; /* dunkles Türkisgrün (Tannengrün, Dunkelpetrol). */
+      /* Sanfte Pastell-Töne für die 5 Elemente */
+      --holz: #3f6e58;
+      --holz-bg: #dff2e8;
+      --holz-row: #f4fbf7;
+
+      --feuer: #9b545a;
+      --feuer-bg: #fbe5e7;
+      --feuer-row: #fef6f7;
+
+      --erde: #9c7238;
+      --erde-bg: #fdefd6;
+      --erde-row: #fffaf0;
+
+      --metall: #63587d;
+      --metall-bg: #eae6f7;
+      --metall-row: #f7f5fc;
+
+      --wasser: #3f6b8a;
+      --wasser-bg: #dff0fa;
+      --wasser-row: #f3f9fd;
     }
-  body {
-    font-family: sans-serif;
-    line-height: 1.6;
-    margin: 40px;
-    color: #112255;
-    background: #ededfd;
-    max-width : 1000px;
-    text-align: justify;
-    padding : auto;
-    margin  : auto;
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 14px 48px;
+      color: var(--ink);
+      font-family: "Georgia", "Times New Roman", serif;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(223, 242, 232, 0.75), transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(251, 229, 231, 0.7), transparent 40%),
+        radial-gradient(circle at 50% 55%, rgba(253, 239, 214, 0.55), transparent 48%),
+        radial-gradient(circle at 82% 88%, rgba(223, 240, 250, 0.75), transparent 45%),
+        radial-gradient(circle at 18% 90%, rgba(234, 230, 247, 0.65), transparent 42%);
+      line-height: 1.5;
     }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 36px 28px 32px;
+      box-shadow:
+        0 20px 50px rgba(63, 55, 75, 0.08),
+        inset 0 0 0 6px rgba(255, 253, 249, 0.92),
+        inset 0 0 0 7px var(--gold-soft);
+      position: relative;
+    }
+
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--gold);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .corner.tl { top: 14px; left: 14px; border-top: 1.5px solid; border-left: 1.5px solid; border-top-left-radius: 6px; }
+    .corner.tr { top: 14px; right: 14px; border-top: 1.5px solid; border-right: 1.5px solid; border-top-right-radius: 6px; }
+    .corner.bl { bottom: 14px; left: 14px; border-bottom: 1.5px solid; border-left: 1.5px solid; border-bottom-left-radius: 6px; }
+    .corner.br { bottom: 14px; right: 14px; border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 6px; }
+
+    header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .enso {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
     h1 {
-      color: #112299;
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      font-weight: normal;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink);
     }
-    .button-container {
+
+    .divider {
       display: flex;
-      justify-content: flex-end; 
-      padding: 10px 15px; 
-      gap: 10px; 
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 10px auto 12px;
+      max-width: 360px;
+      color: var(--gold);
+      font-size: 0.9rem;
     }
-    .link-box-button {
-      justify-content: flex-end;
-      padding: 10px 18px;
-      background: #112299;
-      color: #eeddff;
-      font-size: 13px;
+    figure { 
+      margin: 0 auto; /* Zentriert das gesamte figure-Element */
+      max-width: 750px;
+      text-align: center; /* Zentriert die Bildunterschrift */
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      letter-spacing: 0.08em;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .pastel-strip {
+      display: flex;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 16px auto 0;
+      max-width: 320px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .pastel-strip span { flex: 1; }
+    .pastel-strip .s1 { background: var(--holz-bg); }
+    .pastel-strip .s2 { background: var(--feuer-bg); }
+    .pastel-strip .s3 { background: var(--erde-bg); }
+    .pastel-strip .s4 { background: var(--metall-bg); }
+    .pastel-strip .s5 { background: var(--wasser-bg); }
+
+    .table-wrap {
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-weight: 600;
-      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #f4fbf7, #fef6f7, #fffaf0, #f7f5fc, #f3f9fd);
+    }
+
+    thead th.num {
+      text-align: right;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: opacity 0.2s ease;
-      cursor: pointer; 
     }
-    .link-box-button:hover {
-      background: #666688;
-      padding: 10px 19px;
+
+    tr.element-row td {
+      padding: 15px 16px;
+      border-top: 1px solid var(--line);
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
     }
-    p {
-      white-space: pre-line;
+
+    tr.element-row .el-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
     }
-   strong.bracket-bold {
-      color: var(--bracket-bold-color);
-      font-weight: 700;
+
+    .kanji {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      font-size: 0.94rem;
+      font-weight: normal;
+      background: rgba(255, 255, 255, 0.8);
     }
-   em.paren-italic {
-      color: var(--paren-italic-color);
+
+    .taste {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      background: rgba(255, 255, 255, 0.7);
+      margin-left: 4px;
+    }
+
+    tr.element-row.holz td   { background: var(--holz-bg);   color: var(--holz); }
+    tr.element-row.feuer td  { background: var(--feuer-bg);  color: var(--feuer); }
+    tr.element-row.erde td   { background: var(--erde-bg);   color: var(--erde); }
+    tr.element-row.metall td { background: var(--metall-bg); color: var(--metall); }
+    tr.element-row.wasser td { background: var(--wasser-bg); color: var(--wasser); }
+
+    /* Sanfte Pastell-Unterlegung pro Element-Gruppe */
+    tbody tr.spice-row.holz-item td   { background: var(--holz-row); }
+    tbody tr.spice-row.feuer-item td  { background: var(--feuer-row); }
+    tbody tr.spice-row.erde-item td   { background: var(--erde-row); }
+    tbody tr.spice-row.metall-item td { background: var(--metall-row); }
+    tbody tr.spice-row.wasser-item td { background: var(--wasser-row); }
+
+    tbody tr.spice-row td {
+      padding: 11px 16px;
+      border-bottom: 1px dotted rgba(120, 110, 125, 0.22);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.93rem;
+      vertical-align: top;
+      transition: filter 0.2s ease;
+    }
+
+    tbody tr.spice-row:hover td {
+      filter: brightness(0.975);
+    }
+
+    td.spice-name {
+      padding-left: 28px !important;
+      position: relative;
+    }
+
+    td.spice-name::before {
+      content: "✿";
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      font-size: 0.7rem;
+      color: var(--gold);
+    }
+
+    .note {
+      display: block;
+      margin-top: 2px;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
       font-style: italic;
- </style>
+    }
+
+    td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    tr.element-row td.num {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    tr.total-row td {
+      padding: 16px 16px;
+      border-top: 2px solid var(--gold);
+      background: linear-gradient(90deg, #3c4d45, #4d3d43, #4e4437, #413d4d, #3a4a57);
+      color: #fffdf9;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+    }
+
+    tr.total-row td.num {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      font-style: italic;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 14px 8px 32px; }
+      .container { padding: 24px 14px 20px; border-radius: 16px; }
+
+      thead { display: none; }
+      table, tbody, tr, td { display: block; width: 100%; }
+
+      tr.element-row {
+        margin-top: 16px;
+        border-radius: 12px 12px 0 0;
+        overflow: hidden;
+      }
+      tr.element-row:first-child { margin-top: 0; }
+
+      tr.element-row td {
+        padding: 12px 14px;
+        border: none;
+      }
+
+      tr.element-row td.num {
+        display: inline-block;
+        width: 49%;
+        text-align: left;
+        padding-top: 2px;
+        padding-bottom: 12px;
+        font-size: 0.88rem;
+      }
+
+      tr.element-row td.num::before {
+        content: attr(data-label) " ";
+        font-weight: 400;
+        opacity: 0.78;
+      }
+
+      tr.spice-row {
+        padding: 10px 12px;
+        border-bottom: 1px dotted rgba(120, 110, 125, 0.25);
+      }
+
+      tr.spice-row td {
+        padding: 2px 0;
+        border: none;
+        background: transparent !important;
+      }
+
+      tr.spice-row td.spice-name {
+        padding-left: 0 !important;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      tr.spice-row td.spice-name::before {
+        display: none;
+      }
+
+      tr.spice-row td.num {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.88rem;
+        padding: 2px 0;
+      }
+
+      tr.spice-row td.num::before {
+        content: attr(data-label);
+        color: var(--ink-muted);
+        font-weight: 400;
+      }
+
+      tr.total-row {
+        margin-top: 18px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      tr.total-row td.num {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 0;
+        padding-bottom: 10px;
+      }
+      tr.total-row td.num::before {
+        content: attr(data-label);
+        font-weight: 400;
+        opacity: 0.85;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="button-container">
-    <button class="link-box-button" onclick="toggleFullscreen()">⛶</button>
+  <div class="container">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <header>
+      <svg class="enso" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="ensoPastel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8ec5a8" />
+            <stop offset="30%" stop-color="#e7a9b0" />
+            <stop offset="55%" stop-color="#e8c88c" />
+            <stop offset="80%" stop-color="#b4a7d6" />
+            <stop offset="100%" stop-color="#8bbad9" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 76 24 A 36 36 0 1 0 84 62"
+          fill="none"
+          stroke="url(#ensoPastel)"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <h1>5-Elemente-Gewürzrezept</h1>
+      <div class="divider"><span>✿</span></div>
+      
+      <figure>
+        <img src="https://juppijo.github.io/Bilder/chinesische_5_elemente_kreis.jpg" 
+             alt="Chinesische 5 Elemente-Kreis" 
+             style="width:100%;height:auto;border-radius:12px;display:block;margin:0 auto;">
+        
+        <figcaption style="font-size:12px;color:#888;margin-top:6px;">Chinesische 5 Elemente-Kreis.</figcaption>
+      </figure>
+      
+      <div class="divider"><span>✿</span></div>
+      
+      
+      <p class="subtitle">Holz → Feuer → Erde → Metall → Wasser</p>
+      <div class="pastel-strip" aria-hidden="true">
+        <span class="s1"></span>
+        <span class="s2"></span>
+        <span class="s3"></span>
+        <span class="s4"></span>
+        <span class="s5"></span>
+      </div>
+    </header>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Element &amp; Gewürz</th>
+            <th class="num">Pro 16,00 g</th>
+            <th class="num">Pro 100,00 g</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 1. HOLZ -->
+          <tr class="element-row holz">
+            <td>
+              <span class="el-title">
+                <span class="kanji">木</span>
+                1. HOLZ
+                <span class="taste">sauer</span>
+              </span>
+            </td>
+            <td class="num" data-label="16 g:">0,99 g</td>
+            <td class="num" data-label="100 g:">6,18 g</td>
+          </tr>
+          <tr class="spice-row holz-item">
+            <td class="spice-name">Basilikum getrocknet</td>
+            <td class="num" data-label="Pro 16,00 g">0,47 g</td>
+            <td class="num" data-label="Pro 100,00 g">2,93 g</td>
+          </tr>
+          <tr class="spice-row holz-item">
+            <td class="spice-name">Dill getrocknet</td>
+            <td class="num" data-label="Pro 16,00 g">0,31 g</td>
+            <td class="num" data-label="Pro 100,00 g">1,95 g</td>
+          </tr>
+          <tr class="spice-row holz-item">
+            <td class="spice-name">Petersilie getrocknet</td>
+            <td class="num" data-label="Pro 16,00 g">0,21 g</td>
+            <td class="num" data-label="Pro 100,00 g">1,30 g</td>
+          </tr>
+
+          <!-- 2. FEUER -->
+          <tr class="element-row feuer">
+            <td>
+              <span class="el-title">
+                <span class="kanji">火</span>
+                2. FEUER
+                <span class="taste">bitter</span>
+              </span>
+            </td>
+            <td class="num" data-label="16 g:">0,86 g</td>
+            <td class="num" data-label="100 g:">5,37 g</td>
+          </tr>
+          <tr class="spice-row feuer-item">
+            <td class="spice-name">Oregano getrocknet</td>
+            <td class="num" data-label="Pro 16,00 g">0,31 g</td>
+            <td class="num" data-label="Pro 100,00 g">1,95 g</td>
+          </tr>
+          <tr class="spice-row feuer-item">
+            <td class="spice-name">Galanga / Galant gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">0,18 g</td>
+            <td class="num" data-label="Pro 100,00 g">1,14 g</td>
+          </tr>
+          <tr class="spice-row feuer-item">
+            <td class="spice-name">Bertram Wurzel, gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">0,10 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,65 g</td>
+          </tr>
+          <tr class="spice-row feuer-item">
+            <td class="spice-name">Muskatnuss gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">0,10 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,65 g</td>
+          </tr>
+          <tr class="spice-row feuer-item">
+            <td class="spice-name">Rosmarin getrocknet / gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">0,16 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,98 g</td>
+          </tr>
+
+          <!-- 3. ERDE -->
+          <tr class="element-row erde">
+            <td>
+              <span class="el-title">
+                <span class="kanji">土</span>
+                3. ERDE
+                <span class="taste">süß</span>
+              </span>
+            </td>
+            <td class="num" data-label="16 g:">4,31 g</td>
+            <td class="num" data-label="100 g:">26,92 g</td>
+          </tr>
+          <tr class="spice-row erde-item">
+            <td class="spice-name">Paprika edelsüß / zart</td>
+            <td class="num" data-label="Pro 16,00 g">3,65 g</td>
+            <td class="num" data-label="Pro 100,00 g">22,78 g</td>
+          </tr>
+          <tr class="spice-row erde-item">
+            <td class="spice-name">Fenchel gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">0,62 g</td>
+            <td class="num" data-label="Pro 100,00 g">3,89 g</td>
+          </tr>
+          <tr class="spice-row erde-item">
+            <td class="spice-name">Anis gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">0,03 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,16 g</td>
+          </tr>
+          <tr class="spice-row erde-item">
+            <td class="spice-name">Safran Fäden / gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">0,01 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,08 g</td>
+          </tr>
+
+          <!-- 4. METALL -->
+          <tr class="element-row metall">
+            <td>
+              <span class="el-title">
+                <span class="kanji">金</span>
+                4. METALL
+                <span class="taste">scharf</span>
+              </span>
+            </td>
+            <td class="num" data-label="16 g:">4,53 g</td>
+            <td class="num" data-label="100 g:">28,32 g</td>
+          </tr>
+          <tr class="spice-row metall-item">
+            <td class="spice-name">Kurkuma gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">1,04 g</td>
+            <td class="num" data-label="Pro 100,00 g">6,51 g</td>
+          </tr>
+          <tr class="spice-row metall-item">
+            <td class="spice-name">Ingwer gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">0,47 g</td>
+            <td class="num" data-label="Pro 100,00 g">2,93 g</td>
+          </tr>
+          <tr class="spice-row metall-item">
+            <td class="spice-name">Koriander-Blatt getrocknet</td>
+            <td class="num" data-label="Pro 16,00 g">0,05 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,33 g</td>
+          </tr>
+          <tr class="spice-row metall-item">
+            <td class="spice-name">Koriander-Samen gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">0,42 g</td>
+            <td class="num" data-label="Pro 100,00 g">2,60 g</td>
+          </tr>
+          <tr class="spice-row metall-item">
+            <td class="spice-name">Curry pikant</td>
+            <td class="num" data-label="Pro 16,00 g">1,30 g</td>
+            <td class="num" data-label="Pro 100,00 g">8,14 g</td>
+          </tr>
+          <tr class="spice-row metall-item">
+            <td class="spice-name">Thymian getrocknet</td>
+            <td class="num" data-label="Pro 16,00 g">0,52 g</td>
+            <td class="num" data-label="Pro 100,00 g">3,26 g</td>
+          </tr>
+          <tr class="spice-row metall-item">
+            <td class="spice-name">Quendel Wilder Thymian, getrocknet</td>
+            <td class="num" data-label="Pro 16,00 g">0,08 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,49 g</td>
+          </tr>
+          <tr class="spice-row metall-item">
+            <td class="spice-name">Bohnenkraut getrocknet</td>
+            <td class="num" data-label="Pro 16,00 g">0,39 g</td>
+            <td class="num" data-label="Pro 100,00 g">2,44 g</td>
+          </tr>
+          <tr class="spice-row metall-item">
+            <td class="spice-name">China-Gewürz 5-Gewürze-Pulver</td>
+            <td class="num" data-label="Pro 16,00 g">0,05 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,33 g</td>
+          </tr>
+          <tr class="spice-row metall-item">
+            <td class="spice-name">Schwarzer Pfeffer gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">0,10 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,65 g</td>
+          </tr>
+          <tr class="spice-row metall-item">
+            <td class="spice-name">Pili-Pili gemahlen</td>
+            <td class="num" data-label="Pro 16,00 g">0,10 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,65 g</td>
+          </tr>
+
+          <!-- 5. WASSER -->
+          <tr class="element-row wasser">
+            <td>
+              <span class="el-title">
+                <span class="kanji">水</span>
+                5. WASSER
+                <span class="taste">salzig</span>
+              </span>
+            </td>
+            <td class="num" data-label="16 g:">5,31 g</td>
+            <td class="num" data-label="100 g:">33,21 g</td>
+          </tr>
+          <tr class="spice-row wasser-item">
+            <td class="spice-name">Umami-Würzpulver Steinpilz / Shiitake / Kombu</td>
+            <td class="num" data-label="Pro 16,00 g">0,10 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,65 g</td>
+          </tr>
+          <tr class="spice-row wasser-item">
+            <td class="spice-name">Kümmel gemahlen
+              <span class="note">nur eine winzige Spur</span>
+            </td>
+            <td class="num" data-label="Pro 16,00 g">0,003 g</td>
+            <td class="num" data-label="Pro 100,00 g">0,02 g</td>
+          </tr>
+          <tr class="spice-row wasser-item">
+            <td class="spice-name">Salz gesamt
+              <span class="note">16 g: 3,91 g am Anfang + 1,30 g am Schluss · 100 g: 24,41 g am Anfang + 8,14 g am Schluss</span>
+            </td>
+            <td class="num" data-label="Pro 16,00 g">5,21 g</td>
+            <td class="num" data-label="Pro 100,00 g">32,55 g</td>
+          </tr>
+
+          <!-- GESAMT -->
+          <tr class="total-row">
+            <td>Gesamt</td>
+            <td class="num" data-label="Pro 16,00 g">16,00 g</td>
+            <td class="num" data-label="Pro 100,00 g">100,00 g</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      Sanfte Pastell-Harmonie der fünf Wandlungsphasen · ✿
+    </footer>
   </div>
-  <h1>☯️ 5 ELEMENTE GEWÜRZ ☯️</h1>
-  
-  <figure style="margin:0;max-width:750px;">
-  <img src="https://juppijo.github.io/Bilder/chinesische_5_elemente_kreis.jpg" alt="Beschreibung" style="width:100%;height:auto;border-radius:12px;display:block;">
-  <figcaption style="font-size:12px;color:#888;margin-top:6px;">Chinesische 5 Elemente-Kreis.</figcaption>
-</figure>
-  
-
-<p><strong>Pro 16,00 g</strong></p>
-<p><strong>Reihenfolge:</strong> Holz → Feuer → Erde → Metall → Wasser</p>
-<hr>
-<h3>1. HOLZ – sauer (0,99 g)</h3>
-<ul>
-<li><strong>Basilikum getrocknet:</strong> 0,47 g</li>
-<li><strong>Dill getrocknet:</strong> 0,31 g</li>
-<li><strong>Petersilie getrocknet:</strong> 0,21 g</li>
-</ul>
-<h3>2. FEUER – bitter (0,86 g)</h3>
-<ul>
-<li><strong>Oregano getrocknet:</strong> 0,31 g</li>
-<li><strong>Galanga / Galant gemahlen:</strong> 0,18 g</li>
-<li><strong>Bertram Wurzel, gemahlen:</strong> 0,10 g</li>
-<li><strong>Muskatnuss gemahlen:</strong> 0,10 g</li>
-<li><strong>Rosmarin getrocknet / gemahlen:</strong> 0,16 g</li>
-</ul>
-<h3>3. ERDE – süß (4,31 g)</h3>
-<ul>
-<li><strong>Paprika edelsüß / zart:</strong> 3,65 g</li>
-<li><strong>Fenchel gemahlen:</strong> 0,62 g</li>
-<li><strong>Anis gemahlen:</strong> 0,03 g</li>
-<li><strong>Safran Fäden / gemahlen:</strong> 0,01 g</li>
-</ul>
-<h3>4. METALL – scharf (4,53 g)</h3>
-<ul>
-<li><strong>Kurkuma gemahlen:</strong> 1,04 g</li>
-<li><strong>Ingwer gemahlen:</strong> 0,47 g</li>
-<li><strong>Koriander-Blatt getrocknet:</strong> 0,05 g</li>
-<li><strong>Koriander-Samen gemahlen:</strong> 0,42 g</li>
-<li><strong>Curry pikant:</strong> 1,30 g</li>
-<li><strong>Thymian getrocknet:</strong> 0,52 g</li>
-<li><strong>Quendel Wilder Thymian, getrocknet:</strong> 0,08 g</li>
-<li><strong>Bohnenkraut getrocknet:</strong> 0,39 g</li>
-<li><strong>China-Gewürz 5-Gewürze-Pulver:</strong> 0,05 g</li>
-<li><strong>Schwarzer Pfeffer gemahlen:</strong> 0,10 g</li>
-<li><strong>Pili-Pili gemahlen:</strong> 0,10 g</li>
-</ul>
-<h3>5. WASSER – salzig (5,31 g)</h3>
-<ul>
-<li><strong>Umami-Würzpulver Steinpilz / Shiitake / Kombu:</strong> 0,10 g</li>
-<li><strong>Kümmel gemahlen:</strong> 0,003 g <em>(nur eine winzige Spur)</em></li>
-<li><strong>Salz gesamt:</strong> 5,21 g <em>(3,91 g am Anfang + 1,30 g am Schluss)</em></li>
-</ul>
-<hr>
-
-<p> 5-Elemente-Gewürzrezept pro <strong>100,00 g</strong> 
-<p><strong>Reihenfolge:</strong> Holz → Feuer → Erde → Metall → Wasser</p>
-<hr>
-<h3>1. HOLZ – sauer (6,18 g)</h3>
-<ul>
-<li><strong>Basilikum getrocknet:</strong> 2,93 g</li>
-<li><strong>Dill getrocknet:</strong> 1,95 g</li>
-<li><strong>Petersilie getrocknet:</strong> 1,30 g</li>
-</ul>
-<h3>2. FEUER – bitter (5,37 g)</h3>
-<ul>
-<li><strong>Oregano getrocknet:</strong> 1,95 g</li>
-<li><strong>Galanga / Galant gemahlen:</strong> 1,14 g</li>
-<li><strong>Bertram Wurzel, gemahlen:</strong> 0,65 g</li>
-<li><strong>Muskatnuss gemahlen:</strong> 0,65 g</li>
-<li><strong>Rosmarin getrocknet / gemahlen:</strong> 0,98 g</li>
-</ul>
-<h3>3. ERDE – süß (26,92 g)</h3>
-<ul>
-<li><strong>Paprika edelsüß / zart:</strong> 22,78 g</li>
-<li><strong>Fenchel gemahlen:</strong> 3,89 g</li>
-<li><strong>Anis gemahlen:</strong> 0,16 g</li>
-<li><strong>Safran Fäden / gemahlen:</strong> 0,08 g</li>
-</ul>
-<h3>4. METALL – scharf (28,32 g)</h3>
-<ul>
-<li><strong>Kurkuma gemahlen:</strong> 6,51 g</li>
-<li><strong>Ingwer gemahlen:</strong> 2,93 g</li>
-<li><strong>Koriander-Blatt getrocknet:</strong> 0,33 g</li>
-<li><strong>Koriander-Samen gemahlen:</strong> 2,60 g</li>
-<li><strong>Curry pikant:</strong> 8,14 g</li>
-<li><strong>Thymian getrocknet:</strong> 3,26 g</li>
-<li><strong>Quendel Wilder Thymian, getrocknet:</strong> 0,49 g</li>
-<li><strong>Bohnenkraut getrocknet:</strong> 2,44 g</li>
-<li><strong>China-Gewürz 5-Gewürze-Pulver:</strong> 0,33 g</li>
-<li><strong>Schwarzer Pfeffer gemahlen:</strong> 0,65 g</li>
-<li><strong>Pili-Pili gemahlen:</strong> 0,65 g</li>
-</ul>
-<h3>5. WASSER – salzig (33,21 g)</h3>
-<ul>
-<li><strong>Umami-Würzpulver Steinpilz / Shiitake / Kombu:</strong> 0,65 g</li>
-<li><strong>Kümmel gemahlen:</strong> 0,02 g</li>
-<li><strong>Salz gesamt:</strong> 32,55 g <em>(24,41 g am Anfang + 8,14 g am Schluss)</em></li>
-</ul>
-<hr>
-
-
-
-
-  <h2>(Gesamt: 600.0 g)
-Reihenfolge: Holz -&gt; Feuer -&gt; Erde -&gt; Metall -&gt; Wasser</h2>
-<p>[1. HOLZ - sauer] (30.0 g)
-  • Basilikum (getrocknet): 18.0 g
-  • Dill (getrocknet): 12.0 g</p>
-<p>[2. FEUER - bitter] (27.0 g)
-  • Oregano (getrocknet): 12.0 g
-  • Galanga / Galant (gemahlen): 7.0 g
-  • Bertram (Wurzel, gemahlen): 4.0 g
-  • Muskatnuss (gemahlen): 4.0 g</p>
-<p>[3. ERDE - süß] (164.9 g)
-  • Paprika (edelsüß / zart): 140.0 g
-  • Fenchel (gemahlen): 23.9 g
-  • Anis (gemahlen): 1.0 g</p>
-<p>[4. METALL - scharf] (174.0 g)
-  • Kurkuma (gemahlen): 40.0 g
-  • Ingwer (gemahlen): 18.0 g
-  • Koriander-Blatt (getrocknet): 2.0 g
-  • Koriander-Samen (gemahlen): 16.0 g
-  • Curry pikant: 50.0 g
-  • Thymian (getrocknet): 20.0 g
-  • Quendel (Wilder Thymian, getrocknet): 3.0 g
-  • Bohnenkraut (getrocknet): 15.0 g
-  • China-Gewürz (5-Gewürze-Pulver): 2.0 g
-  • Schwarzer Pfeffer (gemahlen): 4.0 g
-  • Pili-Pili (gemahlen): 4.0 g</p>
-<p>[5. WASSER - salzig] (204.1 g)
-  • Umami-Würzpulver (Steinpilz / Shiitake / Kombu): 4.0 g
-  • Kümmel (gemahlen): 0.1 g
-  • Salz (gesamt: 75% Anfang + 25% Schluss): 200.0 g (150.0 g Anfang + 50.0 g Schluss)</p>
-<p>Notizen: Erweiterung der 421 g Mischung auf 600 g: +40 g Paprika, +24 g Fenchel (Erde), +15 g Bohnenkraut (Metall) und +100 g Salz (75 g Anfang + 25 g Schluss).</p>
-  
-  <h2>(Gesamt: 614.5 g)
-Reihenfolge: Holz -&gt; Feuer -&gt; Erde -&gt; Metall -&gt; Wasser</h2>
-<p>[1. HOLZ - sauer] (38.0 g)
-  • Basilikum (getrocknet): 18.0 g
-  • Dill (getrocknet): 12.0 g
-  • Petersilie (getrocknet): 8.0 g</p>
-<p>[2. FEUER - bitter] (33.0 g)
-  • Oregano (getrocknet): 12.0 g
-  • Galanga / Galant (gemahlen): 7.0 g
-  • Bertram (Wurzel, gemahlen): 4.0 g
-  • Muskatnuss (gemahlen): 4.0 g
-  • Rosmarin (getrocknet / gemahlen): 6.0 g</p>
-<p>[3. ERDE - süß] (165.4 g)
-  • Paprika (edelsüß / zart): 140.0 g
-  • Fenchel (gemahlen): 23.9 g
-  • Anis (gemahlen): 1.0 g
-  • Safran (Fäden / gemahlen): 0.5 g</p>
-<p>[4. METALL - scharf] (174.0 g)
-  • Kurkuma (gemahlen): 40.0 g
-  • Ingwer (gemahlen): 18.0 g
-  • Koriander-Blatt (getrocknet): 2.0 g
-  • Koriander-Samen (gemahlen): 16.0 g
-  • Curry pikant: 50.0 g
-  • Thymian (getrocknet): 20.0 g
-  • Quendel (Wilder Thymian, getrocknet): 3.0 g
-  • Bohnenkraut (getrocknet): 15.0 g
-  • China-Gewürz (5-Gewürze-Pulver): 2.0 g
-  • Schwarzer Pfeffer (gemahlen): 4.0 g
-  • Pili-Pili (gemahlen): 4.0 g</p>
-<p>[5. WASSER - salzig] (204.1 g)
-  • Umami-Würzpulver (Steinpilz / Shiitake / Kombu): 4.0 g
-  • Kümmel (gemahlen): 0.1 g
-  • Salz (gesamt: 75% Anfang + 25% Schluss): 200.0 g (150.0 g Anfang + 50.0 g Schluss)</p>
-<p>Notizen: Erweiterung der 421 g Mischung auf 600 g: +40 g Paprika, +24 g Fenchel (Erde), +15 g Bohnenkraut (Metall) und +100 g Salz (75 g Anfang + 25 g Schluss).</p>
-
-
-  
-    <h2>(Gesamt: 421.0 g)
-Reihenfolge: Holz -&gt; Feuer -&gt; Erde -&gt; Metall -&gt; Wasser</h2>
-<p>[1. HOLZ - sauer] (30.0 g)
-  • Basilikum (getrocknet): 18.0 g
-  • Dill (getrocknet): 12.0 g</p>
-<p>[2. FEUER - bitter] (27.0 g)
-  • Oregano (getrocknet): 12.0 g
-  • Galanga / Galant (gemahlen): 7.0 g
-  • Bertram (Wurzel, gemahlen): 4.0 g
-  • Muskatnuss (gemahlen): 4.0 g</p>
-<p>[3. ERDE - süß] (101.0 g)
-  • Paprika (edelsüß / zart): 100.0 g
-  • Fenchel (gemahlen): 0.0 g
-  • Anis (gemahlen): 1.0 g</p>
-<p>[4. METALL - scharf] (159.0 g)
-  • Kurkuma (gemahlen): 40.0 g
-  • Ingwer (gemahlen): 18.0 g
-  • Koriander-Blatt (getrocknet): 2.0 g
-  • Koriander-Samen (gemahlen): 16.0 g
-  • Curry pikant: 50.0 g
-  • Thymian (getrocknet): 20.0 g
-  • Quendel (Wilder Thymian, getrocknet): 3.0 g
-  • China-Gewürz (5-Gewürze-Pulver): 2.0 g
-  • Schwarzer Pfeffer (gemahlen): 4.0 g
-  • Pili-Pili (gemahlen): 4.0 g</p>
-<p>[5. WASSER - salzig] (104.0 g)
-  • Umami-Würzpulver (Steinpilz / Shiitake / Kombu): 4.0 g
-  • Kümmel (gemahlen): 0.0 g
-  • Salz (gesamt: 75% Anfang + 25% Schluss): 100.0 g (75.0 g Anfang + 25.0 g Schluss)</p>
-
-  <script>
-    function formatBrackets(root = document.body) {
-      const walker = document.createTreeWalker(
-        root,
-        NodeFilter.SHOW_TEXT,
-        {
-          acceptNode(node) {
-            if (!node.nodeValue || !node.nodeValue.trim()) {
-              return NodeFilter.FILTER_REJECT;
-            }
-            const parentTag = node.parentElement?.tagName;
-            if (["SCRIPT", "STYLE", "TEXTAREA", "CODE", "PRE"].includes(parentTag)) {
-              return NodeFilter.FILTER_REJECT;
-            }
-            if (/\[[^\]]+\]|\([^)]+\)/.test(node.nodeValue)) {
-              return NodeFilter.FILTER_ACCEPT;
-            }
-            return NodeFilter.FILTER_REJECT;
-          }
-        }
-      );
-
-      const textNodes = [];
-      let currentNode;
-      while ((currentNode = walker.nextNode())) {
-        textNodes.push(currentNode);
-      }
-
-      const tokenRegex = /(\[[^\]]+\]|\([^)]+\))/g;
-
-      textNodes.forEach((node) => {
-        const parts = node.nodeValue.split(tokenRegex);
-        if (parts.length <= 1) return;
-
-        const fragment = document.createDocumentFragment();
-
-        parts.forEach((part) => {
-          if (!part) return;
-
-          if (/^\[[^\]]+\]$/.test(part)) {
-            const strong = document.createElement("strong");
-            strong.className = "bracket-bold";
-            strong.textContent = part.slice(1, -1);
-            fragment.appendChild(strong);
-          } else if (/^\([^)]+\)$/.test(part)) {
-            const em = document.createElement("em");
-            em.className = "paren-italic";
-            em.textContent = part.slice(1, -1);
-            fragment.appendChild(em);
-          } else {
-            fragment.appendChild(document.createTextNode(part));
-          }
-        });
-
-        node.parentNode.replaceChild(fragment, node);
-      });
-    }
-
-    function formatBrackets2(root = document.body) {
-      const walker = document.createTreeWalker(
-        root,
-        NodeFilter.SHOW_TEXT,
-        {
-          acceptNode(node) {
-            if (!node.nodeValue || !node.nodeValue.trim()) {
-              return NodeFilter.FILTER_REJECT;
-            }
-            const parentTag = node.parentElement?.tagName;
-            if (["SCRIPT", "STYLE", "TEXTAREA", "CODE", "PRE"].includes(parentTag)) {
-              return NodeFilter.FILTER_REJECT;
-            }
-            if (/\[[^\]]+\]|\([^)]+\)/.test(node.nodeValue)) {
-              return NodeFilter.FILTER_ACCEPT;
-            }
-            return NodeFilter.FILTER_REJECT;
-          }
-        }
-      );
-
-      const textNodes = [];
-      let currentNode;
-      while ((currentNode = walker.nextNode())) {
-        textNodes.push(currentNode);
-      }
-
-      const tokenRegex = /(\[[^\]]+\]|\([^)]+\))/g;
-
-      textNodes.forEach((node) => {
-        const parts = node.nodeValue.split(tokenRegex);
-        if (parts.length <= 1) return;
-
-        const fragment = document.createDocumentFragment();
-
-        parts.forEach((part) => {
-          if (!part) return;
-
-          if (/^\[[^\]]+\]$/.test(part)) {
-            const strong = document.createElement("strong");
-            strong.textContent = part;
-            fragment.appendChild(strong);
-          } else if (/^\([^)]+\)$/.test(part)) {
-            const em = document.createElement("em");
-            em.textContent = part;
-            fragment.appendChild(em);
-          } else {
-            fragment.appendChild(document.createTextNode(part));
-          }
-        });
-
-        node.parentNode.replaceChild(fragment, node);
-      });
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      formatBrackets();
-      //formatBrackets2();
-    });
-
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(err => {
-        alert("Fehler beim Aktivieren des Vollbildmodus!");
-      });
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen();
-      }
-    }
-  }
-  </script>
 </body>
 </html>
